@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="头条爆款改造台" />
+  <title>头条全领域爆款选稿 &amp; 视频改造台</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #f4f6fa;
+      color: #161c2d;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eef0f5;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(230, 59, 46, 0.25);
+    }
+
+    .brand-name { font-size: 15px; font-weight: 800; white-space: nowrap; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .top-btn {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .top-btn.sync {
+      background: #fff1f0;
+      color: #e63b2e;
+      border-color: #ffc9c2;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 13px calc(136px + env(safe-area-inset-bottom));
+    }
+
+    .sync-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sync-banner.offline { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #e63b2e;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .page-title { font-size: 24px; font-weight: 800; margin: 0 0 3px; color: #111827; }
+    .page-sub { font-size: 12px; color: #6b7280; }
+
+    /* Horizontal Scrollable 5+1 Category Strip */
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      min-width: 104px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.12s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .cat-chip:active { transform: scale(0.97); }
+    .cat-chip.c-all { background: linear-gradient(135deg, #1e293b, #334155); }
+    .cat-chip.c-sports { background: linear-gradient(135deg, #9a3412, #ea580c); }
+    .cat-chip.c-politics { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+    .cat-chip.c-intl { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+    .cat-chip.c-finance { background: linear-gradient(135deg, #065f46, #059669); }
+    .cat-chip.c-society { background: linear-gradient(135deg, #831843, #db2777); }
+    .cat-chip.active { border-color: #ff5b45; box-shadow: 0 5px 14px rgba(230, 59, 46, 0.28); }
+
+    .cat-chip-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+    .cat-chip-num { font-size: 11px; opacity: 0.88; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .mini-pill {
+      border: 1px solid #e2e6ef;
+      background: #ffffff;
+      color: #4b5563;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-pill.active { background: #1a2744; color: #ffffff; border-color: #1a2744; }
+
+    .select-all-btn {
+      border: 1px solid #e2e6ef;
+      background: #ffffff;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Feed Card */
+    .feed-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1.5px solid transparent;
+    }
+    .feed-card.checked { border-color: #ff5b45; background: #fffaf9; }
+
+    .check-wrap { padding-top: 3px; flex-shrink: 0; }
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.8px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .feed-card.checked .custom-check { background: #ff4d3d; border-color: #ff4d3d; }
+
+    .thumb-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .thumb-box.sports { background: linear-gradient(135deg, #c2410c, #ea580c); }
+    .thumb-box.politics { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .thumb-box.intl { background: linear-gradient(135deg, #6d28d9, #7c3aed); }
+    .thumb-box.finance { background: linear-gradient(135deg, #047857, #10b981); }
+    .thumb-box.society { background: linear-gradient(135deg, #be185d, #ec4899); }
+    .thumb-icon { font-size: 20px; line-height: 1; margin-bottom: 4px; }
+    .thumb-type { font-size: 10px; background: rgba(0, 0, 0, 0.32); padding: 2px 5px; border-radius: 5px; }
+
+    .feed-main { flex: 1; min-width: 0; }
+
+    .feed-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .read-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fff1f0;
+      color: #d92d20;
+      border: 1px solid #fecaca;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .fresh-badge {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .cat-mini-tag {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .feed-title { font-size: 15px; font-weight: 800; color: #111827; line-height: 1.4; margin-bottom: 5px; cursor: pointer; }
+    .feed-summary { font-size: 12px; color: #4b5563; line-height: 1.5; margin-bottom: 6px; }
+    .feed-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #6b7280; margin-bottom: 8px; }
+
+    .feed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .act-btn {
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .act-origin { background: #f3f4f6; color: #374151; }
+    .act-article { background: #fff1f0; color: #e63b2e; }
+    .act-video { background: #eef2ff; color: #4338ca; }
+
+    /* Floating Bar */
+    .float-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(66px + env(safe-area-inset-bottom));
+      max-width: 576px;
+      margin: 0 auto;
+      background: #1a2744;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.28);
+      z-index: 35;
+    }
+    .float-info { font-size: 13px; font-weight: 700; }
+    .float-sub { font-size: 11px; opacity: 0.78; }
+    .float-cta {
+      border: none;
+      background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 13px;
+    }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-title { font-size: 15px; font-weight: 800; color: #111827; }
+    .card-hint { font-size: 12px; color: #6b7280; }
+    .label { display: block; font-size: 12px; font-weight: 700; color: #4b5563; margin-bottom: 6px; }
+
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1px solid #e2e6ef;
+      background: #f8f9fc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #111827;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: #e63b2e; background: #ffffff; }
+    .textarea { min-height: 115px; resize: vertical; line-height: 1.6; }
+    .field { margin-bottom: 11px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%); color: #fff; flex: 1; }
+    .btn-navy { background: #1a2744; color: #fff; flex: 1; }
+    .btn-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; flex: 1; }
+    .btn-soft { background: #f1f4f9; color: #1f2937; font-size: 13px; padding: 9px 12px; }
+    .btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; font-size: 13px; padding: 9px 12px; }
+
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      border: 1px solid #e2e6ef;
+      background: #ffffff;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill.active-dark { background: #1a2744; color: #ffffff; border-color: #1a2744; }
+    .pill.active-red { background: #fff1f0; color: #e63b2e; border-color: #ffb8b0; }
+
+    /* Video Studio */
+    .selected-video-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .video-stage {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .video-stage canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .video-empty { color: #94a3b8; font-size: 13px; text-align: center; padding: 18px; line-height: 1.6; }
+
+    .param-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .param-cell { background: #f8f9fc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px; }
+    .param-cell label { display: block; font-size: 11px; color: #6b7280; margin-bottom: 3px; }
+    .param-cell input, .param-cell select { width: 100%; border: none; background: transparent; font-size: 13px; font-weight: 700; color: #111827; outline: none; }
+
+    .progress-wrap { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #4f46e5, #e63b2e); transition: width 0.2s linear; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .metric-box { background: #f8f9fc; border: 1px solid #edf0f7; border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .metric-val { font-size: 18px; font-weight: 800; }
+    .metric-val.good { color: #059669; }
+    .metric-val.warn { color: #d97706; }
+    .metric-val.bad { color: #dc2626; }
+    .metric-lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
+    .diff-box { background: #fafbfd; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; max-height: 220px; overflow-y: auto; }
+    .seg-ai { background: #ede9fe; color: #5b21b6; padding: 1px 3px; border-radius: 4px; }
+
+    .record-item { background: #ffffff; border-radius: 14px; padding: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); margin-bottom: 10px; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 2px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn.active { color: #e63b2e; }
+    .nav-icon { font-size: 18px; line-height: 1; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 132px;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 99;
+      max-width: 88%;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">爆</div>
+      <div class="brand-name">头条爆款改造台</div>
+    </div>
+    <div class="top-actions">
+      <button id="syncRemoteBtn" type="button" class="top-btn sync">🔄 刷新榜单</button>
+      <button id="openAddManualBtn" type="button" class="top-btn">+ 录入</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ==================== TAB 1: DAILY HOT FEED ==================== -->
+    <div id="tabFeed">
+      <div id="syncBanner" class="sync-banner">
+        <span id="syncStatusTxt">正在同步最新云端榜单...</span>
+        <span id="updatedAtBadge" style="opacity:0.9;white-space:nowrap;">--</span>
+      </div>
+
+      <div class="eyebrow">TOUTIAO LIVE PICKS · 5 VERTICALS</div>
+      <div class="head-row">
+        <div>
+          <h1 id="feedHeading" class="page-title">体育</h1>
+          <div id="feedSub" class="page-sub">支持视频转原创文章 &amp; 原视频深度去重</div>
+        </div>
+        <button id="selectAllBtn" type="button" class="select-all-btn">全选本页</button>
+      </div>
+
+      <!-- 5 Verticals + All -->
+      <div class="cat-strip" id="catStrip">
+        <button type="button" class="cat-chip c-sports active" data-cat="sports">
+          <div class="cat-chip-name">体育</div>
+          <div id="cnt_sports" class="cat-chip-num">0 条</div>
+        </button>
+        <button type="button" class="cat-chip c-politics" data-cat="politics">
+          <div class="cat-chip-name">时政</div>
+          <div id="cnt_politics" class="cat-chip-num">0 条</div>
+        </button>
+        <button type="button" class="cat-chip c-intl" data-cat="intl">
+          <div class="cat-chip-name">国际·军事</div>
+          <div id="cnt_intl" class="cat-chip-num">0 条</div>
+        </button>
+        <button type="button" class="cat-chip c-finance" data-cat="finance">
+          <div class="cat-chip-name">财经·科技</div>
+          <div id="cnt_finance" class="cat-chip-num">0 条</div>
+        </button>
+        <button type="button" class="cat-chip c-society" data-cat="society">
+          <div class="cat-chip-name">社会·民生</div>
+          <div id="cnt_society" class="cat-chip-num">0 条</div>
+        </button>
+        <button type="button" class="cat-chip c-all" data-cat="all">
+          <div class="cat-chip-name">全部爆款</div>
+          <div id="cnt_all" class="cat-chip-num">0 条</div>
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-row">
+          <button type="button" class="mini-pill active" data-type="all">全部</button>
+          <button type="button" class="mini-pill" data-type="video">爆款视频</button>
+          <button type="button" class="mini-pill" data-type="article">热门文章</button>
+        </div>
+        <div class="pill-row">
+          <button id="sortReadBtn" type="button" class="mini-pill active">按阅读量排</button>
+          <button id="sortTimeBtn" type="button" class="mini-pill">按时间排</button>
+        </div>
+      </div>
+
+      <!-- Quick Manual Add -->
+      <div id="manualAddCard" class="card hidden">
+        <div class="card-head">
+          <span class="card-title">手动补充一条头条爆款</span>
+          <button id="closeManualBtn" type="button" class="top-btn">收起</button>
+        </div>
+        <div class="field">
+          <input id="mTitle" type="text" class="input" placeholder="粘贴你在今日头条看到的爆款标题..." />
+        </div>
+        <div class="field">
+          <input id="mRead" type="text" class="input" placeholder="可选：当前阅读/播放量（如 56.8万）" />
+        </div>
+        <div class="field">
+          <textarea id="mSummary" class="textarea" style="min-height:68px;" placeholder="可选：粘贴简介、口播要点或原链接..."></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <select id="mCat" class="select" style="flex:1;">
+            <option value="sports">归入：体育</option>
+            <option value="politics">归入：时政</option>
+            <option value="intl">归入：国际·军事</option>
+            <option value="finance">归入：财经·科技</option>
+            <option value="society">归入：社会·民生</option>
+          </select>
+          <select id="mType" class="select" style="flex:1;">
+            <option value="video">类型：爆款视频</option>
+            <option value="article">类型：热门文章</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button id="saveManualBtn" type="button" class="btn btn-primary">添加到榜单</button>
+        </div>
+      </div>
+
+      <div id="feedList"></div>
+    </div>
+
+    <!-- ==================== TAB 2: VIDEO REMIX & DEDUP STUDIO ==================== -->
+    <div id="tabVideo" class="hidden">
+      <div class="eyebrow">VIDEO TO ARTICLE &amp; DEEP DEDUP</div>
+      <h1 class="page-title">视频双模式改造</h1>
+      <div class="page-sub">选定爆款视频后：一键转原创文章，或深度去重画面+声纹发布新视频</div>
+
+      <!-- Current Selected Video Context -->
+      <div id="videoContextBox" class="selected-video-box">
+        <div style="font-size:12px;font-weight:800;color:#4338ca;margin-bottom:4px;">当前选中的爆款视频素材</div>
+        <div id="vCtxTitle" style="font-size:14px;font-weight:800;color:#111827;line-height:1.4;margin-bottom:6px;">
+          尚未从榜单点选视频（可直接去「今日爆款」点任意一条的「🎬 去重改视频」，或在下方直接选手机本地视频）
+        </div>
+        <div id="vCtxMeta" style="font-size:12px;color:#4b5563;margin-bottom:8px;"></div>
+        <div class="btn-row" style="margin-top:0;">
+          <a id="vCtxSearchLink" href="https://so.toutiao.com/" target="_blank" class="btn btn-outline" style="flex:1;padding:8px 10px;font-size:12px;">去头条找原视频</a>
+          <button id="vToArticleBtn" type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12px;">✍️ 一键转原创文章话术</button>
+          <button id="vToScriptBtn" type="button" class="btn btn-indigo" style="flex:1;padding:8px 10px;font-size:12px;">🎙️ 生成新口播+新标题</button>
+        </div>
+      </div>
+
+      <!-- Local Video Picker & Live Preview -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">① 载入原视频并实时预览去重效果</span>
+          <span id="videoInfoLabel" class="card-hint">未选文件</span>
+        </div>
+
+        <div class="video-stage">
+          <div id="videoEmpty" class="video-empty">点击下方按钮从手机相册/电脑选择下载好的原视频<br/>支持横版 16:9 / 竖版 9:16 实时预览与离线去重导出</div>
+          <canvas id="videoCanvas" class="hidden"></canvas>
+        </div>
+        <video id="srcVideo" playsinline webkit-playsinline muted class="hidden"></video>
+        <input id="videoFileInput" type="file" accept="video/*" class="hidden" />
+
+        <div class="btn-row" style="margin-top:0;">
+          <button id="pickVideoBtn" type="button" class="btn btn-navy">选择原视频文件</button>
+          <button id="previewToggleBtn" type="button" class="btn btn-outline" disabled>实时预览</button>
+        </div>
+      </div>
+
+      <!-- Anti-Homogenization Video Remix Controls -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">② 防同质化深度去重参数</span>
+          <span class="card-hint">重写画框·滤镜·MD5·音轨</span>
+        </div>
+
+        <label class="label">画面风格（改变每帧色彩直方图）</label>
+        <div id="videoStylePills" class="pill-grid" style="margin-bottom:12px;">
+          <button type="button" class="pill active-dark" data-vstyle="clean">原味净化</button>
+          <button type="button" class="pill" data-vstyle="news">新闻冷调</button>
+          <button type="button" class="pill" data-vstyle="warm">暖阳胶片</button>
+          <button type="button" class="pill" data-vstyle="bw">黑白纪实</button>
+          <button type="button" class="pill" data-vstyle="magazine">杂志留白画框</button>
+          <button type="button" class="pill" data-vstyle="tech">冷调科技</button>
+        </div>
+
+        <label class="label">防搬运与去重开关（建议多选，彻底规避同质化）</label>
+        <div id="videoFlagPills" class="pill-grid" style="margin-bottom:12px;">
+          <button type="button" class="pill active-red" data-vflag="watermark">裁边去水印(6%)</button>
+          <button type="button" class="pill active-red" data-vflag="enhance">画质增强</button>
+          <button type="button" class="pill active-red" data-vflag="vignette">防搬运暗角+微扰动</button>
+          <button type="button" class="pill active-red" data-vflag="titleBar">叠加顶部原创标题栏</button>
+          <button type="button" class="pill" data-vflag="mirror">水平镜像翻转</button>
+          <button type="button" class="pill" data-vflag="cornerBlur">四角台标遮挡</button>
+          <button type="button" class="pill" data-vflag="muteAudio">去除原声(防声纹查重)</button>
+        </div>
+
+        <div class="field">
+          <label class="label">顶部原创标题条文案（开启「叠加顶部原创标题栏」时直接烧录进画面，极大提升过原创率）</label>
+          <input id="overlayTitleInput" type="text" class="input" placeholder="输入你改写后的新视频吸睛标题..." />
+        </div>
+
+        <div class="param-row">
+          <div class="param-cell">
+            <label>播放变速</label>
+            <select id="videoSpeed">
+              <option value="1">原速 1.0x</option>
+              <option value="1.06" selected>微加速 1.06x</option>
+              <option value="1.12">快节奏 1.12x</option>
+              <option value="0.95">微减速 0.95x</option>
+            </select>
+          </div>
+          <div class="param-cell">
+            <label>掐头(秒)</label>
+            <input id="trimStart" type="number" min="0" step="0.5" value="0.5" />
+          </div>
+          <div class="param-cell">
+            <label>去尾(秒)</label>
+            <input id="trimEnd" type="number" min="0" step="0.5" value="0.5" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="exportVideoBtn" type="button" class="btn btn-primary" disabled>开始深度去重并导出新视频</button>
+        </div>
+
+        <div id="exportProgressArea" class="hidden">
+          <div class="progress-wrap"><div id="exportProgressBar" class="progress-bar"></div></div>
+          <div id="exportStatusText" style="font-size:12px;color:#4b5563;margin-top:6px;text-align:center;">处理中...</div>
+        </div>
+
+        <div id="videoOutputArea" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5;">
+          <div style="font-size:13px;font-weight:800;color:#059669;margin-bottom:8px;">✓ 新原创视频已生成！（已重编码清空元数据与 MD5）</div>
+          <video id="outVideoPreview" controls playsinline style="width:100%;border-radius:10px;background:#000;margin-bottom:8px;"></video>
+          <a id="downloadVideoLink" class="btn btn-primary" style="width:100%;">保存新视频到手机 / 电脑</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: PROMPT & PLAGIARISM CHECKER ==================== -->
+    <div id="tabPrompt" class="hidden">
+      <div class="eyebrow">PROMPT &amp; ORIGINALITY</div>
+      <h1 class="page-title">改写话术与查重</h1>
+      <div class="page-sub">文章改写 / 视频转文章 / 新视频口播词一键生成话术，成品粘回即测原创度</div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">① 生成发给 AI 的防同质化话术</span>
+        </div>
+        <div class="field">
+          <label class="label">改造目标类型</label>
+          <select id="promptStyle" class="select">
+            <option value="今日头条爆款观点文章（短句犀利、有鲜明立场、零AI套话、适合手机阅读）">文章 / 视频转头条爆款观点文</option>
+            <option value="深度时政/体育/国际复盘长文（背景拆解+底层逻辑+独家点评）">深度拆解复盘长文</option>
+            <option value="全新中视频/短视频原创口播解说稿（前3秒强钩子+全口语化+分段画面建议+5个爆款标题）">原视频重生：全新口播解说稿 + 标题</option>
+            <option value="犀利反常识评论体（跳出大众视角提出新观点，强互动引评论区热议）">犀利反常识评论</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label">补充口播/原文素材或字数要求（可选）</label>
+          <input id="promptExtra" type="text" class="input" placeholder="如：每篇900字配3个标题，或粘贴你在原视频里看到的细节数据" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="label">已生成话术（复制发给我，立刻为你写出零抄袭成品）</label>
+          <textarea id="generatedPrompt" class="textarea" style="min-height:150px;" placeholder="在「今日爆款」勾选或点选任意视频/文章后，这里自动生成发给 AI 的专属话术..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="copyGeneratedPromptBtn" type="button" class="btn btn-primary">一键复制话术发给 AI</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">② 成品验收（查重 + 去AI味 + 手机本地保存）</span>
+        </div>
+        <div class="field">
+          <label class="label">新文章 / 新视频标题</label>
+          <input id="outTitle" type="text" class="input" placeholder="粘贴生成的新标题..." />
+        </div>
+        <div class="field">
+          <label class="label">新文章正文 / 新口播稿</label>
+          <textarea id="outBody" class="textarea" placeholder="粘贴生成的成品，自动检测原创度与 AI 套话..."></textarea>
+        </div>
+
+        <div id="checkStats" class="hidden">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div id="statOrig" class="metric-val good">98%</div>
+              <div class="metric-lbl">预估原创度</div>
+            </div>
+            <div class="metric-box">
+              <div id="statWords" class="metric-val" style="color:#1a2744;">0字</div>
+              <div class="metric-lbl">正文字数</div>
+            </div>
+            <div class="metric-box">
+              <div id="statAi" class="metric-val good">0处</div>
+              <div class="metric-lbl">AI高频套话</div>
+            </div>
+          </div>
+          <div id="checkHighlight" class="diff-box"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="copyOutBtn" type="button" class="btn btn-navy">复制去发布</button>
+          <button id="saveOutBtn" type="button" class="btn btn-primary">存到手机本地</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: LOCAL RECORDS ==================== -->
+    <div id="tabRecords" class="hidden">
+      <div class="eyebrow">PRIVATE ARCHIVE</div>
+      <h1 class="page-title">手机本地成品记录</h1>
+      <div class="page-sub">个人成品与记录仅保存在你的设备本地，不上传公开仓库</div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">备用：手动导入榜单 JSON</span>
+        </div>
+        <div class="field">
+          <textarea id="dailyJsonInput" class="textarea" style="min-height:74px;" placeholder="平时点顶部「🔄 刷新榜单」自动同步；也可手动粘贴 JSON 覆盖..."></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button id="importDailyBtn" type="button" class="btn btn-soft" style="flex:1;">手动导入 JSON</button>
+          <button id="clearRecsBtn" type="button" class="btn btn-outline" style="color:#dc2626;">清空成品记录</button>
+        </div>
+      </div>
+
+      <div id="recordsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Floating Selection Bar -->
+  <div id="floatBar" class="float-bar hidden">
+    <div>
+      <div id="floatCountTxt" class="float-info">已选 0 条爆款</div>
+      <div class="float-sub">一键生成反同质化改写话术</div>
+    </div>
+    <button id="floatGenBtn" type="button" class="float-cta">生成并复制话术</button>
+  </div>
+
+  <!-- Bottom 4-Tab Nav -->
+  <div class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="feed">
+      <span class="nav-icon">🔥</span>
+      <span>今日爆款</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="video">
+      <span class="nav-icon">🎬</span>
+      <span>视频改造</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="prompt">
+      <span class="nav-icon">✍️</span>
+      <span>话术·查重</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="records">
+      <span class="nav-icon">📦</span>
+      <span>本地记录</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var FEED_CACHE_KEY = 'tt_gh_feed_cache_v2';
+      var REC_KEY = 'tt_gh_saved_articles_v2';
+
+      var CAT_NAMES = {
+        all: '全部爆款',
+        sports: '体育',
+        politics: '时政',
+        intl: '国际·军事',
+        finance: '财经·科技',
+        society: '社会·民生'
+      };
+
+      var AI_CLICHES = [
+        '总而言之', '综上所述', '值得注意的是', '不可否认', '显而易见',
+        '归根结底', '双刃剑', '众所周知', '一言以蔽之', '毫无疑问',
+        '不仅如此', '与此同时', '换句话说', '毋庸置疑', '引发了广泛关注',
+        '掀起轩然大波', '折射出', '背后反映的', '令人深思', '拭目以待'
+      ];
+
+      var feedData = [];
+      var updatedAt = '';
+      var savedRecords = [];
+      var activeCategory = 'sports';
+      var activeType = 'all';
+      var sortBy = 'read';
+      var selectedIds = {};
+      var currentVideoItem = null;
+
+      var videoStyle = 'clean';
+      var videoFlags = {
+        watermark: true,
+        enhance: true,
+        vignette: true,
+        titleBar: true,
+        mirror: false,
+        cornerBlur: false,
+        muteAudio: false
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+      }
+
+      function copyText(text, msg) {
+        if (!text) return;
+        function ok() { showToast(msg || '已复制到剪贴板'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          ok();
+        }
+      }
+
+      function escapeHtml(s) {
+        return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function loadLocalCache() {
+        try {
+          var cached = localStorage.getItem(FEED_CACHE_KEY);
+          if (cached) {
+            var obj = JSON.parse(cached);
+            if (obj && Array.isArray(obj.items)) {
+              feedData = obj.items;
+              updatedAt = obj.updatedAt || '';
+            }
+          }
+        } catch (e) {}
+
+        try {
+          var rawRec = localStorage.getItem(REC_KEY);
+          if (rawRec) {
+            var arr = JSON.parse(rawRec);
+            if (Array.isArray(arr)) savedRecords = arr;
+          }
+        } catch (e) {}
+      }
+
+      function saveFeedCache() {
+        try {
+          localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ updatedAt: updatedAt, items: feedData }));
+        } catch (e) {}
+      }
+
+      function saveRecords() {
+        try { localStorage.setItem(REC_KEY, JSON.stringify(savedRecords)); } catch (e) {}
+      }
+
+      function fetchRemoteFeed(isManual) {
+        var btn = $('syncRemoteBtn');
+        btn.textContent = '同步中...';
+        fetch('./feed.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            var items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+            if (items.length === 0) throw new Error('empty');
+            feedData = items;
+            updatedAt = (data && data.updatedAt) ? data.updatedAt : '刚刚同步';
+            saveFeedCache();
+            $('syncBanner').classList.remove('offline');
+            $('syncStatusTxt').textContent = '✓ 云端已实时同步（共 ' + items.length + ' 条，每3小时更新）';
+            $('updatedAtBadge').textContent = updatedAt;
+            renderFeed();
+            if (isManual) showToast('已刷新至最新榜单（' + updatedAt + '）');
+          })
+          .catch(function () {
+            $('syncBanner').classList.add('offline');
+            if (feedData.length > 0) {
+              $('syncStatusTxt').textContent = '离线模式：显示本地缓存（' + feedData.length + ' 条）';
+              $('updatedAtBadge').textContent = updatedAt || '缓存';
+            } else {
+              $('syncStatusTxt').textContent = '未拉取到云端 feed.json';
+              $('updatedAtBadge').textContent = '未同步';
+            }
+            renderFeed();
+            if (isManual) showToast('暂未连接到云端最新数据，显示本地缓存');
+          })
+          .finally(function () {
+            btn.textContent = '🔄 刷新榜单';
+          });
+      }
+
+      function getReadScore(item) {
+        if (typeof item.readCountNum === 'number') return item.readCountNum;
+        if (typeof item.heatRank === 'number') return item.heatRank * 10000;
+        return 0;
+      }
+
+      function getFilteredItems() {
+        var list = feedData.filter(function (item) {
+          if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+          if (activeType !== 'all' && item.type !== activeType) return false;
+          return true;
+        });
+        list.sort(function (a, b) {
+          if (sortBy === 'time') return (b.ts || 0) - (a.ts || 0);
+          return getReadScore(b) - getReadScore(a);
+        });
+        return list;
+      }
+
+      function getSelectedItems() {
+        return feedData.filter(function (item) { return !!selectedIds[item.id]; });
+      }
+
+      function isWithin12Hours(item) {
+        if (!updatedAt || !item.date) return false;
+        var uDay = updatedAt.slice(0, 10);
+        return item.date.slice(0, 10) === uDay;
+      }
+
+      function updateCountsAndFloatBar() {
+        var cats = ['sports', 'politics', 'intl', 'finance', 'society'];
+        for (var i = 0; i < cats.length; i++) {
+          var c = cats[i];
+          var el = $('cnt_' + c);
+          if (el) {
+            var n = feedData.filter(function (x) { return x.category === c; }).length;
+            el.textContent = n + ' 条';
+          }
+        }
+        if ($('cnt_all')) $('cnt_all').textContent = feedData.length + ' 条';
+
+        $('feedHeading').textContent = CAT_NAMES[activeCategory] || '全部爆款';
+        var visible = getFilteredItems();
+        $('feedSub').textContent = (updatedAt ? ('更新于 ' + updatedAt + ' · ') : '') + visible.length + ' 条热门 · 可转文章或直接视频去重';
+
+        var allChecked = visible.length > 0 && visible.every(function (it) { return !!selectedIds[it.id]; });
+        $('selectAllBtn').textContent = allChecked ? '取消全选' : '全选本页';
+
+        var sel = getSelectedItems();
+        var bar = $('floatBar');
+        if (sel.length > 0 && !$('tabFeed').classList.contains('hidden')) {
+          bar.classList.remove('hidden');
+          $('floatCountTxt').textContent = '已选 ' + sel.length + ' 条爆款素材';
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+
+      function buildPromptForItems(items, forcedMode) {
+        var style = $('promptStyle').value;
+        var extra = $('promptExtra').value.trim();
+
+        var goalDesc = style;
+        if (forcedMode === 'video2article') {
+          goalDesc = '【爆款视频 → 全新原创图文】请把这条热门视频的主题与核心看点，彻底重构为一篇 900~1200 字高原创今日头条深度观点文章（配 3 个高点击标题，适合手机快速阅读）';
+        } else if (forcedMode === 'video2newscript') {
+          goalDesc = '【原视频重生 → 全新原创视频口播稿】请彻底改写原视频解说角度，输出：① 5个高点击新视频标题 + 封面吸睛大字（10字内）；② 全新口语化口播解说稿（前3秒强悬念钩子，零AI味，方便我重新配音彻底规避声纹同质化）；③ 5个精准流量标签';
+        }
+
+        var lines = [
+          '请帮我基于以下今日头条实时爆款素材，创作【高质量、零同质化风险、零抄袭风险】的全新原创内容：',
+          '',
+          '【创作目标】' + goalDesc,
+          extra ? ('【补充要求】' + extra) : '【标题要求】先给 3~5 个不同切入点的高点击爆款标题，再输出可直接发布的完整成品',
+          '【严格原创防同质化红线】',
+          '1. 严禁顺叙照搬原新闻/原视频结构，必须更换独家切入视角（反常识矛盾点 / 底层逻辑 / 普通人利益感受）；',
+          '2. 保留真实准确的事实与数据，全部用你自己的生动表达重写，避免任何长句雷同；',
+          '3. 彻底去除AI腔（禁用：总而言之、综上所述、值得注意的是、不可否认、双刃剑、显而易见、拭目以待等）；',
+          '4. 结尾设计一句能激发今日头条评论区热议的观点或提问。',
+          '',
+          '【选中的爆款素材（共 ' + items.length + ' 条）】'
+        ];
+
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var rTxt = it.readCount ? ('当前阅读/热度：' + it.readCount) : (it.heatLabel || '热门');
+          lines.push('');
+          lines.push('素材 ' + (i + 1) + '（' + (CAT_NAMES[it.category] || it.category) + ' · ' + (it.type === 'video' ? '爆款视频' : '热门文章') + ' · ' + rTxt + '）：');
+          lines.push('原标题：' + it.title);
+          if (it.summary) lines.push('核心要点：' + it.summary);
+          if (it.date) lines.push('发布时间：' + it.date);
+        }
+        return lines.join('\n');
+      }
+
+      function openVideoStudioWithItem(item) {
+        currentVideoItem = item;
+        $('vCtxTitle').textContent = item.title;
+        $('vCtxMeta').textContent = (CAT_NAMES[item.category] || '') + ' · ' +
+          (item.readCount ? ('当前阅读/热度 ' + item.readCount) : (item.heatLabel || '')) + ' · ' + (item.date || '');
+        var sUrl = 'https://so.toutiao.com/search?dvpf=pc&source=input&keyword=' + encodeURIComponent(item.keyword || item.title.slice(0, 24));
+        $('vCtxSearchLink').href = sUrl;
+        $('overlayTitleInput').value = item.title.slice(0, 22);
+        switchTab('video');
+        showToast('已载入视频改造台：可转文章，也可直接去重导出新视频');
+      }
+
+      function renderFeed() {
+        var list = getFilteredItems();
+        var box = $('feedList');
+        box.innerHTML = '';
+
+        if (list.length === 0) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:28px;">当前筛选下暂无数据，请切换频道或点顶部「🔄 刷新榜单」</div>';
+          updateCountsAndFloatBar();
+          return;
+        }
+
+        for (var i = 0; i < list.length; i++) {
+          (function (item) {
+            var isChecked = !!selectedIds[item.id];
+            var card = document.createElement('div');
+            card.className = 'feed-card' + (isChecked ? ' checked' : '');
+
+            var checkWrap = document.createElement('div');
+            checkWrap.className = 'check-wrap';
+            var chk = document.createElement('div');
+            chk.className = 'custom-check';
+            chk.textContent = isChecked ? '✓' : '';
+            chk.onclick = function () { selectedIds[item.id] = !selectedIds[item.id]; renderFeed(); };
+            checkWrap.appendChild(chk);
+            card.appendChild(checkWrap);
+
+            var thumb = document.createElement('div');
+            thumb.className = 'thumb-box ' + (item.category || 'sports');
+            thumb.innerHTML = '<div class="thumb-icon">' + (item.type === 'video' ? '▶' : '📰') + '</div>' +
+              '<div class="thumb-type">' + (item.type === 'video' ? '爆款视频' : '热门文章') + '</div>';
+            thumb.onclick = function () {
+              if (item.type === 'video') openVideoStudioWithItem(item);
+              else { selectedIds[item.id] = !selectedIds[item.id]; renderFeed(); }
+            };
+            card.appendChild(thumb);
+
+            var main = document.createElement('div');
+            main.className = 'feed-main';
+
+            var badges = document.createElement('div');
+            badges.className = 'feed-badges';
+            var readLabel = item.readCount || item.heatLabel || '高热';
+            badges.innerHTML = '<span class="read-badge">👁 当前阅读/热度：' + escapeHtml(readLabel) + '</span>' +
+              (isWithin12Hours(item) ? '<span class="fresh-badge">今日最新</span>' : '') +
+              '<span class="cat-mini-tag">' + escapeHtml(CAT_NAMES[item.category] || item.category) + '</span>';
+            main.appendChild(badges);
+
+            var title = document.createElement('div');
+            title.className = 'feed-title';
+            title.textContent = item.title;
+            title.onclick = function () { selectedIds[item.id] = !selectedIds[item.id]; renderFeed(); };
+            main.appendChild(title);
+
+            if (item.summary) {
+              var sum = document.createElement('div');
+              sum.className = 'feed-summary';
+              sum.textContent = item.summary;
+              main.appendChild(sum);
+            }
+
+            var meta = document.createElement('div');
+            meta.className = 'feed-meta';
+            meta.innerHTML = '<span>' + escapeHtml(item.source || '今日头条') + '</span><span>🕒 ' + escapeHtml(item.date || '') + '</span>';
+            main.appendChild(meta);
+
+            var actions = document.createElement('div');
+            actions.className = 'feed-actions';
+
+            var searchUrl = 'https://so.toutiao.com/search?dvpf=pc&source=input&keyword=' + encodeURIComponent(item.keyword || item.title.slice(0, 24));
+            var link = document.createElement('a');
+            link.href = searchUrl;
+            link.target = '_blank';
+            link.className = 'act-btn act-origin';
+            link.textContent = item.type === 'video' ? '看原视频' : '看原文';
+            actions.appendChild(link);
+
+            var toArtBtn = document.createElement('button');
+            toArtBtn.type = 'button';
+            toArtBtn.className = 'act-btn act-article';
+            toArtBtn.textContent = item.type === 'video' ? '✍️ 视频转文章' : '✍️ 改写文章';
+            toArtBtn.onclick = function () {
+              var p = buildPromptForItems([item], item.type === 'video' ? 'video2article' : 'normal');
+              $('generatedPrompt').value = p;
+              copyText(p, '已复制改写话术！直接粘贴发给我即可出稿');
+              switchTab('prompt');
+            };
+            actions.appendChild(toArtBtn);
+
+            if (item.type === 'video') {
+              var toVidBtn = document.createElement('button');
+              toVidBtn.type = 'button';
+              toVidBtn.className = 'act-btn act-video';
+              toVidBtn.textContent = '🎬 去重改视频';
+              toVidBtn.onclick = function () { openVideoStudioWithItem(item); };
+              actions.appendChild(toVidBtn);
+            }
+
+            main.appendChild(actions);
+            card.appendChild(main);
+            box.appendChild(card);
+          })(list[i]);
+        }
+
+        updateCountsAndFloatBar();
+      }
+
+      /* ========== Navigation ========== */
+      function switchTab(tab) {
+        $('tabFeed').classList.toggle('hidden', tab !== 'feed');
+        $('tabVideo').classList.toggle('hidden', tab !== 'video');
+        $('tabPrompt').classList.toggle('hidden', tab !== 'prompt');
+        $('tabRecords').classList.toggle('hidden', tab !== 'records');
+        var btns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+        }
+        updateCountsAndFloatBar();
+        if (tab === 'records') renderRecords();
+        window.scrollTo(0, 0);
+      }
+
+      var navBtns = document.querySelectorAll('.nav-btn');
+      for (var i = 0; i < navBtns.length; i++) {
+        (function (b) { b.onclick = function () { switchTab(b.getAttribute('data-tab')); }; })(navBtns[i]);
+      }
+
+      $('syncRemoteBtn').onclick = function () { fetchRemoteFeed(true); };
+
+      var catChips = document.querySelectorAll('.cat-chip');
+      for (var i = 0; i < catChips.length; i++) {
+        (function (chip) {
+          chip.onclick = function () {
+            for (var j = 0; j < catChips.length; j++) catChips[j].classList.remove('active');
+            chip.classList.add('active');
+            activeCategory = chip.getAttribute('data-cat');
+            renderFeed();
+          };
+        })(catChips[i]);
+      }
+
+      var typePills = document.querySelectorAll('[data-type]');
+      for (var i = 0; i < typePills.length; i++) {
+        (function (p) {
+          p.onclick = function () {
+            for (var j = 0; j < typePills.length; j++) typePills[j].classList.remove('active');
+            p.classList.add('active');
+            activeType = p.getAttribute('data-type');
+            renderFeed();
+          };
+        })(typePills[i]);
+      }
+
+      $('sortReadBtn').onclick = function () {
+        sortBy = 'read';
+        $('sortReadBtn').classList.add('active');
+        $('sortTimeBtn').classList.remove('active');
+        renderFeed();
+      };
+
+      $('sortTimeBtn').onclick = function () {
+        sortBy = 'time';
+        $('sortTimeBtn').classList.add('active');
+        $('sortReadBtn').classList.remove('active');
+        renderFeed();
+      };
+
+      $('selectAllBtn').onclick = function () {
+        var visible = getFilteredItems();
+        var allChecked = visible.length > 0 && visible.every(function (it) { return !!selectedIds[it.id]; });
+        for (var i = 0; i < visible.length; i++) selectedIds[visible[i].id] = !allChecked;
+        renderFeed();
+      };
+
+      $('floatGenBtn').onclick = function () {
+        var sel = getSelectedItems();
+        if (sel.length === 0) return;
+        var p = buildPromptForItems(sel, 'normal');
+        $('generatedPrompt').value = p;
+        copyText(p, '已复制 ' + sel.length + ' 条爆款的改写话术！发给我即可出稿');
+        switchTab('prompt');
+      };
+
+      $('promptStyle').onchange = function () {
+        var sel = getSelectedItems();
+        if (sel.length > 0) $('generatedPrompt').value = buildPromptForItems(sel, 'normal');
+      };
+
+      $('promptExtra').oninput = function () {
+        var sel = getSelectedItems();
+        if (sel.length > 0) $('generatedPrompt').value = buildPromptForItems(sel, 'normal');
+      };
+
+      $('copyGeneratedPromptBtn').onclick = function () {
+        var txt = $('generatedPrompt').value.trim();
+        if (!txt) { showToast('请先在「今日爆款」选择素材'); return; }
+        copyText(txt, '话术已复制！直接发给我即可出稿');
+      };
+
+      /* ========== Video Context Dual Buttons ========== */
+      $('vToArticleBtn').onclick = function () {
+        var item = currentVideoItem || {
+          category: 'sports',
+          type: 'video',
+          title: $('overlayTitleInput').value.trim() || '当前选中的头条爆款视频',
+          summary: '',
+          readCount: '热门'
+        };
+        var p = buildPromptForItems([item], 'video2article');
+        $('generatedPrompt').value = p;
+        copyText(p, '已复制「视频转原创文章」话术！发给我立刻生成文章');
+        switchTab('prompt');
+      };
+
+      $('vToScriptBtn').onclick = function () {
+        var item = currentVideoItem || {
+          category: 'sports',
+          type: 'video',
+          title: $('overlayTitleInput').value.trim() || '当前选中的头条爆款视频',
+          summary: '',
+          readCount: '热门'
+        };
+        var p = buildPromptForItems([item], 'video2newscript');
+        $('generatedPrompt').value = p;
+        copyText(p, '已复制「新视频口播+5个标题」话术！发给我重写解说词');
+        switchTab('prompt');
+      };
+
+      /* ========== Video Deep Dedup Engine (Canvas + MediaRecorder) ========== */
+      var vStylePills = document.querySelectorAll('#videoStylePills .pill');
+      for (var i = 0; i < vStylePills.length; i++) {
+        (function (p) {
+          p.onclick = function () {
+            for (var j = 0; j < vStylePills.length; j++) vStylePills[j].classList.remove('active-dark');
+            p.classList.add('active-dark');
+            videoStyle = p.getAttribute('data-vstyle');
+            drawVideoFrame();
+          };
+        })(vStylePills[i]);
+      }
+
+      var vFlagPills = document.querySelectorAll('#videoFlagPills .pill');
+      for (var i = 0; i < vFlagPills.length; i++) {
+        (function (p) {
+          p.onclick = function () {
+            var k = p.getAttribute('data-vflag');
+            videoFlags[k] = !videoFlags[k];
+            p.classList.toggle('active-red', videoFlags[k]);
+            drawVideoFrame();
+          };
+        })(vFlagPills[i]);
+      }
+
+      var srcVideo = $('srcVideo');
+      var videoCanvas = $('videoCanvas');
+      var vCtx = videoCanvas.getContext('2d');
+      var previewAnimId = null;
+      var isPreviewing = false;
+      var isExporting = false;
+      var currentVideoFileName = '';
+
+      function getVideoFilter() {
+        var parts = [];
+        if (videoStyle === 'clean') parts.push('brightness(1.03) contrast(1.04) saturate(1.05)');
+        else if (videoStyle === 'news') parts.push('contrast(1.09) saturate(0.85) hue-rotate(-8deg)');
+        else if (videoStyle === 'warm') parts.push('sepia(0.22) contrast(1.05) saturate(1.18) brightness(1.03)');
+        else if (videoStyle === 'bw') parts.push('grayscale(1) contrast(1.18)');
+        else if (videoStyle === 'magazine') parts.push('contrast(1.05) saturate(0.96) brightness(1.02)');
+        else if (videoStyle === 'tech') parts.push('contrast(1.14) saturate(1.22) hue-rotate(-14deg)');
+        if (videoFlags.enhance) parts.push('contrast(1.07) saturate(1.08)');
+        return parts.join(' ');
+      }
+
+      function drawVideoFrame() {
+        if (!srcVideo.videoWidth || !srcVideo.videoHeight) return;
+        var w = videoCanvas.width;
+        var h = videoCanvas.height;
+
+        vCtx.save();
+        vCtx.clearRect(0, 0, w, h);
+
+        var padX = 0;
+        var padY = 0;
+        if (videoStyle === 'magazine') {
+          vCtx.fillStyle = '#f8f8f6';
+          vCtx.fillRect(0, 0, w, h);
+          padX = Math.round(w * 0.045);
+          padY = Math.round(h * 0.055);
+        }
+
+        var titleBarH = (videoFlags.titleBar && $('overlayTitleInput').value.trim()) ? Math.round(h * 0.11) : 0;
+        var crop = videoFlags.watermark ? 0.06 : 0.02;
+        var sx = Math.round(srcVideo.videoWidth * crop);
+        var sy = Math.round(srcVideo.videoHeight * crop);
+        var sw = Math.max(10, srcVideo.videoWidth - sx * 2);
+        var sh = Math.max(10, srcVideo.videoHeight - sy * 2);
+
+        var dw = w - padX * 2;
+        var dh = h - padY * 2 - titleBarH;
+        var dy = padY + titleBarH;
+
+        vCtx.filter = getVideoFilter();
+        if (videoFlags.mirror) {
+          vCtx.translate(w, 0);
+          vCtx.scale(-1, 1);
+        }
+        vCtx.drawImage(srcVideo, sx, sy, sw, sh, padX, dy, dw, dh);
+        vCtx.restore();
+
+        // Top Original Title Banner (strongly breaks visual fingerprint!)
+        if (titleBarH > 0) {
+          var barText = $('overlayTitleInput').value.trim();
+          vCtx.save();
+          vCtx.fillStyle = '#111827';
+          vCtx.fillRect(padX, padY, dw, titleBarH);
+          vCtx.fillStyle = '#ff4d3d';
+          vCtx.fillRect(padX, padY + titleBarH - 3, dw, 3);
+          vCtx.fillStyle = '#ffffff';
+          var fSize = Math.max(16, Math.round(titleBarH * 0.48));
+          vCtx.font = 'bold ' + fSize + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+          vCtx.textAlign = 'center';
+          vCtx.textBaseline = 'middle';
+          vCtx.fillText(barText.slice(0, 26), w / 2, padY + titleBarH / 2);
+          vCtx.restore();
+        }
+
+        // Corner watermark masks
+        if (videoFlags.cornerBlur) {
+          vCtx.save();
+          vCtx.fillStyle = 'rgba(15, 23, 42, 0.42)';
+          var bw = Math.round(dw * 0.17);
+          var bh = Math.round(dh * 0.085);
+          vCtx.fillRect(padX + dw - bw - 8, dy + 8, bw, bh);
+          vCtx.fillRect(padX + dw - bw - 8, dy + dh - bh - 8, bw, bh);
+          vCtx.restore();
+        }
+
+        // Anti-dup vignette & micro-frame variance
+        if (videoFlags.vignette) {
+          vCtx.save();
+          var grad = vCtx.createRadialGradient(w / 2, dy + dh / 2, w * 0.34, w / 2, dy + dh / 2, w * 0.72);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, 'rgba(0,0,0,0.22)');
+          vCtx.fillStyle = grad;
+          vCtx.fillRect(padX, dy, dw, dh);
+          vCtx.fillStyle = 'rgba(255,255,255,' + (0.004 + Math.random() * 0.004).toFixed(4) + ')';
+          vCtx.fillRect(padX, dy, dw, dh);
+          vCtx.restore();
+        }
+      }
+
+      $('overlayTitleInput').oninput = function () { drawVideoFrame(); };
+
+      function previewLoop() {
+        if (!isPreviewing && !isExporting) return;
+        drawVideoFrame();
+        previewAnimId = requestAnimationFrame(previewLoop);
+      }
+
+      $('pickVideoBtn').onclick = function () { $('videoFileInput').click(); };
+
+      $('videoFileInput').onchange = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        currentVideoFileName = file.name.replace(/\.[^.]+$/, '');
+        srcVideo.src = URL.createObjectURL(file);
+        srcVideo.load();
+        srcVideo.onloadedmetadata = function () {
+          var maxW = 1280;
+          var scale = srcVideo.videoWidth > maxW ? (maxW / srcVideo.videoWidth) : 1;
+          videoCanvas.width = Math.round(srcVideo.videoWidth * scale);
+          videoCanvas.height = Math.round(srcVideo.videoHeight * scale);
+          $('videoEmpty').classList.add('hidden');
+          videoCanvas.classList.remove('hidden');
+          $('videoInfoLabel').textContent = srcVideo.videoWidth + '×' + srcVideo.videoHeight + ' · ' + Math.round(srcVideo.duration) + '秒';
+          $('previewToggleBtn').disabled = false;
+          $('exportVideoBtn').disabled = false;
+          $('videoOutputArea').classList.add('hidden');
+          srcVideo.currentTime = Math.min(0.5, srcVideo.duration * 0.1);
+        };
+        srcVideo.onseeked = function () { if (!isPreviewing && !isExporting) drawVideoFrame(); };
+      };
+
+      $('previewToggleBtn').onclick = function () {
+        if (isExporting) return;
+        if (isPreviewing) {
+          isPreviewing = false;
+          srcVideo.pause();
+          cancelAnimationFrame(previewAnimId);
+          $('previewToggleBtn').textContent = '实时预览';
+        } else {
+          isPreviewing = true;
+          srcVideo.muted = !!videoFlags.muteAudio;
+          srcVideo.playbackRate = parseFloat($('videoSpeed').value) || 1;
+          srcVideo.play();
+          $('previewToggleBtn').textContent = '暂停预览';
+          previewLoop();
+        }
+      };
+
+      $('exportVideoBtn').onclick = function () {
+        if (isExporting || !srcVideo.duration) return;
+        if (typeof MediaRecorder === 'undefined' || !videoCanvas.captureStream) {
+          showToast('当前浏览器不支持视频导出，请用 Chrome / 夸克 / 系统浏览器打开');
+          return;
+        }
+        isPreviewing = false;
+        cancelAnimationFrame(previewAnimId);
+        $('previewToggleBtn').textContent = '实时预览';
+
+        var speed = parseFloat($('videoSpeed').value) || 1;
+        var tStart = Math.max(0, parseFloat($('trimStart').value) || 0);
+        var tEndCut = Math.max(0, parseFloat($('trimEnd').value) || 0);
+        var endAt = Math.max(tStart + 1, srcVideo.duration - tEndCut);
+        if (tStart >= srcVideo.duration - 0.5) { tStart = 0; endAt = srcVideo.duration; }
+
+        isExporting = true;
+        $('exportVideoBtn').disabled = true;
+        $('exportVideoBtn').textContent = '正在深度去重重编码...';
+        $('exportProgressArea').classList.remove('hidden');
+        $('videoOutputArea').classList.add('hidden');
+
+        var stream = videoCanvas.captureStream(30);
+        if (!videoFlags.muteAudio) {
+          try {
+            var vStream = srcVideo.captureStream ? srcVideo.captureStream() : (srcVideo.mozCaptureStream ? srcVideo.mozCaptureStream() : null);
+            if (vStream) {
+              var aTracks = vStream.getAudioTracks();
+              for (var i = 0; i < aTracks.length; i++) stream.addTrack(aTracks[i]);
+            }
+          } catch (err) {}
+        }
+
+        var mime = '';
+        var candidates = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+        for (var m = 0; m < candidates.length; m++) {
+          if (MediaRecorder.isTypeSupported(candidates[m])) { mime = candidates[m]; break; }
+        }
+
+        var chunks = [];
+        var recorder;
+        try {
+          recorder = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(stream);
+        } catch (err) {
+          isExporting = false;
+          $('exportVideoBtn').disabled = false;
+          $('exportVideoBtn').textContent = '开始深度去重并导出新视频';
+          showToast('录制初始化失败，请换用 Chrome 或夸克浏览器');
+          return;
+        }
+
+        recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = function () {
+          isExporting = false;
+          cancelAnimationFrame(previewAnimId);
+          $('exportVideoBtn').disabled = false;
+          $('exportVideoBtn').textContent = '开始深度去重并导出新视频';
+          $('exportProgressBar').style.width = '100%';
+          $('exportStatusText').textContent = '导出完成！';
+
+          var ext = (mime && mime.indexOf('mp4') !== -1) ? 'mp4' : 'webm';
+          var blob = new Blob(chunks, { type: mime || 'video/webm' });
+          var outUrl = URL.createObjectURL(blob);
+          $('outVideoPreview').src = outUrl;
+          var dl = $('downloadVideoLink');
+          dl.href = outUrl;
+          dl.download = (currentVideoFileName || 'video') + '_深度去重原创.' + ext;
+          $('videoOutputArea').classList.remove('hidden');
+
+          var sizeMb = (blob.size / 1024 / 1024).toFixed(1);
+          var d = new Date();
+          function pad(n) { return n < 10 ? '0' + n : '' + n; }
+          savedRecords.unshift({
+            id: 'vid_' + Date.now(),
+            category: '视频去重',
+            title: (currentVideoFileName || '原视频') + '（' + videoStyle + ' · ' + speed + 'x）',
+            body: '大小: ' + sizeMb + 'MB | 格式: ' + ext.toUpperCase() + (videoFlags.muteAudio ? ' | 已去原声防声纹查重' : ''),
+            time: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())
+          });
+          saveRecords();
+          showToast('深度去重视频已生成（' + sizeMb + ' MB）');
+        };
+
+        srcVideo.muted = !!videoFlags.muteAudio;
+        srcVideo.playbackRate = speed;
+        srcVideo.currentTime = tStart;
+        srcVideo.onseeked = function () {
+          srcVideo.onseeked = null;
+          recorder.start(250);
+          srcVideo.play();
+          previewLoop();
+          var watcher = setInterval(function () {
+            if (!isExporting) { clearInterval(watcher); return; }
+            var pct = Math.min(99, Math.max(0, Math.round(((srcVideo.currentTime - tStart) / (endAt - tStart)) * 100)));
+            $('exportProgressBar').style.width = pct + '%';
+            $('exportStatusText').textContent = '正在重构画面帧与清空元数据... ' + pct + '%';
+            if (srcVideo.ended || srcVideo.currentTime >= endAt) {
+              clearInterval(watcher);
+              srcVideo.pause();
+              if (recorder.state !== 'inactive') recorder.stop();
+            }
+          }, 150);
+        };
+      };
+
+      /* ========== Manual Add Item ========== */
+      $('openAddManualBtn').onclick = function () {
+        switchTab('feed');
+        $('manualAddCard').classList.toggle('hidden');
+      };
+      $('closeManualBtn').onclick = function () { $('manualAddCard').classList.add('hidden'); };
+      $('saveManualBtn').onclick = function () {
+        var t = $('mTitle').value.trim();
+        if (!t) { showToast('请输入爆款标题'); return; }
+        var rTxt = $('mRead').value.trim() || '手动精选';
+        var d = new Date();
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
+        var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        var tsNum = Number(d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()));
+        var newItem = {
+          id: 'manual_' + Date.now(),
+          category: $('mCat').value,
+          type: $('mType').value,
+          title: t,
+          summary: $('mSummary').value.trim(),
+          date: dateStr,
+          ts: tsNum,
+          readCount: rTxt,
+          readCountNum: 99999999,
+          heatLabel: '⭐ 手动录入',
+          source: '手动录入',
+          keyword: t.slice(0, 24)
+        };
+        feedData.unshift(newItem);
+        saveFeedCache();
+        $('mTitle').value = '';
+        $('mRead').value = '';
+        $('mSummary').value = '';
+        $('manualAddCard').classList.add('hidden');
+        renderFeed();
+        showToast('已加入榜单');
+      };
+
+      /* ========== Output Originality Checker ========== */
+      function cleanStr(s) {
+        return (s || '').replace(/[\s，。！？、；：“”‘’（）【】《》—…·\-_,.;:!?'"()\[\]{}\/\\]/g, '');
+      }
+
+      function checkOutputArticle() {
+        var body = $('outBody').value.trim();
+        if (!body) { $('checkStats').classList.add('hidden'); return; }
+        $('checkStats').classList.remove('hidden');
+
+        var refText = $('generatedPrompt').value || '';
+        var cleanRef = cleanStr(refText);
+        var cleanOut = cleanStr(body);
+
+        var origRate = 98;
+        if (cleanRef.length >= 4 && cleanOut.length >= 4) {
+          var refSet = {};
+          for (var i = 0; i <= cleanRef.length - 4; i++) refSet[cleanRef.substr(i, 4)] = true;
+          var hit = 0;
+          var total = cleanOut.length - 3;
+          for (var j = 0; j <= cleanOut.length - 4; j++) {
+            if (refSet[cleanOut.substr(j, 4)]) hit++;
+          }
+          origRate = Math.max(0, 100 - Math.round((hit / total) * 100));
+        }
+
+        var aiCount = 0;
+        var html = escapeHtml(body).replace(/\n/g, '<br/>');
+        for (var k = 0; k < AI_CLICHES.length; k++) {
+          var w = AI_CLICHES[k];
+          var matches = body.match(new RegExp(w, 'g'));
+          if (matches) {
+            aiCount += matches.length;
+            html = html.split(w).join('<span class="seg-ai">' + w + '</span>');
+          }
+        }
+
+        $('statOrig').textContent = origRate + '%';
+        $('statOrig').className = 'metric-val ' + (origRate >= 85 ? 'good' : (origRate >= 70 ? 'warn' : 'bad'));
+        $('statWords').textContent = cleanOut.length + '字';
+        $('statAi').textContent = aiCount + '处';
+        $('statAi').className = 'metric-val ' + (aiCount === 0 ? 'good' : (aiCount <= 2 ? 'warn' : 'bad'));
+        $('checkHighlight').innerHTML = html;
+      }
+
+      $('outBody').oninput = checkOutputArticle;
+
+      $('copyOutBtn').onclick = function () {
+        var t = $('outTitle').value.trim();
+        var b = $('outBody').value.trim();
+        if (!t && !b) { showToast('还没有粘贴成品'); return; }
+        copyText((t ? t + '\n\n' : '') + b, '已复制成品，可直接去发布');
+      };
+
+      $('saveOutBtn').onclick = function () {
+        var t = $('outTitle').value.trim() || '未命名成品';
+        var b = $('outBody').value.trim();
+        if (!b) { showToast('请先粘贴正文再保存'); return; }
+        var d = new Date();
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
+        savedRecords.unshift({
+          id: 'art_' + Date.now(),
+          category: CAT_NAMES[activeCategory] || '原创成品',
+          title: t,
+          body: b,
+          time: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())
+        });
+        saveRecords();
+        showToast('已保存到本地记录');
+      };
+
+      $('importDailyBtn').onclick = function () {
+        var raw = $('dailyJsonInput').value.trim();
+        if (!raw) { showToast('请先粘贴 JSON'); return; }
+        try {
+          var parsed = JSON.parse(raw);
+          var items = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (!items || items.length === 0) throw new Error('empty');
+          feedData = items;
+          updatedAt = (parsed && parsed.updatedAt) ? parsed.updatedAt : '手动导入';
+          selectedIds = {};
+          saveFeedCache();
+          $('dailyJsonInput').value = '';
+          renderFeed();
+          switchTab('feed');
+          showToast('已导入 ' + items.length + ' 条爆款');
+        } catch (err) {
+          showToast('JSON 格式有误');
+        }
+      };
+
+      function renderRecords() {
+        var box = $('recordsContainer');
+        box.innerHTML = '';
+        if (savedRecords.length === 0) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:28px;">还没有保存成品记录</div>';
+          return;
+        }
+        for (var i = 0; i < savedRecords.length; i++) {
+          (function (rec, idx) {
+            var el = document.createElement('div');
+            el.className = 'record-item';
+            el.innerHTML = '<div style="font-size:15px;font-weight:800;margin-bottom:5px;">' + escapeHtml(rec.title) + '</div>' +
+              '<div style="font-size:12px;color:#6b7280;margin-bottom:8px;">' + escapeHtml(rec.category) + ' · ' + escapeHtml(rec.time) + '</div>' +
+              '<div style="font-size:13px;color:#4b5563;line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + escapeHtml(rec.body) + '</div>';
+
+            var row = document.createElement('div');
+            row.className = 'btn-row';
+            row.style.marginTop = '0';
+
+            var cBtn = document.createElement('button');
+            cBtn.type = 'button';
+            cBtn.className = 'btn btn-soft';
+            cBtn.style.flex = '1';
+            cBtn.textContent = '一键复制';
+            cBtn.onclick = function () { copyText(rec.title + '\n\n' + rec.body, '已复制全文'); };
+            row.appendChild(cBtn);
+
+            var dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'btn btn-outline';
+            dBtn.style.color = '#dc2626';
+            dBtn.textContent = '删除';
+            dBtn.onclick = function () {
+              savedRecords.splice(idx, 1);
+              saveRecords();
+              renderRecords();
+              showToast('已删除');
+            };
+            row.appendChild(dBtn);
+
+            el.appendChild(row);
+            box.appendChild(el);
+          })(savedRecords[i], i);
+        }
+      }
+
+      $('clearRecsBtn').onclick = function () {
+        if (savedRecords.length === 0) return;
+        if (confirm('确定清空本地所有成品记录吗？')) {
+          savedRecords = [];
+          saveRecords();
+          renderRecords();
+          showToast('已清空');
+        }
+      };
+
+      loadLocalCache();
+      renderFeed();
+      fetchRemoteFeed(false);
+    })();
+  </script>
+</body>
+</html>
