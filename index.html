@@ -751,7 +751,7 @@
                 (function (imgUrl, idx) {
                   var ic = document.createElement('div');
                   ic.className = 'img-card';
-                  ic.innerHTML = '<img src="' + escapeHtml(imgUrl) + '" alt="配图" />';
+                  ic.innerHTML = '<img src="' + escapeHtml(imgUrl) + '" referrerpolicy="no-referrer" alt="配图" />';
                   var dl = document.createElement('a');
                   dl.href = imgUrl;
                   dl.download = 'article_img_' + (idx + 1) + '.jpg';
