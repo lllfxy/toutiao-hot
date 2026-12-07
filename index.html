@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="原创改造工坊" />
-  <title>原创改造工坊 · 文章成品 &amp; 视频去重下载</title>
+  <title>原创改造工坊 · 文章成品 &amp; 配图去水印去重 &amp; 视频去重</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -65,7 +65,7 @@
     }
 
     .container {
-      max-width: 620px;
+      max-width: 650px;
       margin: 0 auto;
       padding: 14px 14px calc(88px + env(safe-area-inset-bottom));
     }
@@ -79,8 +79,8 @@
       margin-bottom: 3px;
     }
 
-    .page-title { font-size: 24px; font-weight: 800; margin: 0 0 4px; color: #111827; }
-    .page-sub { font-size: 12px; color: #6b7280; margin-bottom: 12px; }
+    .page-title { font-size: 23px; font-weight: 800; margin: 0 0 4px; color: #111827; }
+    .page-sub { font-size: 12px; color: #6b7280; margin-bottom: 12px; line-height: 1.5; }
 
     .sync-bar {
       background: #ecfdf5;
@@ -112,11 +112,12 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .card-title { font-size: 15px; font-weight: 800; color: #111827; }
     .card-hint { font-size: 12px; color: #6b7280; }
-    .label { display: block; font-size: 12px; font-weight: 700; color: #4b5563; margin-bottom: 6px; }
+    .label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; }
 
     .input, .textarea, .select {
       width: 100%;
@@ -138,8 +139,8 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 10px 13px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -154,8 +155,9 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%); color: #fff; flex: 1; }
     .btn-navy { background: #1a2744; color: #fff; flex: 1; }
-    .btn-soft { background: #f1f4f9; color: #1f2937; font-size: 13px; padding: 9px 12px; }
-    .btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; font-size: 13px; padding: 9px 12px; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; flex: 1; }
+    .btn-soft { background: #f1f4f9; color: #1f2937; font-size: 12px; padding: 7px 10px; border-radius: 9px; }
+    .btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; font-size: 12px; padding: 8px 11px; border-radius: 10px; }
 
     /* Article Finished Card */
     .art-card {
@@ -245,37 +247,132 @@
       line-height: 1.75;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 360px;
+      max-height: 340px;
       overflow-y: auto;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       user-select: text;
+    }
+
+    /* Inline Dedup Images Strip inside Article Card */
+    .art-img-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .art-img-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .art-img-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dedup {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .art-imgs-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin: 10px 0;
     }
 
     .img-card {
-      background: #f8f9fc;
+      background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
       padding: 8px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .img-thumb-wrap {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      aspect-ratio: 16 / 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-status-pill {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .img-status-pill.orig { background: rgba(220, 38, 38, 0.88); }
+
+    .img-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 6px;
+      line-height: 1.35;
       text-align: center;
     }
 
-    .img-card img {
-      width: 100%;
-      height: 124px;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
+    .img-mini-actions {
+      display: flex;
+      gap: 5px;
       margin-bottom: 6px;
     }
 
-    .img-meta { font-size: 11px; color: #6b7280; margin-bottom: 6px; }
+    .mini-act-btn {
+      flex: 1;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .mini-act-btn.on {
+      background: #fff1f0;
+      border-color: #fda4af;
+      color: #e11d48;
+    }
 
     /* Pills */
     .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -289,9 +386,62 @@
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
+      transition: all 0.12s;
     }
     .pill.active-dark { background: #1a2744; color: #ffffff; border-color: #1a2744; }
     .pill.active-red { background: #fff1f0; color: #e63b2e; border-color: #ffb8b0; }
+    .pill.active-green { background: #ecfdf5; color: #059669; border-color: #6ee7b7; }
+
+    .sub-section {
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 11px;
+      margin-top: 11px;
+    }
+
+    /* Manual Watermark Erase Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      padding: 15px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+    }
+
+    .erase-stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 10px 0;
+      touch-action: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .erase-stage-wrap canvas {
+      max-width: 100%;
+      max-height: 56vh;
+      display: block;
+      cursor: crosshair;
+    }
 
     /* Video Studio */
     .video-stage {
@@ -388,13 +538,13 @@
 
       <div class="eyebrow">ARTICLE REWRITE STUDIO</div>
       <h1 class="page-title">文章改写成品库</h1>
-      <div class="page-sub">发链接给 AI 提取重构 → 成品自动同步到这里一键复制标题、正文与配图</div>
+      <div class="page-sub">发链接给 AI 提取重构 → 标题、正文与<strong>已去水印深度去重配图</strong>全部自动就绪，免保存中转直接下载</div>
 
       <!-- Submit Link Helper Card -->
       <div class="card">
         <div class="card-head">
           <span class="card-title">① 发文章链接给 AI 改造</span>
-          <span class="card-hint">零 API 费 · 高原创</span>
+          <span class="card-hint">自动提取配图 · 去水印入库</span>
         </div>
         <div class="field">
           <input id="linkInput" type="text" class="input" placeholder="粘贴你想重写的今日头条文章链接（或标题/原文）..." />
@@ -414,7 +564,7 @@
 
       <!-- Finished Articles List -->
       <div class="card-head" style="padding:0 2px;">
-        <span class="card-title">② 已生成的原创成品（一键复制发布）</span>
+        <span class="card-title">② 已生成的原创成品（图文直出）</span>
         <span id="artTotalBadge" class="card-hint">0 篇</span>
       </div>
       <div id="articlesList"></div>
@@ -422,26 +572,93 @@
 
     <!-- ==================== TAB 2: IMAGE DEDUP STUDIO ==================== -->
     <div id="tabImages" class="hidden">
-      <div class="eyebrow">IMAGE DEDUPLICATION</div>
-      <h1 class="page-title">文章配图一键去重</h1>
-      <div class="page-sub">批量对原文章配图裁边、微调色彩、清除 EXIF 并重置 MD5，避免图文判搬运</div>
+      <div class="eyebrow">DEEP IMAGE DEDUPLICATION &amp; DEWATERMARK</div>
+      <h1 class="page-title">配图自动提取 · 去水印 · 深度原创</h1>
+      <div class="page-sub">直接自动提取文章成品库配图（无需先保存到本地再上传），支持智能无痕擦水印、手动涂抹去台标及 8 维深度防查重改造</div>
 
+      <!-- Source Selector Card: Direct Article Extraction + Optional Upload -->
       <div class="card">
         <div class="card-head">
-          <span class="card-title">去重处理参数</span>
-          <span class="card-hint">100% 本地处理，不压缩画质</span>
+          <span class="card-title">① 直接提取成品库文章配图（免上传）</span>
+          <span id="studioImgCountHint" class="card-hint">自动就绪</span>
         </div>
-
-        <div id="imgOpts" class="pill-grid" style="margin-bottom:12px;">
-          <button type="button" class="pill active-red" data-imgopt="crop">边缘微裁切(4%)</button>
-          <button type="button" class="pill active-red" data-imgopt="color">色彩亮度微调</button>
-          <button type="button" class="pill active-red" data-imgopt="noise">像素指纹微扰动</button>
-          <button type="button" class="pill" data-imgopt="flip">水平镜像翻转</button>
+        <div class="field" style="margin-bottom:8px;">
+          <select id="articleImgSelect" class="select">
+            <option value="">正在读取文章成品库...</option>
+          </select>
         </div>
-
         <input id="imgFileInput" type="file" accept="image/*" multiple class="hidden" />
-        <div class="btn-row" style="margin-top:0;">
-          <button id="pickImgBtn" type="button" class="btn btn-primary">选择原文章配图（支持多选）</button>
+        <div class="btn-row" style="margin-top:6px;">
+          <button id="extractArtImgsBtn" type="button" class="btn btn-navy">⚡ 重新提取本文配图并刷新指纹</button>
+          <button id="pickImgBtn" type="button" class="btn btn-outline">📁 额外导入本地图片</button>
+        </div>
+      </div>
+
+      <!-- Deep Dedup & Watermark Controls Card -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">② 去水印与深度原创参数</span>
+          <span class="card-hint">点击开关实时刷新全部配图</span>
+        </div>
+
+        <label class="label">一键懒人预设（4 选 1）</label>
+        <div id="imgPresetPills" class="pill-grid" style="margin-bottom:10px;">
+          <button type="button" class="pill active-dark" data-preset="strong">🔥 强力爆款去重(推荐)</button>
+          <button type="button" class="pill" data-preset="table">📊 表格/文字保全模式</button>
+          <button type="button" class="pill" data-preset="magazine">📰 杂志留白原创画框</button>
+          <button type="button" class="pill" data-preset="cinema">🎬 赛事大片高反差</button>
+        </div>
+
+        <div class="sub-section">
+          <label class="label">🧼 去水印方式（支持组合，单张图也可点「✏️ 框选擦除」精准去任意水印）</label>
+          <div id="wmOptPills" class="pill-grid">
+            <button type="button" class="pill active-red" data-wm="inpaintBR">无痕擦右下水印(头条/微博号)</button>
+            <button type="button" class="pill" data-wm="inpaintTR">擦右上角转播台标(咪咕/央视)</button>
+            <button type="button" class="pill" data-wm="inpaintLeft">擦左侧角标(左上+左下)</button>
+            <button type="button" class="pill" data-wm="cropBottom">强裁底部水印横条(10%)</button>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <label class="label">🧬 深度防搬运画面重构（破感知哈希 pHash / 特征点 / 色彩直方图 / MD5）</label>
+          <div id="dedupOptPills" class="pill-grid">
+            <button type="button" class="pill active-red" data-dopt="asymCrop">非对称黄金微裁(3.5%)</button>
+            <button type="button" class="pill active-red" data-dopt="microRotate">微角度旋转防特征匹配(1.1°)</button>
+            <button type="button" class="pill active-red" data-dopt="sharpen">清晰锐化质感增强</button>
+            <button type="button" class="pill active-red" data-dopt="fullNoise">全图隐形指纹扰动+改尺寸</button>
+            <button type="button" class="pill" data-dopt="vignette">电影柔光暗角</button>
+            <button type="button" class="pill" data-dopt="frame">原创圆角留白画框</button>
+            <button type="button" class="pill" data-dopt="flip">水平镜像翻转(无字图适用)</button>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <label class="label">🎨 色彩直方图重映射风格</label>
+          <div id="imgColorPills" class="pill-grid">
+            <button type="button" class="pill active-green" data-cstyle="vivid">通透鲜亮</button>
+            <button type="button" class="pill" data-cstyle="warm">暖阳胶片</button>
+            <button type="button" class="pill" data-cstyle="cool">新闻冷调</button>
+            <button type="button" class="pill" data-cstyle="punch">高反差锐利</button>
+            <button type="button" class="pill" data-cstyle="none">原色微调</button>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <label class="label">🏷️ 叠加我的专属原创角标（选填，直接压盖在右下角防盗图）</label>
+          <input id="customBadgeInput" type="text" class="input" placeholder="例如：@你的头条号 或 赛事深度复盘（留空则不叠加）" />
+        </div>
+      </div>
+
+      <!-- Studio Results Card -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">③ 原创配图成品预览与下载</span>
+          <div style="display:flex;gap:6px;">
+            <button id="toggleCompareBtn" type="button" class="btn btn-soft">👁️ 切换对比原图</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+          <button id="downloadAllStudioImgsBtn" type="button" class="btn btn-emerald">📥 一键下载全部原创去重配图</button>
         </div>
         <div id="imgResults" class="art-imgs-grid"></div>
       </div>
@@ -542,6 +759,27 @@
     </div>
   </div>
 
+  <!-- Manual Box-Select Watermark Eraser Modal -->
+  <div id="eraseModal" class="modal-mask hidden">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:6px;">
+        <span class="card-title">✏️ 手动框选无痕去水印</span>
+        <button id="closeEraseModalBtn" type="button" class="btn btn-soft">✕ 关闭</button>
+      </div>
+      <div style="font-size:12px;color:#4b5563;line-height:1.5;">
+        用手指或鼠标在图上<strong>按住拖动框选任意水印/台标区域</strong>（支持框选多处），松手即可自动用周围纹理无痕修复！
+      </div>
+      <div class="erase-stage-wrap">
+        <canvas id="eraseCanvas"></canvas>
+      </div>
+      <div class="btn-row">
+        <button id="undoEraseBtn" type="button" class="btn btn-outline">↩️ 撤销上一步</button>
+        <button id="clearEraseBtn" type="button" class="btn btn-outline">🗑️ 清空手动框选</button>
+        <button id="saveEraseBtn" type="button" class="btn btn-primary">✓ 确认应用并重新生成原创图</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom 3-Tab Navigation -->
   <div class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="articles">
@@ -562,11 +800,38 @@
 
   <script>
     (function () {
-      var CACHE_KEY = 'studio_articles_cache_v1';
+      var CACHE_KEY = 'studio_articles_cache_v2';
       var articles = [];
       var updatedAt = '';
 
-      var imgOpts = { crop: true, color: true, noise: true, flip: false };
+      /* ========== Deep Image Dedup & Dewatermark State ========== */
+      var wmOpts = {
+        inpaintBR: true,   // 今日头条/微博右下角水印精准无痕擦除
+        inpaintTR: false,  // 右上角转播台标擦除
+        inpaintLeft: false,// 左上+左下角标擦除
+        cropBottom: false  // 强裁底部 10% 水印横条
+      };
+
+      var dedupOpts = {
+        asymCrop: true,    // 非对称黄金微裁切 (破网格对齐)
+        microRotate: true, // 1.1° 微旋自动放大无黑边 (破 SIFT/pHash)
+        sharpen: true,     // 卷积锐化增强质感
+        fullNoise: true,   // 全图隐形像素指纹抖动 + 随机微尺寸偏移
+        vignette: false,   // 电影柔光暗角
+        frame: false,      // 杂志留白原创圆角画框
+        flip: false        // 水平镜像翻转
+      };
+
+      var imgColorStyle = 'vivid';
+      var showOriginalCompare = false;
+
+      // Loaded studio image items: { id, label, srcImage, manualBoxes: [{x,y,w,h} normalized 0..1], forceTableSafe, extraTR, flipSingle, blobUrl, outW, outH, origUrl }
+      var studioItems = [];
+      var activeArticleIdInStudio = '';
+
+      // Cache of loaded Image objects by URL so Tab 1 & Tab 2 share instant loaded images
+      var rawImageCache = {};
+
       var videoStyle = 'clean';
       var videoFlags = {
         watermark: true,
@@ -586,7 +851,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
 
       function copyText(text, msg) {
@@ -614,6 +879,464 @@
         return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
+      /* ========== Multi-Strategy CORS-Safe Image Loader ========== */
+      function loadCorsImage(url, callback) {
+        if (!url) { callback(null); return; }
+        if (rawImageCache[url] && rawImageCache[url].complete && rawImageCache[url].naturalWidth > 0) {
+          callback(rawImageCache[url]);
+          return;
+        }
+
+        var isSameOrigin = (url.indexOf('./') === 0 || url.indexOf('/') === 0 || url.indexOf('data:') === 0 || url.indexOf('blob:') === 0 || url.indexOf(location.origin) === 0);
+
+        function tryLoad(src, useCors, onFail) {
+          var img = new Image();
+          if (useCors) img.crossOrigin = 'anonymous';
+          img.referrerPolicy = 'no-referrer';
+          img.onload = function () {
+            if (img.naturalWidth > 0) {
+              rawImageCache[url] = img;
+              callback(img);
+            } else if (onFail) {
+              onFail();
+            }
+          };
+          img.onerror = function () {
+            if (onFail) onFail();
+          };
+          img.src = src;
+        }
+
+        if (isSameOrigin) {
+          var bustUrl = (url.indexOf('data:') === 0 || url.indexOf('blob:') === 0) ? url : (url + (url.indexOf('?') === -1 ? '?v=2' : '&v=2'));
+          tryLoad(bustUrl, false, function () { callback(null); });
+        } else {
+          // Try direct anonymous CORS first, then fallback to wsrv.nl CORS image proxy
+          tryLoad(url, true, function () {
+            var proxyUrl = 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&output=jpg&q=95';
+            tryLoad(proxyUrl, true, function () { callback(null); });
+          });
+        }
+      }
+
+      /* ========== Surgical PDE + Residual Texture Watermark Inpainter ========== */
+      function smartInpaintRect(ctx, rx, ry, rw, rh, W, H) {
+        var x1 = Math.max(0, Math.round(rx));
+        var y1 = Math.max(0, Math.round(ry));
+        var x2 = Math.min(W, Math.round(rx + rw));
+        var y2 = Math.min(H, Math.round(ry + rh));
+        var bw = x2 - x1;
+        var bh = y2 - y1;
+        if (bw < 3 || bh < 3) return;
+
+        var pad = 4;
+        var sx = Math.max(0, x1 - pad);
+        var sy = Math.max(0, y1 - pad);
+        var ex = Math.min(W, x2 + pad);
+        var ey = Math.min(H, y2 + pad);
+        var pw = ex - sx;
+        var ph = ey - sy;
+
+        var imgData;
+        try {
+          imgData = ctx.getImageData(sx, sy, pw, ph);
+        } catch (e) {
+          return;
+        }
+        var data = imgData.data;
+
+        var mx1 = x1 - sx;
+        var my1 = y1 - sy;
+        var mx2 = x2 - sx;
+        var my2 = y2 - sy;
+
+        var hasTop = (y1 >= 2);
+        var hasBottom = (y2 <= H - 2);
+        var hasLeft = (x1 >= 2);
+        var hasRight = (x2 <= W - 2);
+
+        // Float buffer for fast PDE relaxation
+        var size = pw * ph * 3;
+        var buf = new Float32Array(size);
+        for (var p = 0, q = 0; p < data.length; p += 4, q += 3) {
+          buf[q] = data[p];
+          buf[q + 1] = data[p + 1];
+          buf[q + 2] = data[p + 2];
+        }
+
+        // If bottom edge touches very noisy border (or missing), mirror top boundary into bottom
+        for (var y = my1; y < my2; y++) {
+          var ty = (y - my1 + 1) / (bh + 1);
+          for (var x = mx1; x < mx2; x++) {
+            var tx = (x - mx1 + 1) / (bw + 1);
+            var sumW = 0, r = 0, g = 0, b = 0;
+
+            if (hasTop) {
+              var wt = (1 - ty) * 2.2;
+              var idxT = ((Math.max(0, my1 - 2)) * pw + x) * 3;
+              r += buf[idxT] * wt; g += buf[idxT + 1] * wt; b += buf[idxT + 2] * wt; sumW += wt;
+            }
+            if (hasBottom) {
+              var wb = ty * 2.2;
+              var idxB = ((Math.min(ph - 1, my2 + 1)) * pw + x) * 3;
+              r += buf[idxB] * wt_fix(wb); g += buf[idxB + 1] * wt_fix(wb); b += buf[idxB + 2] * wt_fix(wb); sumW += wt_fix(wb);
+            }
+            if (hasLeft) {
+              var wl = (1 - tx) * 0.9;
+              var idxL = (y * pw + Math.max(0, mx1 - 2)) * 3;
+              r += buf[idxL] * wl; g += buf[idxL + 1] * wl; b += buf[idxL + 2] * wl; sumW += wl;
+            }
+            if (hasRight) {
+              var wr = tx * 0.9;
+              var idxR = (y * pw + Math.min(pw - 1, mx2 + 1)) * 3;
+              r += buf[idxR] * wr; g += buf[idxR + 1] * wr; b += buf[idxR + 2] * wr; sumW += wr;
+            }
+            var dst = (y * pw + x) * 3;
+            if (sumW > 0) {
+              buf[dst] = r / sumW;
+              buf[dst + 1] = g / sumW;
+              buf[dst + 2] = b / sumW;
+            }
+          }
+        }
+
+        function wt_fix(v) { return v; }
+
+        // 32 iterations of vertical-priority anisotropic diffusion (bridges wide text strips cleanly)
+        var wV = (bw > bh * 1.4) ? 0.35 : 0.25;
+        var wH = 0.5 - wV;
+        for (var iter = 0; iter < 32; iter++) {
+          for (var yy = my1; yy < my2; yy++) {
+            var rowOff = yy * pw;
+            var upOff = Math.max(0, yy - 1) * pw;
+            var dnOff = Math.min(ph - 1, yy + 1) * pw;
+            for (var xx = mx1; xx < mx2; xx++) {
+              var c = (rowOff + xx) * 3;
+              var u = (upOff + xx) * 3;
+              var d = (dnOff + xx) * 3;
+              var l = (rowOff + Math.max(0, xx - 1)) * 3;
+              var ri = (rowOff + Math.min(pw - 1, xx + 1)) * 3;
+              buf[c]     = (buf[u] + buf[d]) * wV + (buf[l] + buf[ri]) * wH;
+              buf[c + 1] = (buf[u + 1] + buf[d + 1]) * wV + (buf[l + 1] + buf[ri + 1]) * wH;
+              buf[c + 2] = (buf[u + 2] + buf[d + 2]) * wV + (buf[l + 2] + buf[ri + 2]) * wH;
+            }
+          }
+        }
+
+        // Sample real high-frequency surface micro-texture from adjacent clean strip (above or below)
+        var texYStart = -1;
+        if (y1 >= bh + 4) texYStart = y1 - bh - 3;
+        else if (y2 + bh + 4 <= H) texYStart = y2 + 3;
+
+        var texData = null;
+        if (texYStart >= 0) {
+          try {
+            texData = ctx.getImageData(x1, texYStart, bw, bh).data;
+          } catch (e) { texData = null; }
+        }
+
+        for (var yOut = my1; yOut < my2; yOut++) {
+          for (var xOut = mx1; xOut < mx2; xOut++) {
+            var bIdx = (yOut * pw + xOut) * 3;
+            var dIdx = (yOut * pw + xOut) * 4;
+            var tr = 0, tg = 0, tb = 0;
+
+            if (texData) {
+              var lx = xOut - mx1;
+              var ly = yOut - my1;
+              var tCenter = (ly * bw + lx) * 4;
+              // 3x3 local average to isolate pure high-frequency grain without copying objects
+              var mR = 0, mG = 0, mB = 0, cnt = 0;
+              for (var dy = -1; dy <= 1; dy++) {
+                var ny = Math.min(bh - 1, Math.max(0, ly + dy));
+                for (var dx = -1; dx <= 1; dx++) {
+                  var nx = Math.min(bw - 1, Math.max(0, lx + dx));
+                  var ni = (ny * bw + nx) * 4;
+                  mR += texData[ni]; mG += texData[ni + 1]; mB += texData[ni + 2];
+                  cnt++;
+                }
+              }
+              tr = (texData[tCenter] - mR / cnt) * 0.75;
+              tg = (texData[tCenter + 1] - mG / cnt) * 0.75;
+              tb = (texData[tCenter + 2] - mB / cnt) * 0.75;
+              // Clamp residual so strong edges in neighbor don't ghost into flat regions
+              tr = Math.max(-14, Math.min(14, tr));
+              tg = Math.max(-14, Math.min(14, tg));
+              tb = Math.max(-14, Math.min(14, tb));
+            }
+
+            data[dIdx]     = Math.max(0, Math.min(255, Math.round(buf[bIdx] + tr)));
+            data[dIdx + 1] = Math.max(0, Math.min(255, Math.round(buf[bIdx + 1] + tg)));
+            data[dIdx + 2] = Math.max(0, Math.min(255, Math.round(buf[bIdx + 2] + tb)));
+            data[dIdx + 3] = 255;
+          }
+        }
+
+        ctx.putImageData(imgData, sx, sy);
+      }
+
+      /* ========== Subtle Unsharp Mask Convolution (Sharpen) ========== */
+      function applySubtleSharpen(ctx, w, h, amount) {
+        if (w * h > 1600000) return; // keep snappy on huge 4K images
+        var srcData;
+        try { srcData = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+        var s = srcData.data;
+        var copy = new Uint8ClampedArray(s);
+        var a = amount || 0.22;
+        var rowStride = w * 4;
+        for (var y = 1; y < h - 1; y++) {
+          var rOff = y * rowStride;
+          for (var x = 1; x < w - 1; x++) {
+            var i = rOff + x * 4;
+            for (var c = 0; c < 3; c++) {
+              var center = copy[i + c];
+              var blur = (copy[i - 4 + c] + copy[i + 4 + c] + copy[i - rowStride + c] + copy[i + rowStride + c]) * 0.25;
+              s[i + c] = Math.max(0, Math.min(255, Math.round(center + (center - blur) * a)));
+            }
+          }
+        }
+        ctx.putImageData(srcData, 0, 0);
+      }
+
+      /* ========== Full-Image Invisible Fingerprint Perturbation ========== */
+      function applyFullPixelFingerprint(ctx, w, h, seedShift) {
+        var imgData;
+        try { imgData = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+        var d = imgData.data;
+        // Subtle RGB channel bias + distributed spatial micro-dither across ALL blocks of the image
+        var rBias = ((seedShift % 3) - 1);
+        var bBias = (((seedShift >> 1) % 3) - 1);
+        for (var i = 0; i < d.length; i += 12) {
+          var jitter = (Math.random() > 0.5 ? 2 : -2);
+          d[i]     = Math.max(0, Math.min(255, d[i] + jitter + rBias));
+          d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + (Math.random() > 0.5 ? 1 : -1)));
+          d[i + 2] = Math.max(0, Math.min(255, d[i + 2] - jitter + bBias));
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function getColorFilterCss(style) {
+        if (style === 'vivid') return 'brightness(1.03) contrast(1.06) saturate(1.12)';
+        if (style === 'warm') return 'sepia(0.14) brightness(1.03) contrast(1.05) saturate(1.16)';
+        if (style === 'cool') return 'brightness(1.02) contrast(1.07) saturate(0.94) hue-rotate(-6deg)';
+        if (style === 'punch') return 'contrast(1.14) saturate(1.18) brightness(1.01)';
+        return 'brightness(1.015) contrast(1.025) saturate(1.03)';
+      }
+
+      /* ========== Core Deep Image Transformation Pipeline ========== */
+      function processOriginalImage(img, itemCfg, doneCallback) {
+        var W = img.naturalWidth || img.width;
+        var H = img.naturalHeight || img.height;
+        if (!W || !H) { doneCallback(null); return; }
+
+        // Auto-detect tall data table / standings screenshot (e.g., 750x908) to avoid clipping table borders
+        var isTallTable = (itemCfg && itemCfg.forceTableSafe !== undefined)
+          ? itemCfg.forceTableSafe
+          : (H > W * 1.06);
+
+        // Stage 1: Draw original onto working canvas and surgically erase watermarks BEFORE cropping/rotating
+        var workCanvas = document.createElement('canvas');
+        workCanvas.width = W;
+        workCanvas.height = H;
+        var wCtx = workCanvas.getContext('2d');
+        wCtx.drawImage(img, 0, 0, W, H);
+
+        // 1A. Surgical Toutiao/Weibo Bottom-Right Watermark Inpainting (scaled to W, empirically calibrated!)
+        if (wmOpts.inpaintBR) {
+          var brW = Math.round(W * 0.31);
+          var brRightPad = Math.round(W * 0.012);
+          var brTopFromBottom = Math.round(W * 0.055);
+          var brBotFromBottom = Math.round(W * 0.014);
+          // Ensure sensible height on very wide/narrow images
+          var brH = Math.max(20, brTopFromBottom - brBotFromBottom);
+          var brY = Math.max(0, H - brTopFromBottom);
+          smartInpaintRect(wCtx, W - brW - brRightPad, brY, brW, brH, W, H);
+        }
+
+        // 1B. Top-Right Broadcast Logo Inpainting (global toggle OR per-image toggle)
+        if (wmOpts.inpaintTR || (itemCfg && itemCfg.extraTR)) {
+          var trW = Math.round(W * 0.23);
+          var trH = Math.round(H * 0.145);
+          smartInpaintRect(wCtx, W - trW - Math.round(W * 0.008), Math.round(H * 0.012), trW, trH, W, H);
+        }
+
+        // 1C. Left Corners Watermark Inpainting
+        if (wmOpts.inpaintLeft) {
+          var lw = Math.round(W * 0.24);
+          var lh = Math.round(Math.max(W * 0.055, H * 0.09));
+          smartInpaintRect(wCtx, Math.round(W * 0.01), Math.round(H * 0.015), lw, lh, W, H);
+          smartInpaintRect(wCtx, Math.round(W * 0.01), H - lh - Math.round(H * 0.015), lw, lh, W, H);
+        }
+
+        // 1D. User Manual Box-Selected Watermark Regions (normalized 0..1 coordinates)
+        if (itemCfg && Array.isArray(itemCfg.manualBoxes)) {
+          for (var b = 0; b < itemCfg.manualBoxes.length; b++) {
+            var bx = itemCfg.manualBoxes[b];
+            smartInpaintRect(wCtx, bx.x * W, bx.y * H, bx.w * W, bx.h * H, W, H);
+          }
+        }
+
+        // Stage 2: Compute Asymmetric Crop & Bottom Watermark Cut
+        var cLeft = 0, cRight = 0, cTop = 0, cBottom = 0;
+        if (isTallTable) {
+          // Safe minimal edge trim for text/standings tables
+          cLeft = 0.006; cRight = 0.006; cTop = 0.008; cBottom = 0.010;
+        } else if (dedupOpts.asymCrop) {
+          // Asymmetric crop shifts perceptual hash DCT grid alignment
+          cLeft = 0.032; cRight = 0.038; cTop = 0.028; cBottom = 0.042;
+        }
+        if (wmOpts.cropBottom && !isTallTable) {
+          cBottom = Math.max(cBottom, 0.105);
+        }
+
+        var sx = Math.round(W * cLeft);
+        var sy = Math.round(H * cTop);
+        var sw = Math.max(32, W - sx - Math.round(W * cRight));
+        var sh = Math.max(32, H - sy - Math.round(H * cBottom));
+
+        // Slight random dimension jitter (±2~4px) when fullNoise is on so file resolution fingerprint differs
+        var jitterW = dedupOpts.fullNoise ? (Math.floor(Math.random() * 5) - 2) : 0;
+        var jitterH = dedupOpts.fullNoise ? (Math.floor(Math.random() * 5) - 2) : 0;
+        var innerW = Math.max(32, sw + jitterW);
+        var innerH = Math.max(32, sh + jitterH);
+
+        var padFrame = dedupOpts.frame ? Math.max(14, Math.round(Math.min(innerW, innerH) * 0.038)) : 0;
+        var outW = innerW + padFrame * 2;
+        var outH = innerH + padFrame * 2 + (dedupOpts.frame ? Math.round(padFrame * 0.45) : 0);
+
+        var outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        var ctx = outCanvas.getContext('2d');
+
+        // Optional Magazine Card Frame Background
+        if (dedupOpts.frame) {
+          var bgGrad = ctx.createLinearGradient(0, 0, outW, outH);
+          bgGrad.addColorStop(0, '#f8fafc');
+          bgGrad.addColorStop(1, '#eef2f6');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, outW, outH);
+          // Accent bottom line
+          ctx.fillStyle = '#e63b2e';
+          ctx.fillRect(padFrame, outH - Math.max(4, Math.round(padFrame * 0.35)), Math.round(innerW * 0.22), 3);
+        }
+
+        ctx.save();
+        // Clip inner photo area (rounded corners if magazine frame is enabled)
+        if (dedupOpts.frame) {
+          var rad = Math.max(8, Math.round(padFrame * 0.55));
+          ctx.beginPath();
+          ctx.moveTo(padFrame + rad, padFrame);
+          ctx.lineTo(padFrame + innerW - rad, padFrame);
+          ctx.quadraticCurveTo(padFrame + innerW, padFrame, padFrame + innerW, padFrame + rad);
+          ctx.lineTo(padFrame + innerW, padFrame + innerH - rad);
+          ctx.quadraticCurveTo(padFrame + innerW, padFrame + innerH, padFrame + innerW - rad, padFrame + innerH);
+          ctx.lineTo(padFrame + rad, padFrame + innerH);
+          ctx.quadraticCurveTo(padFrame, padFrame + innerH, padFrame, padFrame + innerH - rad);
+          ctx.lineTo(padFrame, padFrame + rad);
+          ctx.quadraticCurveTo(padFrame, padFrame, padFrame + rad, padFrame);
+          ctx.closePath();
+          ctx.clip();
+        }
+
+        ctx.filter = getColorFilterCss(imgColorStyle);
+
+        // Move to center of inner image for mirror + micro-rotation
+        var cx = padFrame + innerW / 2;
+        var cy = padFrame + innerH / 2;
+        ctx.translate(cx, cy);
+
+        var doFlip = dedupOpts.flip || (itemCfg && itemCfg.flipSingle);
+        if (doFlip && !isTallTable) {
+          ctx.scale(-1, 1);
+        }
+
+        if (dedupOpts.microRotate && !isTallTable) {
+          var deg = ((itemCfg && itemCfg.rotSign) || 1) * 1.08;
+          var radAngle = deg * Math.PI / 180;
+          // Auto zoom-in scale so rotated rectangle has zero black corners!
+          var aspect = Math.max(innerW / innerH, innerH / innerW);
+          var safeScale = 1 + Math.abs(Math.sin(radAngle)) * aspect * 1.06 + 0.015;
+          ctx.rotate(radAngle);
+          ctx.scale(safeScale, safeScale);
+        }
+
+        ctx.drawImage(workCanvas, sx, sy, sw, sh, -innerW / 2, -innerH / 2, innerW, innerH);
+        ctx.restore();
+
+        // Optional Cinema Soft Vignette
+        if (dedupOpts.vignette && !isTallTable) {
+          ctx.save();
+          var vGrad = ctx.createRadialGradient(cx, cy, Math.min(innerW, innerH) * 0.36, cx, cy, Math.max(innerW, innerH) * 0.74);
+          vGrad.addColorStop(0, 'rgba(0,0,0,0)');
+          vGrad.addColorStop(1, 'rgba(15,23,42,0.22)');
+          ctx.fillStyle = vGrad;
+          ctx.fillRect(padFrame, padFrame, innerW, innerH);
+          ctx.restore();
+        }
+
+        // Optional Custom Originality Corner Badge
+        var badgeText = ($('customBadgeInput') && $('customBadgeInput').value.trim()) || '';
+        if (badgeText) {
+          ctx.save();
+          var fontSize = Math.max(12, Math.round(innerW * 0.024));
+          ctx.font = 'bold ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+          var txtW = ctx.measureText(badgeText).width;
+          var boxW = txtW + fontSize * 1.4;
+          var boxH = Math.round(fontSize * 1.75);
+          var bxPos = padFrame + innerW - boxW - Math.round(innerW * 0.02);
+          var byPos = padFrame + innerH - boxH - Math.round(innerH * 0.022);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          ctx.beginPath();
+          var br = boxH / 2;
+          ctx.moveTo(bxPos + br, byPos);
+          ctx.lineTo(bxPos + boxW - br, byPos);
+          ctx.arc(bxPos + boxW - br, byPos + br, br, -Math.PI / 2, Math.PI / 2);
+          ctx.lineTo(bxPos + br, byPos + boxH);
+          ctx.arc(bxPos + br, byPos + br, br, Math.PI / 2, Math.PI * 1.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(badgeText, bxPos + boxW / 2, byPos + boxH / 2 + 0.5);
+          ctx.restore();
+        }
+
+        // Stage 3: Pixel-level Convolution Sharpen & Full-Image Invisible Fingerprint Perturbation
+        if (dedupOpts.sharpen) {
+          applySubtleSharpen(ctx, outW, outH, 0.20);
+        }
+        if (dedupOpts.fullNoise) {
+          applyFullPixelFingerprint(ctx, outW, outH, Math.floor(Math.random() * 999));
+        }
+
+        // Stage 4: Export clean EXIF-free Blob URL for reliable 1-click download on Mobile & PC
+        if (outCanvas.toBlob) {
+          outCanvas.toBlob(function (blob) {
+            if (!blob) {
+              doneCallback({ url: outCanvas.toDataURL('image/jpeg', 0.94), w: outW, h: outH, isTable: isTallTable });
+              return;
+            }
+            var bUrl = URL.createObjectURL(blob);
+            doneCallback({ url: bUrl, blob: blob, w: outW, h: outH, isTable: isTallTable });
+          }, 'image/jpeg', 0.94);
+        } else {
+          doneCallback({ url: outCanvas.toDataURL('image/jpeg', 0.94), w: outW, h: outH, isTable: isTallTable });
+        }
+      }
+
+      function triggerBlobDownload(url, filename) {
+        if (!url) return;
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { document.body.removeChild(a); }, 200);
+      }
+
       /* ========== Navigation ========== */
       function switchTab(tab) {
         $('tabArticles').classList.toggle('hidden', tab !== 'articles');
@@ -623,6 +1346,9 @@
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
         }
+        if (tab === 'images' && studioItems.length === 0 && articles.length > 0) {
+          loadArticleIntoImageStudio(articles[0].id, false);
+        }
         window.scrollTo(0, 0);
       }
 
@@ -631,7 +1357,7 @@
         (function (b) { b.onclick = function () { switchTab(b.getAttribute('data-tab')); }; })(navBtns[i]);
       }
 
-      /* ========== Articles Cloud Sync & Render ========== */
+      /* ========== Articles Cloud Sync & Inline Dedup Image Rendering ========== */
       function loadCache() {
         try {
           var raw = localStorage.getItem(CACHE_KEY);
@@ -651,6 +1377,28 @@
         } catch (e) {}
       }
 
+      function populateArticleSelect() {
+        var sel = $('articleImgSelect');
+        sel.innerHTML = '';
+        if (!articles.length) {
+          var optEmpty = document.createElement('option');
+          optEmpty.value = '';
+          optEmpty.textContent = '暂无成品文章（可点下方导入本地图片）';
+          sel.appendChild(optEmpty);
+          return;
+        }
+        for (var i = 0; i < articles.length; i++) {
+          var a = articles[i];
+          var imgCnt = Array.isArray(a.images) ? a.images.length : 0;
+          var t = (Array.isArray(a.titles) && a.titles[0]) ? a.titles[0] : (a.originTitle || '未命名文章');
+          var opt = document.createElement('option');
+          opt.value = a.id;
+          opt.textContent = '【' + imgCnt + '张配图】' + t.slice(0, 26) + (t.length > 26 ? '...' : '');
+          sel.appendChild(opt);
+        }
+        if (activeArticleIdInStudio) sel.value = activeArticleIdInStudio;
+      }
+
       function fetchArticles(isManual) {
         var btn = $('refreshCloudBtn');
         btn.textContent = '刷新中...';
@@ -667,13 +1415,18 @@
             $('syncBar').classList.remove('offline');
             $('syncTxt').textContent = '✓ 已同步最新原创成品（共 ' + articles.length + ' 篇）';
             $('syncTime').textContent = updatedAt;
+            populateArticleSelect();
             renderArticles();
+            if (articles.length > 0 && (!activeArticleIdInStudio || isManual)) {
+              loadArticleIntoImageStudio(articles[0].id, false);
+            }
             if (isManual) showToast('已刷新至最新成品库');
           })
           .catch(function () {
             $('syncBar').classList.add('offline');
             $('syncTxt').textContent = articles.length > 0 ? '离线模式：显示本地缓存成品' : '暂未读取到云端成品库';
             $('syncTime').textContent = updatedAt || '--';
+            populateArticleSelect();
             renderArticles();
             if (isManual) showToast('刷新失败，当前显示缓存数据');
           })
@@ -714,7 +1467,7 @@
             }
             card.appendChild(meta);
 
-            // 3 Selectable Titles with one-tap copy
+            // 3 Selectable Titles
             var titles = Array.isArray(art.titles) && art.titles.length > 0 ? art.titles : [art.title || '未命名文章'];
             var titlesWrap = document.createElement('div');
             titlesWrap.className = 'titles-list';
@@ -743,32 +1496,10 @@
             bodyEl.textContent = art.body || '';
             card.appendChild(bodyEl);
 
-            // Associated Images (if provided)
-            if (Array.isArray(art.images) && art.images.length > 0) {
-              var imgGrid = document.createElement('div');
-              imgGrid.className = 'art-imgs-grid';
-              for (var k = 0; k < art.images.length; k++) {
-                (function (imgUrl, idx) {
-                  var ic = document.createElement('div');
-                  ic.className = 'img-card';
-                  ic.innerHTML = '<img src="' + escapeHtml(imgUrl) + '" referrerpolicy="no-referrer" alt="配图" />';
-                  var dl = document.createElement('a');
-                  dl.href = imgUrl;
-                  dl.download = 'article_img_' + (idx + 1) + '.jpg';
-                  dl.target = '_blank';
-                  dl.className = 'btn btn-soft';
-                  dl.style.cssText = 'width:100%;padding:7px;font-size:12px;';
-                  dl.textContent = '保存配图 ' + (idx + 1);
-                  ic.appendChild(dl);
-                  imgGrid.appendChild(ic);
-                })(art.images[k], k);
-              }
-              card.appendChild(imgGrid);
-            }
-
-            // Action Buttons
+            // Action Buttons for Copy Text
             var row = document.createElement('div');
             row.className = 'btn-row';
+            row.style.marginBottom = '12px';
 
             var copyBodyBtn = document.createElement('button');
             copyBodyBtn.type = 'button';
@@ -783,15 +1514,172 @@
             copyAllBtn.textContent = '✨ 复制标题+正文';
             copyAllBtn.onclick = function () { copyText(titles[0] + '\n\n' + (art.body || ''), '已复制首个标题+完整正文'); };
             row.appendChild(copyAllBtn);
-
-            var imgGoBtn = document.createElement('button');
-            imgGoBtn.type = 'button';
-            imgGoBtn.className = 'btn btn-outline';
-            imgGoBtn.textContent = '🖼️ 配图去重';
-            imgGoBtn.onclick = function () { switchTab('images'); };
-            row.appendChild(imgGoBtn);
-
             card.appendChild(row);
+
+            // Auto-Extracted & Auto-Deduplicated Images Directly Inside Article Card!
+            if (Array.isArray(art.images) && art.images.length > 0) {
+              var imgPanel = document.createElement('div');
+              imgPanel.className = 'art-img-panel';
+
+              var bar = document.createElement('div');
+              bar.className = 'art-img-bar';
+              bar.innerHTML = '<div class="art-img-title">🖼️ 原创去重配图 <span class="badge-dedup">已自动去水印+深度去重 · ' + art.images.length + '张</span></div>';
+
+              var barBtns = document.createElement('div');
+              barBtns.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+
+              var compareLocal = false;
+              var cmpBtn = document.createElement('button');
+              cmpBtn.type = 'button';
+              cmpBtn.className = 'btn btn-soft';
+              cmpBtn.textContent = '👁️ 看原图';
+
+              var tuneBtn = document.createElement('button');
+              tuneBtn.type = 'button';
+              tuneBtn.className = 'btn btn-outline';
+              tuneBtn.textContent = '🎛️ 精调/去台标';
+              tuneBtn.onclick = function () {
+                loadArticleIntoImageStudio(art.id, true);
+                switchTab('images');
+              };
+
+              var dlAllBtn = document.createElement('button');
+              dlAllBtn.type = 'button';
+              dlAllBtn.className = 'btn btn-emerald';
+              dlAllBtn.style.cssText = 'padding:7px 11px;font-size:12px;border-radius:9px;flex:none;';
+              dlAllBtn.textContent = '📥 一键下载全部去重图';
+
+              barBtns.appendChild(cmpBtn);
+              barBtns.appendChild(tuneBtn);
+              barBtns.appendChild(dlAllBtn);
+              bar.appendChild(barBtns);
+              imgPanel.appendChild(bar);
+
+              var imgGrid = document.createElement('div');
+              imgGrid.className = 'art-imgs-grid';
+              var inlineProcessed = [];
+
+              for (var k = 0; k < art.images.length; k++) {
+                (function (imgUrl, idx) {
+                  var ic = document.createElement('div');
+                  ic.className = 'img-card';
+
+                  var wrap = document.createElement('div');
+                  wrap.className = 'img-thumb-wrap';
+
+                  var pill = document.createElement('span');
+                  pill.className = 'img-status-pill';
+                  pill.textContent = '去水印去重中...';
+
+                  var thumb = document.createElement('img');
+                  thumb.alt = '原创配图 ' + (idx + 1);
+                  thumb.referrerPolicy = 'no-referrer';
+
+                  wrap.appendChild(thumb);
+                  wrap.appendChild(pill);
+                  ic.appendChild(wrap);
+
+                  var metaTxt = document.createElement('div');
+                  metaTxt.className = 'img-meta';
+                  metaTxt.textContent = '配图 ' + (idx + 1) + ' · 正在自动提取处理...';
+                  ic.appendChild(metaTxt);
+
+                  var actRow = document.createElement('div');
+                  actRow.style.cssText = 'display:flex;gap:5px;margin-top:auto;';
+
+                  var dlBtn = document.createElement('button');
+                  dlBtn.type = 'button';
+                  dlBtn.className = 'btn btn-primary';
+                  dlBtn.style.cssText = 'padding:7px 8px;font-size:12px;border-radius:9px;';
+                  dlBtn.textContent = '📥 下载原创图 ' + (idx + 1);
+                  dlBtn.disabled = true;
+
+                  var eraseQuickBtn = document.createElement('button');
+                  eraseQuickBtn.type = 'button';
+                  eraseQuickBtn.className = 'btn btn-soft';
+                  eraseQuickBtn.style.cssText = 'padding:7px 8px;font-size:11px;';
+                  eraseQuickBtn.textContent = '✏️ 擦台标';
+                  eraseQuickBtn.title = '手动框选擦除其他位置水印/台标';
+
+                  actRow.appendChild(dlBtn);
+                  actRow.appendChild(eraseQuickBtn);
+                  ic.appendChild(actRow);
+                  imgGrid.appendChild(ic);
+
+                  var hint = (art.imageHints && art.imageHints[String(idx)]) || {};
+                  var itemState = {
+                    idx: idx,
+                    origUrl: imgUrl,
+                    dedupUrl: '',
+                    extraTR: !!hint.extraTR,
+                    forceTableSafe: hint.forceTableSafe,
+                    manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
+                    rotSign: (idx % 2 === 0 ? 1 : -1)
+                  };
+                  inlineProcessed[idx] = itemState;
+
+                  loadCorsImage(imgUrl, function (loadedImg) {
+                    if (!loadedImg) {
+                      thumb.src = imgUrl;
+                      pill.textContent = '原图预览';
+                      metaTxt.textContent = '配图 ' + (idx + 1) + ' · 点精调处理';
+                      return;
+                    }
+                    processOriginalImage(loadedImg, itemState, function (res) {
+                      if (!res) return;
+                      itemState.dedupUrl = res.url;
+                      thumb.src = compareLocal ? imgUrl : res.url;
+                      pill.textContent = compareLocal ? '原图(含水印)' : (res.isTable ? '✓ 已去水印·表格保全' : '✓ 已去水印·深度原创');
+                      pill.classList.toggle('orig', compareLocal);
+                      metaTxt.textContent = res.w + '×' + res.h + ' · 去EXIF/改pHash/MD5';
+                      dlBtn.disabled = false;
+                      dlBtn.onclick = function () {
+                        triggerBlobDownload(itemState.dedupUrl, '原创配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+                        showToast('已开始下载原创配图 ' + (idx + 1) + '（手机端也可长按图片保存）');
+                      };
+                      eraseQuickBtn.onclick = function () {
+                        loadArticleIntoImageStudio(art.id, false, function () {
+                          switchTab('images');
+                          if (studioItems[idx]) openEraseModal(studioItems[idx]);
+                        });
+                      };
+                    });
+                  });
+
+                  itemState.updateView = function () {
+                    if (!itemState.dedupUrl) return;
+                    thumb.src = compareLocal ? itemState.origUrl : itemState.dedupUrl;
+                    pill.textContent = compareLocal ? '原图(含水印)' : '✓ 已去水印·深度原创';
+                    pill.classList.toggle('orig', compareLocal);
+                  };
+                })(art.images[k], k);
+              }
+
+              cmpBtn.onclick = function () {
+                compareLocal = !compareLocal;
+                cmpBtn.textContent = compareLocal ? '✨ 看去重成品' : '👁️ 看原图';
+                for (var m = 0; m < inlineProcessed.length; m++) {
+                  if (inlineProcessed[m] && inlineProcessed[m].updateView) inlineProcessed[m].updateView();
+                }
+              };
+
+              dlAllBtn.onclick = function () {
+                var ready = inlineProcessed.filter(function (x) { return x && x.dedupUrl; });
+                if (!ready.length) { showToast('配图正在生成中，请稍候 1 秒'); return; }
+                showToast('正在依次下载全部 ' + ready.length + ' 张去重原创配图...');
+                for (var d = 0; d < ready.length; d++) {
+                  (function (it, delayIdx) {
+                    setTimeout(function () {
+                      triggerBlobDownload(it.dedupUrl, '原创配图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+                    }, delayIdx * 320);
+                  })(ready[d], d);
+                }
+              };
+
+              imgPanel.appendChild(imgGrid);
+              card.appendChild(imgPanel);
+            }
+
             box.appendChild(card);
           })(articles[i]);
         }
@@ -804,13 +1692,13 @@
         if (!raw) { showToast('请先粘贴文章链接或原文'); return; }
         var style = $('rewriteStyle').value;
         var prompt = [
-          '请帮我提取并深度原创改写下面这篇文章，完成后直接同步发布到我的网站成品库（articles.json），方便我在网页一键复制：',
+          '请帮我提取并深度原创改写下面这篇文章，同时把原文配图提取保存到仓库并同步发布到我的网站成品库（articles.json）：',
           '',
           '【改写风格】' + style,
           '【严格要求】',
           '1. 彻底换视角重构结构，零抄袭、零同质化、零AI套话；',
           '2. 输出 3 个不同切入点的高点击爆款标题 + 完整可直接发布的正文；',
-          '3. 如原文有清晰配图链接请一并整理（若无则给我 3 个配图方向建议）。',
+          '3. 提取原文配图保存至本地同源目录并同步上线，方便我在网页直接一键去水印去重下载。',
           '',
           '【原文链接 / 内容】',
           raw
@@ -818,91 +1706,503 @@
         copyText(prompt, '已复制指令！直接粘贴发给 AI 即可开始改造');
       };
 
-      /* ========== Image Dedup Studio ========== */
-      var imgPills = document.querySelectorAll('#imgOpts .pill');
-      for (var i = 0; i < imgPills.length; i++) {
-        (function (p) {
-          p.onclick = function () {
-            var k = p.getAttribute('data-imgopt');
-            imgOpts[k] = !imgOpts[k];
-            p.classList.toggle('active-red', imgOpts[k]);
-          };
-        })(imgPills[i]);
+      /* ========== Tab 2: Deep Image Dedup Studio ========== */
+      function syncPillStates() {
+        var wmBtns = document.querySelectorAll('#wmOptPills .pill');
+        for (var i = 0; i < wmBtns.length; i++) {
+          var k = wmBtns[i].getAttribute('data-wm');
+          wmBtns[i].classList.toggle('active-red', !!wmOpts[k]);
+        }
+        var dBtns = document.querySelectorAll('#dedupOptPills .pill');
+        for (var j = 0; j < dBtns.length; j++) {
+          var dk = dBtns[j].getAttribute('data-dopt');
+          dBtns[j].classList.toggle('active-red', !!dedupOpts[dk]);
+        }
+        var cBtns = document.querySelectorAll('#imgColorPills .pill');
+        for (var c = 0; c < cBtns.length; c++) {
+          cBtns[c].classList.toggle('active-green', cBtns[c].getAttribute('data-cstyle') === imgColorStyle);
+        }
       }
 
+      function applyPreset(name) {
+        var pBtns = document.querySelectorAll('#imgPresetPills .pill');
+        for (var i = 0; i < pBtns.length; i++) {
+          pBtns[i].classList.toggle('active-dark', pBtns[i].getAttribute('data-preset') === name);
+        }
+        if (name === 'strong') {
+          wmOpts.inpaintBR = true; wmOpts.cropBottom = false;
+          dedupOpts.asymCrop = true; dedupOpts.microRotate = true; dedupOpts.sharpen = true;
+          dedupOpts.fullNoise = true; dedupOpts.vignette = false; dedupOpts.frame = false; dedupOpts.flip = false;
+          imgColorStyle = 'vivid';
+        } else if (name === 'table') {
+          wmOpts.inpaintBR = true; wmOpts.cropBottom = false;
+          dedupOpts.asymCrop = false; dedupOpts.microRotate = false; dedupOpts.sharpen = true;
+          dedupOpts.fullNoise = true; dedupOpts.vignette = false; dedupOpts.frame = false; dedupOpts.flip = false;
+          imgColorStyle = 'vivid';
+        } else if (name === 'magazine') {
+          wmOpts.inpaintBR = true; wmOpts.cropBottom = false;
+          dedupOpts.asymCrop = true; dedupOpts.microRotate = true; dedupOpts.sharpen = true;
+          dedupOpts.fullNoise = true; dedupOpts.vignette = false; dedupOpts.frame = true; dedupOpts.flip = false;
+          imgColorStyle = 'vivid';
+        } else if (name === 'cinema') {
+          wmOpts.inpaintBR = true; wmOpts.inpaintTR = true; wmOpts.cropBottom = false;
+          dedupOpts.asymCrop = true; dedupOpts.microRotate = true; dedupOpts.sharpen = true;
+          dedupOpts.fullNoise = true; dedupOpts.vignette = true; dedupOpts.frame = false; dedupOpts.flip = false;
+          imgColorStyle = 'punch';
+        }
+        syncPillStates();
+        reprocessAllStudioItems();
+      }
+
+      var presetBtns = document.querySelectorAll('#imgPresetPills .pill');
+      for (var p = 0; p < presetBtns.length; p++) {
+        (function (btn) {
+          btn.onclick = function () { applyPreset(btn.getAttribute('data-preset')); };
+        })(presetBtns[p]);
+      }
+
+      var wmBtnsAll = document.querySelectorAll('#wmOptPills .pill');
+      for (var w = 0; w < wmBtnsAll.length; w++) {
+        (function (btn) {
+          btn.onclick = function () {
+            var k = btn.getAttribute('data-wm');
+            wmOpts[k] = !wmOpts[k];
+            btn.classList.toggle('active-red', wmOpts[k]);
+            reprocessAllStudioItems();
+          };
+        })(wmBtnsAll[w]);
+      }
+
+      var dedupBtnsAll = document.querySelectorAll('#dedupOptPills .pill');
+      for (var d = 0; d < dedupBtnsAll.length; d++) {
+        (function (btn) {
+          btn.onclick = function () {
+            var k = btn.getAttribute('data-dopt');
+            dedupOpts[k] = !dedupOpts[k];
+            btn.classList.toggle('active-red', dedupOpts[k]);
+            reprocessAllStudioItems();
+          };
+        })(dedupBtnsAll[d]);
+      }
+
+      var colorBtnsAll = document.querySelectorAll('#imgColorPills .pill');
+      for (var c = 0; c < colorBtnsAll.length; c++) {
+        (function (btn) {
+          btn.onclick = function () {
+            imgColorStyle = btn.getAttribute('data-cstyle');
+            syncPillStates();
+            reprocessAllStudioItems();
+          };
+        })(colorBtnsAll[c]);
+      }
+
+      var badgeDebounce = null;
+      $('customBadgeInput').oninput = function () {
+        clearTimeout(badgeDebounce);
+        badgeDebounce = setTimeout(function () { reprocessAllStudioItems(); }, 260);
+      };
+
+      $('toggleCompareBtn').onclick = function () {
+        showOriginalCompare = !showOriginalCompare;
+        $('toggleCompareBtn').textContent = showOriginalCompare ? '✨ 切回看去重成品' : '👁️ 切换对比原图';
+        renderStudioGrid();
+      };
+
+      function loadArticleIntoImageStudio(artId, notify, onReady) {
+        var target = null;
+        for (var i = 0; i < articles.length; i++) {
+          if (articles[i].id === artId) { target = articles[i]; break; }
+        }
+        if (!target && articles.length > 0) target = articles[0];
+        if (!target || !Array.isArray(target.images) || !target.images.length) {
+          if (notify) showToast('该文章暂无配图，可直接导入本地图片');
+          if (onReady) onReady();
+          return;
+        }
+
+        activeArticleIdInStudio = target.id;
+        $('articleImgSelect').value = target.id;
+        studioItems = [];
+        $('studioImgCountHint').textContent = '正在提取 ' + target.images.length + ' 张配图...';
+        $('imgResults').innerHTML = '';
+
+        var remaining = target.images.length;
+        for (var k = 0; k < target.images.length; k++) {
+          (function (imgUrl, idx) {
+            var hint = (target.imageHints && target.imageHints[String(idx)]) || {};
+            var item = {
+              id: 'artimg_' + idx + '_' + Date.now(),
+              idx: idx,
+              label: '配图 ' + (idx + 1),
+              origUrl: imgUrl,
+              srcImage: null,
+              manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
+              extraTR: !!hint.extraTR,
+              flipSingle: false,
+              forceTableSafe: hint.forceTableSafe,
+              rotSign: (idx % 2 === 0 ? 1 : -1),
+              blobUrl: '',
+              outW: 0,
+              outH: 0,
+              isTable: false
+            };
+            studioItems.push(item);
+
+            loadCorsImage(imgUrl, function (loaded) {
+              item.srcImage = loaded;
+              if (loaded && item.forceTableSafe === undefined) {
+                item.forceTableSafe = (loaded.naturalHeight > loaded.naturalWidth * 1.06);
+              }
+              remaining--;
+              if (remaining <= 0) {
+                $('studioImgCountHint').textContent = '已自动提取 ' + studioItems.length + ' 张配图';
+                reprocessAllStudioItems(onReady);
+                if (notify) showToast('已自动提取本文全部 ' + studioItems.length + ' 张配图并完成去水印去重');
+              }
+            });
+          })(target.images[k], k);
+        }
+      }
+
+      $('articleImgSelect').onchange = function () {
+        var val = $('articleImgSelect').value;
+        if (val) loadArticleIntoImageStudio(val, true);
+      };
+
+      $('extractArtImgsBtn').onclick = function () {
+        var val = $('articleImgSelect').value;
+        if (val) {
+          reprocessAllStudioItems();
+          showToast('已重新生成全新随机像素指纹与 MD5');
+        } else if (studioItems.length > 0) {
+          reprocessAllStudioItems();
+          showToast('已重新生成全新随机像素指纹与 MD5');
+        }
+      };
+
+      // Optional Local Upload appends or loads into studioItems seamlessly
       $('pickImgBtn').onclick = function () { $('imgFileInput').click(); };
       $('imgFileInput').onchange = function (e) {
         var files = e.target.files;
         if (!files || !files.length) return;
-        var container = $('imgResults');
-        container.innerHTML = '';
+        var baseIdx = studioItems.length;
+        var rem = files.length;
 
         for (var i = 0; i < files.length; i++) {
-          (function (file, idx) {
+          (function (file, offset) {
             var reader = new FileReader();
             reader.onload = function (ev) {
               var img = new Image();
               img.onload = function () {
-                var crop = imgOpts.crop ? 0.04 : 0;
-                var sx = Math.round(img.width * crop);
-                var sy = Math.round(img.height * crop);
-                var sw = Math.max(10, img.width - sx * 2);
-                var sh = Math.max(10, img.height - sy * 2);
-
-                var canvas = document.createElement('canvas');
-                canvas.width = sw;
-                canvas.height = sh;
-                var ctx = canvas.getContext('2d');
-                ctx.save();
-                if (imgOpts.color) ctx.filter = 'brightness(1.03) contrast(1.04) saturate(1.06)';
-                if (imgOpts.flip) { ctx.translate(sw, 0); ctx.scale(-1, 1); }
-                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-                ctx.restore();
-
-                if (imgOpts.noise) {
-                  try {
-                    var imgData = ctx.getImageData(0, 0, Math.min(sw, 64), Math.min(sh, 64));
-                    var d = imgData.data;
-                    for (var p = 0; p < d.length; p += 16) {
-                      d[p] = Math.min(255, Math.max(0, d[p] + (Math.random() > 0.5 ? 1 : -1)));
-                    }
-                    ctx.putImageData(imgData, 0, 0);
-                  } catch (err) {}
+                studioItems.push({
+                  id: 'local_' + (baseIdx + offset) + '_' + Date.now(),
+                  idx: baseIdx + offset,
+                  label: '本地图 ' + (offset + 1),
+                  origUrl: ev.target.result,
+                  srcImage: img,
+                  manualBoxes: [],
+                  extraTR: false,
+                  flipSingle: false,
+                  forceTableSafe: (img.naturalHeight > img.naturalWidth * 1.06),
+                  rotSign: ((baseIdx + offset) % 2 === 0 ? 1 : -1),
+                  blobUrl: '',
+                  outW: 0,
+                  outH: 0
+                });
+                rem--;
+                if (rem <= 0) {
+                  $('studioImgCountHint').textContent = '共 ' + studioItems.length + ' 张配图就绪';
+                  reprocessAllStudioItems();
+                  showToast('已导入并去重 ' + files.length + ' 张本地图片');
                 }
-
-                var outUrl = canvas.toDataURL('image/jpeg', 0.92);
-                var card = document.createElement('div');
-                card.className = 'img-card';
-                var prev = document.createElement('img');
-                prev.src = outUrl;
-                card.appendChild(prev);
-
-                var meta = document.createElement('div');
-                meta.className = 'img-meta';
-                meta.textContent = sw + '×' + sh + ' · 已去EXIF/改MD5';
-                card.appendChild(meta);
-
-                var dl = document.createElement('a');
-                dl.href = outUrl;
-                dl.download = '原创去重配图_' + (idx + 1) + '_' + Date.now() + '.jpg';
-                dl.className = 'btn btn-primary';
-                dl.style.cssText = 'width:100%;padding:8px;font-size:12px;';
-                dl.textContent = '📥 下载去重配图';
-                card.appendChild(dl);
-
-                container.appendChild(card);
               };
               img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
           })(files[i], i);
         }
-        showToast('已完成 ' + files.length + ' 张配图去重净化');
+      };
+
+      function reprocessSingleStudioItem(item, cb) {
+        if (!item || !item.srcImage) { if (cb) cb(); return; }
+        processOriginalImage(item.srcImage, item, function (res) {
+          if (res) {
+            if (item.blobUrl && item.blobUrl.indexOf('blob:') === 0) {
+              try { URL.revokeObjectURL(item.blobUrl); } catch (e) {}
+            }
+            item.blobUrl = res.url;
+            item.outW = res.w;
+            item.outH = res.h;
+            item.isTable = res.isTable;
+          }
+          if (cb) cb();
+        });
+      }
+
+      function reprocessAllStudioItems(doneCb) {
+        if (!studioItems.length) {
+          $('imgResults').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#9ca3af;padding:26px;">暂无配图，请从上方选择成品文章或导入本地图片</div>';
+          if (doneCb) doneCb();
+          return;
+        }
+        var left = studioItems.length;
+        for (var i = 0; i < studioItems.length; i++) {
+          reprocessSingleStudioItem(studioItems[i], function () {
+            left--;
+            if (left <= 0) {
+              renderStudioGrid();
+              if (doneCb) doneCb();
+            }
+          });
+        }
+      }
+
+      function renderStudioGrid() {
+        var container = $('imgResults');
+        container.innerHTML = '';
+
+        for (var i = 0; i < studioItems.length; i++) {
+          (function (item, idx) {
+            var card = document.createElement('div');
+            card.className = 'img-card';
+
+            var wrap = document.createElement('div');
+            wrap.className = 'img-thumb-wrap';
+
+            var prev = document.createElement('img');
+            prev.src = showOriginalCompare ? item.origUrl : (item.blobUrl || item.origUrl);
+            prev.alt = item.label;
+            wrap.appendChild(prev);
+
+            var pill = document.createElement('span');
+            pill.className = 'img-status-pill' + (showOriginalCompare ? ' orig' : '');
+            var manualTag = item.manualBoxes.length > 0 ? (' · 手动擦' + item.manualBoxes.length + '处') : '';
+            pill.textContent = showOriginalCompare
+              ? '原图(未处理)'
+              : ((item.forceTableSafe ? '✓ 去水印·文字保全' : '✓ 深度去重') + manualTag);
+            wrap.appendChild(pill);
+            card.appendChild(wrap);
+
+            // Per-image targeted controls: Manual Erase / Top-Right Logo / Table Safe
+            var miniRow = document.createElement('div');
+            miniRow.className = 'img-mini-actions';
+
+            var btnManual = document.createElement('button');
+            btnManual.type = 'button';
+            btnManual.className = 'mini-act-btn' + (item.manualBoxes.length > 0 ? ' on' : '');
+            btnManual.textContent = '✏️ 框选擦除' + (item.manualBoxes.length ? '(' + item.manualBoxes.length + ')' : '');
+            btnManual.onclick = function () { openEraseModal(item); };
+
+            var btnTR = document.createElement('button');
+            btnTR.type = 'button';
+            btnTR.className = 'mini-act-btn' + ((wmOpts.inpaintTR || item.extraTR) ? ' on' : '');
+            btnTR.textContent = '📺 去右上标';
+            btnTR.onclick = function () {
+              item.extraTR = !item.extraTR;
+              reprocessSingleStudioItem(item, renderStudioGrid);
+            };
+
+            var btnSafe = document.createElement('button');
+            btnSafe.type = 'button';
+            btnSafe.className = 'mini-act-btn' + (item.forceTableSafe ? ' on' : '');
+            btnSafe.textContent = '📊 保全文字';
+            btnSafe.title = '开启后此图不旋转、不大幅裁边，仅无痕去水印+改像素指纹';
+            btnSafe.onclick = function () {
+              item.forceTableSafe = !item.forceTableSafe;
+              reprocessSingleStudioItem(item, renderStudioGrid);
+            };
+
+            miniRow.appendChild(btnManual);
+            miniRow.appendChild(btnTR);
+            miniRow.appendChild(btnSafe);
+            card.appendChild(miniRow);
+
+            var meta = document.createElement('div');
+            meta.className = 'img-meta';
+            meta.textContent = (item.outW ? (item.outW + '×' + item.outH) : '待处理') + ' · 已清EXIF/改pHash';
+            card.appendChild(meta);
+
+            var dl = document.createElement('button');
+            dl.type = 'button';
+            dl.className = 'btn btn-primary';
+            dl.style.cssText = 'width:100%;padding:8px;font-size:12px;border-radius:9px;';
+            dl.textContent = '📥 下载原创图 ' + (idx + 1);
+            dl.onclick = function () {
+              triggerBlobDownload(item.blobUrl, '原创去重配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+              showToast('已下载原创配图 ' + (idx + 1));
+            };
+            card.appendChild(dl);
+
+            container.appendChild(card);
+          })(studioItems[i], i);
+        }
+      }
+
+      $('downloadAllStudioImgsBtn').onclick = function () {
+        var ready = studioItems.filter(function (x) { return x && x.blobUrl; });
+        if (!ready.length) { showToast('当前没有可下载的配图'); return; }
+        showToast('正在依次下载全部 ' + ready.length + ' 张原创去重配图...');
+        for (var i = 0; i < ready.length; i++) {
+          (function (it, idx) {
+            setTimeout(function () {
+              triggerBlobDownload(it.blobUrl, '原创去重配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+            }, idx * 320);
+          })(ready[i], i);
+        }
+      };
+
+      /* ========== Manual Box-Select Watermark Eraser Modal ========== */
+      var editingStudioItem = null;
+      var tempManualBoxes = [];
+      var eraseCanvas = $('eraseCanvas');
+      var eCtx = eraseCanvas.getContext('2d');
+      var isDraggingBox = false;
+      var dragStart = { x: 0, y: 0 };
+      var dragCurrent = { x: 0, y: 0 };
+
+      function redrawEraseModalCanvas() {
+        if (!editingStudioItem || !editingStudioItem.srcImage) return;
+        var img = editingStudioItem.srcImage;
+        var W = img.naturalWidth || img.width;
+        var H = img.naturalHeight || img.height;
+        eraseCanvas.width = W;
+        eraseCanvas.height = H;
+        eCtx.drawImage(img, 0, 0, W, H);
+
+        // Apply default auto BR/TR inpaint preview + tempManualBoxes live!
+        if (wmOpts.inpaintBR) {
+          var brW = Math.round(W * 0.31);
+          var brRightPad = Math.round(W * 0.012);
+          var brTopFromBottom = Math.round(W * 0.055);
+          var brBotFromBottom = Math.round(W * 0.014);
+          smartInpaintRect(eCtx, W - brW - brRightPad, Math.max(0, H - brTopFromBottom), brW, Math.max(20, brTopFromBottom - brBotFromBottom), W, H);
+        }
+        if (wmOpts.inpaintTR || editingStudioItem.extraTR) {
+          smartInpaintRect(eCtx, W - Math.round(W * 0.238), Math.round(H * 0.012), Math.round(W * 0.23), Math.round(H * 0.145), W, H);
+        }
+        for (var i = 0; i < tempManualBoxes.length; i++) {
+          var b = tempManualBoxes[i];
+          smartInpaintRect(eCtx, b.x * W, b.y * H, b.w * W, b.h * H, W, H);
+          // Subtle dashed green indicator so user sees where they erased
+          eCtx.save();
+          eCtx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+          eCtx.lineWidth = Math.max(2, Math.round(W * 0.003));
+          eCtx.setLineDash([6, 4]);
+          eCtx.strokeRect(b.x * W, b.y * H, b.w * W, b.h * H);
+          eCtx.restore();
+        }
+
+        if (isDraggingBox) {
+          var rx = Math.min(dragStart.x, dragCurrent.x);
+          var ry = Math.min(dragStart.y, dragCurrent.y);
+          var rw = Math.abs(dragCurrent.x - dragStart.x);
+          var rh = Math.abs(dragCurrent.y - dragStart.y);
+          eCtx.save();
+          eCtx.fillStyle = 'rgba(230, 59, 46, 0.24)';
+          eCtx.strokeStyle = '#ff4d3d';
+          eCtx.lineWidth = Math.max(2, Math.round(W * 0.004));
+          eCtx.fillRect(rx, ry, rw, rh);
+          eCtx.strokeRect(rx, ry, rw, rh);
+          eCtx.restore();
+        }
+      }
+
+      function getCanvasCoords(ev) {
+        var rect = eraseCanvas.getBoundingClientRect();
+        var clientX = ev.touches && ev.touches.length ? ev.touches[0].clientX : (ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientX : ev.clientX);
+        var clientY = ev.touches && ev.touches.length ? ev.touches[0].clientY : (ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientY : ev.clientY);
+        var scaleX = eraseCanvas.width / rect.width;
+        var scaleY = eraseCanvas.height / rect.height;
+        return {
+          x: Math.max(0, Math.min(eraseCanvas.width, (clientX - rect.left) * scaleX)),
+          y: Math.max(0, Math.min(eraseCanvas.height, (clientY - rect.top) * scaleY))
+        };
+      }
+
+      function openEraseModal(item) {
+        if (!item || !item.srcImage) { showToast('图片尚未加载完成'); return; }
+        editingStudioItem = item;
+        tempManualBoxes = item.manualBoxes.slice();
+        $('eraseModal').classList.remove('hidden');
+        redrawEraseModalCanvas();
+      }
+
+      function onPointerDown(ev) {
+        if (!editingStudioItem) return;
+        ev.preventDefault();
+        isDraggingBox = true;
+        dragStart = getCanvasCoords(ev);
+        dragCurrent = { x: dragStart.x, y: dragStart.y };
+        redrawEraseModalCanvas();
+      }
+
+      function onPointerMove(ev) {
+        if (!isDraggingBox) return;
+        ev.preventDefault();
+        dragCurrent = getCanvasCoords(ev);
+        redrawEraseModalCanvas();
+      }
+
+      function onPointerUp(ev) {
+        if (!isDraggingBox) return;
+        ev.preventDefault();
+        isDraggingBox = false;
+        var endPt = getCanvasCoords(ev);
+        var rx = Math.min(dragStart.x, endPt.x);
+        var ry = Math.min(dragStart.y, endPt.y);
+        var rw = Math.abs(endPt.x - dragStart.x);
+        var rh = Math.abs(endPt.y - dragStart.y);
+        if (rw >= 6 && rh >= 6 && eraseCanvas.width > 0 && eraseCanvas.height > 0) {
+          tempManualBoxes.push({
+            x: rx / eraseCanvas.width,
+            y: ry / eraseCanvas.height,
+            w: rw / eraseCanvas.width,
+            h: rh / eraseCanvas.height
+          });
+        }
+        redrawEraseModalCanvas();
+      }
+
+      eraseCanvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+      eraseCanvas.addEventListener('touchstart', onPointerDown, { passive: false });
+      eraseCanvas.addEventListener('touchmove', onPointerMove, { passive: false });
+      eraseCanvas.addEventListener('touchend', onPointerUp, { passive: false });
+
+      $('undoEraseBtn').onclick = function () {
+        if (tempManualBoxes.length > 0) {
+          tempManualBoxes.pop();
+          redrawEraseModalCanvas();
+        }
+      };
+
+      $('clearEraseBtn').onclick = function () {
+        tempManualBoxes = [];
+        redrawEraseModalCanvas();
+      };
+
+      $('closeEraseModalBtn').onclick = function () {
+        $('eraseModal').classList.add('hidden');
+        editingStudioItem = null;
+      };
+
+      $('saveEraseBtn').onclick = function () {
+        if (!editingStudioItem) return;
+        editingStudioItem.manualBoxes = tempManualBoxes.slice();
+        var targetItem = editingStudioItem;
+        $('eraseModal').classList.add('hidden');
+        editingStudioItem = null;
+        reprocessSingleStudioItem(targetItem, function () {
+          renderStudioGrid();
+          renderArticles();
+          showToast('已无痕擦除选定水印并重新生成原创配图');
+        });
       };
 
       /* ========== Video Dedup Studio ========== */
       var vStylePills = document.querySelectorAll('#videoStylePills .pill');
-      for (var i = 0; i < vStylePills.length; i++) {
+      for (var vs = 0; vs < vStylePills.length; vs++) {
         (function (p) {
           p.onclick = function () {
             for (var j = 0; j < vStylePills.length; j++) vStylePills[j].classList.remove('active-dark');
@@ -910,11 +2210,11 @@
             videoStyle = p.getAttribute('data-vstyle');
             drawVideoFrame();
           };
-        })(vStylePills[i]);
+        })(vStylePills[vs]);
       }
 
       var vFlagPills = document.querySelectorAll('#videoFlagPills .pill');
-      for (var i = 0; i < vFlagPills.length; i++) {
+      for (var vf = 0; vf < vFlagPills.length; vf++) {
         (function (p) {
           p.onclick = function () {
             var k = p.getAttribute('data-vflag');
@@ -922,7 +2222,7 @@
             p.classList.toggle('active-red', videoFlags[k]);
             drawVideoFrame();
           };
-        })(vFlagPills[i]);
+        })(vFlagPills[vf]);
       }
 
       var srcVideo = $('srcVideo');
@@ -1160,6 +2460,7 @@
       };
 
       loadCache();
+      populateArticleSelect();
       renderArticles();
       fetchArticles(false);
     })();
