@@ -1273,8 +1273,8 @@
         var wCtx = workCanvas.getContext('2d');
         wCtx.drawImage(img, 0, 0, W, H);
 
-        // 1A. Surgical Toutiao/Weibo Bottom-Right Watermark Inpainting (scaled to W, empirically calibrated!)
-        if (wmOpts.inpaintBR) {
+        // 1A. Surgical Toutiao/Weibo Bottom-Right Watermark Inpainting (skip if official map inset via noAutoBR)
+        if (wmOpts.inpaintBR && !(itemCfg && itemCfg.noAutoBR)) {
           var brW = Math.round(W * 0.31);
           var brRightPad = Math.round(W * 0.012);
           var brTopFromBottom = Math.round(W * 0.055);
@@ -1886,6 +1886,7 @@
               srcImage: null,
               manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
               extraTR: !!hint.extraTR,
+              noAutoBR: !!hint.noAutoBR,
               flipSingle: false,
               forceTableSafe: hint.forceTableSafe,
               rotSign: (idx % 2 === 0 ? 1 : -1),

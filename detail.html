@@ -606,10 +606,12 @@
         var wCtx = wc.getContext('2d');
         wCtx.drawImage(img, 0, 0, W, H);
 
-        // Auto BR Toutiao watermark erase
-        var brW = Math.round(W * 0.31), brPad = Math.round(W * 0.012);
-        var brTop = Math.round(W * 0.055), brBot = Math.round(W * 0.014);
-        smartInpaintRect(wCtx, W - brW - brPad, Math.max(0, H - brTop), brW, Math.max(20, brTop - brBot), W, H);
+        // Auto BR Toutiao watermark erase (skip if official map inset via noAutoBR)
+        if (!cfg.noAutoBR) {
+          var brW = Math.round(W * 0.31), brPad = Math.round(W * 0.012);
+          var brTop = Math.round(W * 0.055), brBot = Math.round(W * 0.014);
+          smartInpaintRect(wCtx, W - brW - brPad, Math.max(0, H - brTop), brW, Math.max(20, brTop - brBot), W, H);
+        }
 
         if (cfg.extraTR) {
           smartInpaintRect(wCtx, W - Math.round(W * 0.238), Math.round(H * 0.012), Math.round(W * 0.23), Math.round(H * 0.145), W, H);
@@ -921,6 +923,7 @@
                 srcImage: null,
                 dedupUrl: '',
                 extraTR: !!hint.extraTR,
+                noAutoBR: !!hint.noAutoBR,
                 forceTableSafe: hint.forceTableSafe,
                 manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
                 rotSign: (kIdx % 2 === 0 ? 1 : -1)
