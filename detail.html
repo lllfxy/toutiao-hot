@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="成品详情 · 原创改造工坊" />
+  <title>文章成品详情 · 原创改造工坊</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #f4f6fa;
+      color: #161c2d;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eef0f5;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: #1a2744;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-btn {
+      border: 1px solid #ffc9c2;
+      background: #fff1f0;
+      color: #e63b2e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+      border: 1px solid #eef0f5;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 15px; font-weight: 800; color: #111827; }
+    .card-hint { font-size: 12px; color: #6b7280; }
+
+    .art-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .tag-ok {
+      background: #ecfdf5;
+      color: #059669;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .tag-cat {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .titles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .title-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff8f6;
+      border: 1px solid #ffe0db;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .title-option-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.45;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .char-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-copy-btn {
+      border: none;
+      background: #e63b2e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .art-body-full {
+      background: #f9fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 15px;
+      color: #1f2937;
+      line-height: 1.82;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      margin-top: 10px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%); color: #fff; flex: 1; }
+    .btn-navy { background: #1a2744; color: #fff; flex: 1; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; flex: 1; }
+    .btn-soft { background: #f1f4f9; color: #1f2937; font-size: 12px; padding: 7px 11px; border-radius: 9px; }
+    .btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; font-size: 12px; padding: 8px 12px; border-radius: 10px; }
+
+    .art-imgs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .art-imgs-grid.single-col { grid-template-columns: 1fr; }
+    }
+
+    .img-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-thumb-wrap {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 7px;
+      aspect-ratio: 16 / 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-status-pill {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .img-status-pill.orig { background: rgba(220, 38, 38, 0.88); }
+
+    .img-mini-actions {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .mini-act-btn {
+      flex: 1;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-act-btn.on {
+      background: #fff1f0;
+      border-color: #fda4af;
+      color: #e11d48;
+    }
+
+    .img-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 7px;
+      text-align: center;
+    }
+
+    .tips-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .pager-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Manual Watermark Erase Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      padding: 15px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .erase-stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 10px 0;
+      touch-action: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .erase-stage-wrap canvas {
+      max-width: 100%;
+      max-height: 56vh;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 99;
+      max-width: 88%;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="./index.html" class="back-btn">← 返回成品列表</a>
+    <div class="top-actions">
+      <a id="goStudioTuneLink" href="./index.html" class="top-btn">🎛️ 配图精调工坊</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="detailRoot">
+      <div class="card" style="text-align:center;color:#6b7280;padding:36px;">正在加载成品详情...</div>
+    </div>
+    <div id="pagerBox" class="pager-row hidden"></div>
+  </div>
+
+  <!-- Manual Box-Select Watermark Eraser Modal -->
+  <div id="eraseModal" class="modal-mask hidden">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:6px;">
+        <span class="card-title">✏️ 手动框选无痕去水印</span>
+        <button id="closeEraseModalBtn" type="button" class="btn btn-soft">✕ 关闭</button>
+      </div>
+      <div style="font-size:12px;color:#4b5563;line-height:1.5;">
+        用手指或鼠标在图上<strong>按住拖动框选任意水印/台标区域</strong>（支持多处），松手自动无痕擦除！
+      </div>
+      <div class="erase-stage-wrap">
+        <canvas id="eraseCanvas"></canvas>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button id="undoEraseBtn" type="button" class="btn btn-outline">↩️ 撤销</button>
+        <button id="clearEraseBtn" type="button" class="btn btn-outline">🗑️ 清空</button>
+        <button id="saveEraseBtn" type="button" class="btn btn-primary">✓ 确认应用</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var CACHE_KEY = 'studio_articles_cache_v4';
+      var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      var rawImageCache = {};
+
+      function $(id) { return document.getElementById(id); }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+      }
+
+      function copyText(text, msg) {
+        if (!text) return;
+        function ok() { showToast(msg || '已复制到剪贴板'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          ok();
+        }
+      }
+
+      function escapeHtml(s) {
+        return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function parseCreatedTime(str) {
+        if (!str) return Date.now();
+        var norm = str.trim().replace(' ', 'T');
+        if (norm.length === 16) norm += ':00';
+        var ts = Date.parse(norm);
+        return isNaN(ts) ? Date.now() : ts;
+      }
+
+      function filterSevenDays(list) {
+        var now = Date.now();
+        return (list || []).filter(function (a) {
+          var ts = parseCreatedTime(a.createdAt);
+          return (now - ts) <= SEVEN_DAYS_MS;
+        });
+      }
+
+      function getQueryId() {
+        var m = location.search.match(/[?&]id=([^&]+)/);
+        return m ? decodeURIComponent(m[1]) : '';
+      }
+
+      function loadCorsImage(url, callback) {
+        if (!url) { callback(null); return; }
+        if (rawImageCache[url] && rawImageCache[url].complete && rawImageCache[url].naturalWidth > 0) {
+          callback(rawImageCache[url]);
+          return;
+        }
+        var isSameOrigin = (url.indexOf('./') === 0 || url.indexOf('/') === 0 || url.indexOf('data:') === 0 || url.indexOf('blob:') === 0 || url.indexOf(location.origin) === 0);
+        function tryLoad(src, useCors, onFail) {
+          var img = new Image();
+          if (useCors) img.crossOrigin = 'anonymous';
+          img.referrerPolicy = 'no-referrer';
+          img.onload = function () {
+            if (img.naturalWidth > 0) { rawImageCache[url] = img; callback(img); }
+            else if (onFail) onFail();
+          };
+          img.onerror = function () { if (onFail) onFail(); };
+          img.src = src;
+        }
+        if (isSameOrigin) {
+          var bust = (url.indexOf('data:') === 0 || url.indexOf('blob:') === 0) ? url : (url + (url.indexOf('?') === -1 ? '?v=3' : '&v=3'));
+          tryLoad(bust, false, function () { callback(null); });
+        } else {
+          tryLoad(url, true, function () {
+            tryLoad('https://wsrv.nl/?url=' + encodeURIComponent(url) + '&output=jpg&q=95', true, function () { callback(null); });
+          });
+        }
+      }
+
+      /* ========== Watermark Inpaint + 8-Dim Deep Image Dedup ========== */
+      function smartInpaintRect(ctx, rx, ry, rw, rh, W, H) {
+        var x1 = Math.max(0, Math.round(rx));
+        var y1 = Math.max(0, Math.round(ry));
+        var x2 = Math.min(W, Math.round(rx + rw));
+        var y2 = Math.min(H, Math.round(ry + rh));
+        var bw = x2 - x1, bh = y2 - y1;
+        if (bw < 3 || bh < 3) return;
+
+        var pad = 4;
+        var sx = Math.max(0, x1 - pad), sy = Math.max(0, y1 - pad);
+        var ex = Math.min(W, x2 + pad), ey = Math.min(H, y2 + pad);
+        var pw = ex - sx, ph = ey - sy;
+        var imgData;
+        try { imgData = ctx.getImageData(sx, sy, pw, ph); } catch (e) { return; }
+        var data = imgData.data;
+        var mx1 = x1 - sx, my1 = y1 - sy, mx2 = x2 - sx, my2 = y2 - sy;
+        var hasTop = (y1 >= 2), hasBottom = (y2 <= H - 2), hasLeft = (x1 >= 2), hasRight = (x2 <= W - 2);
+
+        var buf = new Float32Array(pw * ph * 3);
+        for (var p = 0, q = 0; p < data.length; p += 4, q += 3) {
+          buf[q] = data[p]; buf[q + 1] = data[p + 1]; buf[q + 2] = data[p + 2];
+        }
+
+        for (var y = my1; y < my2; y++) {
+          var ty = (y - my1 + 1) / (bh + 1);
+          for (var x = mx1; x < mx2; x++) {
+            var tx = (x - mx1 + 1) / (bw + 1);
+            var sumW = 0, r = 0, g = 0, b = 0;
+            if (hasTop) {
+              var wt = (1 - ty) * 2.2, idxT = (Math.max(0, my1 - 2) * pw + x) * 3;
+              r += buf[idxT] * wt; g += buf[idxT + 1] * wt; b += buf[idxT + 2] * wt; sumW += wt;
+            }
+            if (hasBottom) {
+              var wb = ty * 2.2, idxB = (Math.min(ph - 1, my2 + 1) * pw + x) * 3;
+              r += buf[idxB] * wb; g += buf[idxB + 1] * wb; b += buf[idxB + 2] * wb; sumW += wb;
+            }
+            if (hasLeft) {
+              var wl = (1 - tx) * 0.9, idxL = (y * pw + Math.max(0, mx1 - 2)) * 3;
+              r += buf[idxL] * wl; g += buf[idxL + 1] * wl; b += buf[idxL + 2] * wl; sumW += wl;
+            }
+            if (hasRight) {
+              var wr = tx * 0.9, idxR = (y * pw + Math.min(pw - 1, mx2 + 1)) * 3;
+              r += buf[idxR] * wr; g += buf[idxR + 1] * wr; b += buf[idxR + 2] * wr; sumW += wr;
+            }
+            var dst = (y * pw + x) * 3;
+            if (sumW > 0) { buf[dst] = r / sumW; buf[dst + 1] = g / sumW; buf[dst + 2] = b / sumW; }
+          }
+        }
+
+        var wV = (bw > bh * 1.4) ? 0.35 : 0.25, wH = 0.5 - wV;
+        for (var iter = 0; iter < 32; iter++) {
+          for (var yy = my1; yy < my2; yy++) {
+            var rOff = yy * pw, uOff = Math.max(0, yy - 1) * pw, dOff = Math.min(ph - 1, yy + 1) * pw;
+            for (var xx = mx1; xx < mx2; xx++) {
+              var c = (rOff + xx) * 3, u = (uOff + xx) * 3, d = (dOff + xx) * 3;
+              var l = (rOff + Math.max(0, xx - 1)) * 3, ri = (rOff + Math.min(pw - 1, xx + 1)) * 3;
+              buf[c] = (buf[u] + buf[d]) * wV + (buf[l] + buf[ri]) * wH;
+              buf[c + 1] = (buf[u + 1] + buf[d + 1]) * wV + (buf[l + 1] + buf[ri + 1]) * wH;
+              buf[c + 2] = (buf[u + 2] + buf[d + 2]) * wV + (buf[l + 2] + buf[ri + 2]) * wH;
+            }
+          }
+        }
+
+        var texYStart = (y1 >= bh + 4) ? (y1 - bh - 3) : ((y2 + bh + 4 <= H) ? (y2 + 3) : -1);
+        var texData = null;
+        if (texYStart >= 0) { try { texData = ctx.getImageData(x1, texYStart, bw, bh).data; } catch (e) {} }
+
+        for (var yOut = my1; yOut < my2; yOut++) {
+          for (var xOut = mx1; xOut < mx2; xOut++) {
+            var bIdx = (yOut * pw + xOut) * 3, dIdx = (yOut * pw + xOut) * 4;
+            var tr = 0, tg = 0, tb = 0;
+            if (texData) {
+              var lx = xOut - mx1, ly = yOut - my1, tC = (ly * bw + lx) * 4;
+              var mR = 0, mG = 0, mB = 0, cnt = 0;
+              for (var dy = -1; dy <= 1; dy++) {
+                var ny = Math.min(bh - 1, Math.max(0, ly + dy));
+                for (var dx = -1; dx <= 1; dx++) {
+                  var nx = Math.min(bw - 1, Math.max(0, lx + dx)), ni = (ny * bw + nx) * 4;
+                  mR += texData[ni]; mG += texData[ni + 1]; mB += texData[ni + 2]; cnt++;
+                }
+              }
+              tr = Math.max(-14, Math.min(14, (texData[tC] - mR / cnt) * 0.75));
+              tg = Math.max(-14, Math.min(14, (texData[tC + 1] - mG / cnt) * 0.75));
+              tb = Math.max(-14, Math.min(14, (texData[tC + 2] - mB / cnt) * 0.75));
+            }
+            data[dIdx] = Math.max(0, Math.min(255, Math.round(buf[bIdx] + tr)));
+            data[dIdx + 1] = Math.max(0, Math.min(255, Math.round(buf[bIdx + 1] + tg)));
+            data[dIdx + 2] = Math.max(0, Math.min(255, Math.round(buf[bIdx + 2] + tb)));
+            data[dIdx + 3] = 255;
+          }
+        }
+        ctx.putImageData(imgData, sx, sy);
+      }
+
+      function processImage(img, cfg, cb) {
+        var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+        if (!W || !H) { cb(null); return; }
+        var isTable = (cfg.forceTableSafe !== undefined) ? cfg.forceTableSafe : (H > W * 1.06);
+
+        var wc = document.createElement('canvas');
+        wc.width = W; wc.height = H;
+        var wCtx = wc.getContext('2d');
+        wCtx.drawImage(img, 0, 0, W, H);
+
+        // Auto BR Toutiao watermark erase
+        var brW = Math.round(W * 0.31), brPad = Math.round(W * 0.012);
+        var brTop = Math.round(W * 0.055), brBot = Math.round(W * 0.014);
+        smartInpaintRect(wCtx, W - brW - brPad, Math.max(0, H - brTop), brW, Math.max(20, brTop - brBot), W, H);
+
+        if (cfg.extraTR) {
+          smartInpaintRect(wCtx, W - Math.round(W * 0.238), Math.round(H * 0.012), Math.round(W * 0.23), Math.round(H * 0.145), W, H);
+        }
+        if (Array.isArray(cfg.manualBoxes)) {
+          for (var i = 0; i < cfg.manualBoxes.length; i++) {
+            var b = cfg.manualBoxes[i];
+            smartInpaintRect(wCtx, b.x * W, b.y * H, b.w * W, b.h * H, W, H);
+          }
+        }
+
+        var cL = isTable ? 0.006 : 0.032, cR = isTable ? 0.006 : 0.038;
+        var cT = isTable ? 0.008 : 0.028, cB = isTable ? 0.010 : 0.042;
+        var sx = Math.round(W * cL), sy = Math.round(H * cT);
+        var sw = Math.max(32, W - sx - Math.round(W * cR));
+        var sh = Math.max(32, H - sy - Math.round(H * cB));
+        var outW = Math.max(32, sw + (Math.floor(Math.random() * 5) - 2));
+        var outH = Math.max(32, sh + (Math.floor(Math.random() * 5) - 2));
+
+        var oc = document.createElement('canvas');
+        oc.width = outW; oc.height = outH;
+        var ctx = oc.getContext('2d');
+        ctx.save();
+        ctx.filter = 'brightness(1.03) contrast(1.06) saturate(1.12)';
+        ctx.translate(outW / 2, outH / 2);
+        if (!isTable) {
+          var rad = ((cfg.rotSign || 1) * 1.08) * Math.PI / 180;
+          var aspect = Math.max(outW / outH, outH / outW);
+          var sc = 1 + Math.abs(Math.sin(rad)) * aspect * 1.06 + 0.015;
+          ctx.rotate(rad);
+          ctx.scale(sc, sc);
+        }
+        ctx.drawImage(wc, sx, sy, sw, sh, -outW / 2, -outH / 2, outW, outH);
+        ctx.restore();
+
+        // Full-image subtle pixel fingerprint perturbation
+        try {
+          var idata = ctx.getImageData(0, 0, outW, outH);
+          var d = idata.data;
+          for (var p = 0; p < d.length; p += 12) {
+            var j = Math.random() > 0.5 ? 2 : -2;
+            d[p] = Math.max(0, Math.min(255, d[p] + j));
+            d[p + 1] = Math.max(0, Math.min(255, d[p + 1] + (Math.random() > 0.5 ? 1 : -1)));
+            d[p + 2] = Math.max(0, Math.min(255, d[p + 2] - j));
+          }
+          ctx.putImageData(idata, 0, 0);
+        } catch (e) {}
+
+        if (oc.toBlob) {
+          oc.toBlob(function (blob) {
+            cb({ url: blob ? URL.createObjectURL(blob) : oc.toDataURL('image/jpeg', 0.94), w: outW, h: outH, isTable: isTable });
+          }, 'image/jpeg', 0.94);
+        } else {
+          cb({ url: oc.toDataURL('image/jpeg', 0.94), w: outW, h: outH, isTable: isTable });
+        }
+      }
+
+      function triggerDownload(url, filename) {
+        if (!url) return;
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { document.body.removeChild(a); }, 200);
+      }
+
+      /* ========== Manual Watermark Eraser Modal ========== */
+      var editingItem = null, tempBoxes = [], isDragging = false, dStart = { x: 0, y: 0 }, dCurr = { x: 0, y: 0 };
+      var eraseCanvas = $('eraseCanvas'), eCtx = eraseCanvas.getContext('2d');
+
+      function redrawErase() {
+        if (!editingItem || !editingItem.srcImage) return;
+        var img = editingItem.srcImage, W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+        eraseCanvas.width = W; eraseCanvas.height = H;
+        eCtx.drawImage(img, 0, 0, W, H);
+
+        var brW = Math.round(W * 0.31), brPad = Math.round(W * 0.012), brTop = Math.round(W * 0.055), brBot = Math.round(W * 0.014);
+        smartInpaintRect(eCtx, W - brW - brPad, Math.max(0, H - brTop), brW, Math.max(20, brTop - brBot), W, H);
+        if (editingItem.extraTR) {
+          smartInpaintRect(eCtx, W - Math.round(W * 0.238), Math.round(H * 0.012), Math.round(W * 0.23), Math.round(H * 0.145), W, H);
+        }
+        for (var i = 0; i < tempBoxes.length; i++) {
+          var b = tempBoxes[i];
+          smartInpaintRect(eCtx, b.x * W, b.y * H, b.w * W, b.h * H, W, H);
+          eCtx.save();
+          eCtx.strokeStyle = 'rgba(16,185,129,0.75)';
+          eCtx.lineWidth = Math.max(2, Math.round(W * 0.003));
+          eCtx.setLineDash([6, 4]);
+          eCtx.strokeRect(b.x * W, b.y * H, b.w * W, b.h * H);
+          eCtx.restore();
+        }
+        if (isDragging) {
+          var rx = Math.min(dStart.x, dCurr.x), ry = Math.min(dStart.y, dCurr.y);
+          var rw = Math.abs(dCurr.x - dStart.x), rh = Math.abs(dCurr.y - dStart.y);
+          eCtx.save();
+          eCtx.fillStyle = 'rgba(230,59,46,0.24)';
+          eCtx.strokeStyle = '#ff4d3d';
+          eCtx.lineWidth = Math.max(2, Math.round(W * 0.004));
+          eCtx.fillRect(rx, ry, rw, rh);
+          eCtx.strokeRect(rx, ry, rw, rh);
+          eCtx.restore();
+        }
+      }
+
+      function getCoords(ev) {
+        var r = eraseCanvas.getBoundingClientRect();
+        var cx = ev.touches && ev.touches.length ? ev.touches[0].clientX : (ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientX : ev.clientX);
+        var cy = ev.touches && ev.touches.length ? ev.touches[0].clientY : (ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientY : ev.clientY);
+        return {
+          x: Math.max(0, Math.min(eraseCanvas.width, (cx - r.left) * (eraseCanvas.width / r.width))),
+          y: Math.max(0, Math.min(eraseCanvas.height, (cy - r.top) * (eraseCanvas.height / r.height)))
+        };
+      }
+
+      eraseCanvas.addEventListener('mousedown', function (ev) { if (!editingItem) return; ev.preventDefault(); isDragging = true; dStart = getCoords(ev); dCurr = dStart; redrawErase(); });
+      window.addEventListener('mousemove', function (ev) { if (!isDragging) return; ev.preventDefault(); dCurr = getCoords(ev); redrawErase(); });
+      window.addEventListener('mouseup', function (ev) {
+        if (!isDragging) return;
+        ev.preventDefault(); isDragging = false;
+        var end = getCoords(ev);
+        var rx = Math.min(dStart.x, end.x), ry = Math.min(dStart.y, end.y), rw = Math.abs(end.x - dStart.x), rh = Math.abs(end.y - dStart.y);
+        if (rw >= 6 && rh >= 6 && eraseCanvas.width > 0) {
+          tempBoxes.push({ x: rx / eraseCanvas.width, y: ry / eraseCanvas.height, w: rw / eraseCanvas.width, h: rh / eraseCanvas.height });
+        }
+        redrawErase();
+      });
+      eraseCanvas.addEventListener('touchstart', function (ev) { if (!editingItem) return; ev.preventDefault(); isDragging = true; dStart = getCoords(ev); dCurr = dStart; redrawErase(); }, { passive: false });
+      eraseCanvas.addEventListener('touchmove', function (ev) { if (!isDragging) return; ev.preventDefault(); dCurr = getCoords(ev); redrawErase(); }, { passive: false });
+      eraseCanvas.addEventListener('touchend', function (ev) {
+        if (!isDragging) return;
+        ev.preventDefault(); isDragging = false;
+        var end = getCoords(ev);
+        var rx = Math.min(dStart.x, end.x), ry = Math.min(dStart.y, end.y), rw = Math.abs(end.x - dStart.x), rh = Math.abs(end.y - dStart.y);
+        if (rw >= 6 && rh >= 6 && eraseCanvas.width > 0) {
+          tempBoxes.push({ x: rx / eraseCanvas.width, y: ry / eraseCanvas.height, w: rw / eraseCanvas.width, h: rh / eraseCanvas.height });
+        }
+        redrawErase();
+      }, { passive: false });
+
+      $('undoEraseBtn').onclick = function () { if (tempBoxes.length) { tempBoxes.pop(); redrawErase(); } };
+      $('clearEraseBtn').onclick = function () { tempBoxes = []; redrawErase(); };
+      $('closeEraseModalBtn').onclick = function () { $('eraseModal').classList.add('hidden'); editingItem = null; };
+      $('saveEraseBtn').onclick = function () {
+        if (!editingItem) return;
+        editingItem.manualBoxes = tempBoxes.slice();
+        var it = editingItem;
+        $('eraseModal').classList.add('hidden');
+        editingItem = null;
+        if (it.reprocess) it.reprocess();
+        showToast('已无痕擦除选定水印并刷新配图');
+      };
+
+      /* ========== Render Selected Article Detail ========== */
+      function renderDetail(allRecent, targetId) {
+        var root = $('detailRoot');
+        var idx = -1;
+        for (var i = 0; i < allRecent.length; i++) {
+          if (allRecent[i].id === targetId) { idx = i; break; }
+        }
+        if (idx === -1 && allRecent.length > 0) idx = 0;
+        if (idx === -1) {
+          root.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:36px;">未找到该篇成品（可能已超过 7 天自动清理），<a href="./index.html" style="color:#e63b2e;">返回列表</a></div>';
+          return;
+        }
+
+        var art = allRecent[idx];
+        document.title = ((art.titles && art.titles[0]) ? art.titles[0] : '成品详情') + ' · 原创改造工坊';
+        $('goStudioTuneLink').href = './index.html?tab=images&art=' + encodeURIComponent(art.id);
+
+        root.innerHTML = '';
+
+        // Card 1: Titles & Meta
+        var c1 = document.createElement('div');
+        c1.className = 'card';
+        var wCount = art.wordCount || (art.body ? art.body.replace(/\s+/g, '').length : 0);
+        var imgCnt = Array.isArray(art.images) ? art.images.length : 0;
+
+        var meta = document.createElement('div');
+        meta.className = 'art-meta';
+        meta.innerHTML = '<span class="tag-ok">✓ 原创成品</span>' +
+          '<span class="tag-cat">' + escapeHtml(art.category || '原创文章') + '</span>' +
+          '<span>' + wCount + ' 字 · ' + imgCnt + ' 张配图</span>' +
+          '<span>🕒 ' + escapeHtml(art.createdAt || '') + '</span>';
+        if (art.originUrl) {
+          var ol = document.createElement('a');
+          ol.href = art.originUrl;
+          ol.target = '_blank';
+          ol.style.cssText = 'color:#4b5563;text-decoration:underline;font-weight:600;';
+          ol.textContent = '查看原链接';
+          meta.appendChild(ol);
+        }
+        c1.appendChild(meta);
+
+        var tHead = document.createElement('div');
+        tHead.className = 'card-head';
+        tHead.innerHTML = '<span class="card-title">① 备选爆款标题（均 ≤30 字，点右侧直接复制）</span>';
+        c1.appendChild(tHead);
+
+        var titles = Array.isArray(art.titles) && art.titles.length ? art.titles : [art.title || '未命名文章'];
+        var tList = document.createElement('div');
+        tList.className = 'titles-list';
+        for (var t = 0; t < titles.length; t++) {
+          (function (tStr, tIdx) {
+            var row = document.createElement('div');
+            row.className = 'title-option';
+            var txt = document.createElement('div');
+            txt.className = 'title-option-text';
+            txt.textContent = tStr;
+
+            var cnt = document.createElement('span');
+            cnt.className = 'char-count';
+            cnt.textContent = tStr.length + '字';
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mini-copy-btn';
+            btn.textContent = '复制标题';
+            btn.onclick = function () { copyText(tStr, '已复制标题 ' + (tIdx + 1)); };
+
+            row.appendChild(txt);
+            row.appendChild(cnt);
+            row.appendChild(btn);
+            tList.appendChild(row);
+          })(titles[t], t);
+        }
+        c1.appendChild(tList);
+        root.appendChild(c1);
+
+        // Card 2: Full Body & Copy Buttons
+        var c2 = document.createElement('div');
+        c2.className = 'card';
+        var bHead = document.createElement('div');
+        bHead.className = 'card-head';
+        bHead.innerHTML = '<span class="card-title">② 原创重构完整正文（陈述句收尾 · 零AI套话）</span><span class="card-hint">' + wCount + ' 字</span>';
+        c2.appendChild(bHead);
+
+        var copyRow = document.createElement('div');
+        copyRow.className = 'btn-row';
+        var btnBody = document.createElement('button');
+        btnBody.type = 'button';
+        btnBody.className = 'btn btn-navy';
+        btnBody.textContent = '📋 一键复制完整正文';
+        btnBody.onclick = function () { copyText(art.body || '', '完整正文已复制，可直接去头条粘贴'); };
+
+        var btnAll = document.createElement('button');
+        btnAll.type = 'button';
+        btnAll.className = 'btn btn-primary';
+        btnAll.textContent = '✨ 复制标题1 + 正文';
+        btnAll.onclick = function () { copyText(titles[0] + '\n\n' + (art.body || ''), '已复制标题1+完整正文'); };
+
+        copyRow.appendChild(btnBody);
+        copyRow.appendChild(btnAll);
+        c2.appendChild(copyRow);
+
+        var bodyBox = document.createElement('div');
+        bodyBox.className = 'art-body-full';
+        bodyBox.textContent = art.body || '';
+        c2.appendChild(bodyBox);
+        root.appendChild(c2);
+
+        // Card 3: Auto-Extracted & Deduplicated Images
+        if (imgCnt > 0) {
+          var c3 = document.createElement('div');
+          c3.className = 'card';
+
+          var iHead = document.createElement('div');
+          iHead.className = 'card-head';
+          iHead.innerHTML = '<span class="card-title">③ 原创去水印深度去重配图（共 ' + imgCnt + ' 张）</span>';
+
+          var iActions = document.createElement('div');
+          iActions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+          var compareMode = false;
+          var cmpBtn = document.createElement('button');
+          cmpBtn.type = 'button';
+          cmpBtn.className = 'btn btn-soft';
+          cmpBtn.textContent = '👁️ 对比原图';
+
+          var tuneLink = document.createElement('a');
+          tuneLink.href = './index.html?tab=images&art=' + encodeURIComponent(art.id);
+          tuneLink.className = 'btn btn-outline';
+          tuneLink.textContent = '🎛️ 更多风格滤镜';
+
+          iActions.appendChild(cmpBtn);
+          iActions.appendChild(tuneLink);
+          iHead.appendChild(iActions);
+          c3.appendChild(iHead);
+
+          var dlAllRow = document.createElement('div');
+          dlAllRow.className = 'btn-row';
+          var dlAllBtn = document.createElement('button');
+          dlAllBtn.type = 'button';
+          dlAllBtn.className = 'btn btn-emerald';
+          dlAllBtn.textContent = '📥 一键下载本文全部去重配图';
+          dlAllRow.appendChild(dlAllBtn);
+          c3.appendChild(dlAllRow);
+
+          var grid = document.createElement('div');
+          grid.className = 'art-imgs-grid' + (imgCnt === 1 ? ' single-col' : '');
+          var items = [];
+
+          for (var k = 0; k < art.images.length; k++) {
+            (function (imgUrl, kIdx) {
+              var hint = (art.imageHints && art.imageHints[String(kIdx)]) || {};
+              var state = {
+                idx: kIdx,
+                origUrl: imgUrl,
+                srcImage: null,
+                dedupUrl: '',
+                extraTR: !!hint.extraTR,
+                forceTableSafe: hint.forceTableSafe,
+                manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
+                rotSign: (kIdx % 2 === 0 ? 1 : -1)
+              };
+              items.push(state);
+
+              var ic = document.createElement('div');
+              ic.className = 'img-card';
+
+              var wrap = document.createElement('div');
+              wrap.className = 'img-thumb-wrap';
+              var thumb = document.createElement('img');
+              thumb.alt = '配图 ' + (kIdx + 1);
+              thumb.referrerPolicy = 'no-referrer';
+              var pill = document.createElement('span');
+              pill.className = 'img-status-pill';
+              pill.textContent = '自动去水印去重中...';
+              wrap.appendChild(thumb);
+              wrap.appendChild(pill);
+              ic.appendChild(wrap);
+
+              var miniRow = document.createElement('div');
+              miniRow.className = 'img-mini-actions';
+
+              var bErase = document.createElement('button');
+              bErase.type = 'button';
+              bErase.className = 'mini-act-btn' + (state.manualBoxes.length ? ' on' : '');
+              bErase.textContent = '✏️ 框选擦水印';
+              bErase.onclick = function () {
+                if (!state.srcImage) return;
+                editingItem = state;
+                tempBoxes = state.manualBoxes.slice();
+                $('eraseModal').classList.remove('hidden');
+                redrawErase();
+              };
+
+              var bTR = document.createElement('button');
+              bTR.type = 'button';
+              bTR.className = 'mini-act-btn' + (state.extraTR ? ' on' : '');
+              bTR.textContent = '📺 去右上标';
+              bTR.onclick = function () {
+                state.extraTR = !state.extraTR;
+                bTR.classList.toggle('on', state.extraTR);
+                state.reprocess();
+              };
+
+              var bSafe = document.createElement('button');
+              bSafe.type = 'button';
+              bSafe.className = 'mini-act-btn' + (state.forceTableSafe ? ' on' : '');
+              bSafe.textContent = '📊 保全文字';
+              bSafe.onclick = function () {
+                state.forceTableSafe = !state.forceTableSafe;
+                bSafe.classList.toggle('on', state.forceTableSafe);
+                state.reprocess();
+              };
+
+              miniRow.appendChild(bErase);
+              miniRow.appendChild(bTR);
+              miniRow.appendChild(bSafe);
+              ic.appendChild(miniRow);
+
+              var metaTxt = document.createElement('div');
+              metaTxt.className = 'img-meta';
+              metaTxt.textContent = '正在处理...';
+              ic.appendChild(metaTxt);
+
+              var dlBtn = document.createElement('button');
+              dlBtn.type = 'button';
+              dlBtn.className = 'btn btn-primary';
+              dlBtn.style.cssText = 'width:100%;padding:9px;font-size:13px;';
+              dlBtn.textContent = '📥 下载原创配图 ' + (kIdx + 1);
+              dlBtn.disabled = true;
+              ic.appendChild(dlBtn);
+              grid.appendChild(ic);
+
+              state.updateView = function () {
+                if (!state.dedupUrl) return;
+                thumb.src = compareMode ? state.origUrl : state.dedupUrl;
+                pill.textContent = compareMode ? '原图(未处理)' : '✓ 已去水印·深度原创';
+                pill.classList.toggle('orig', compareMode);
+                bErase.className = 'mini-act-btn' + (state.manualBoxes.length ? ' on' : '');
+                bErase.textContent = '✏️ 框选擦水印' + (state.manualBoxes.length ? '(' + state.manualBoxes.length + ')' : '');
+              };
+
+              state.reprocess = function () {
+                if (!state.srcImage) return;
+                processImage(state.srcImage, state, function (res) {
+                  if (!res) return;
+                  if (state.dedupUrl && state.dedupUrl.indexOf('blob:') === 0) {
+                    try { URL.revokeObjectURL(state.dedupUrl); } catch (e) {}
+                  }
+                  state.dedupUrl = res.url;
+                  if (state.forceTableSafe === undefined) {
+                    bSafe.classList.toggle('on', res.isTable);
+                  }
+                  metaTxt.textContent = res.w + '×' + res.h + ' · 已清EXIF/改pHash/MD5';
+                  dlBtn.disabled = false;
+                  dlBtn.onclick = function () {
+                    triggerDownload(state.dedupUrl, '原创配图_' + (kIdx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+                    showToast('已下载原创配图 ' + (kIdx + 1));
+                  };
+                  state.updateView();
+                });
+              };
+
+              loadCorsImage(imgUrl, function (loaded) {
+                if (!loaded) {
+                  thumb.src = imgUrl;
+                  pill.textContent = '原图';
+                  return;
+                }
+                state.srcImage = loaded;
+                if (state.forceTableSafe === undefined) {
+                  state.forceTableSafe = (loaded.naturalHeight > loaded.naturalWidth * 1.06);
+                  bSafe.classList.toggle('on', state.forceTableSafe);
+                }
+                state.reprocess();
+              });
+            })(art.images[k], k);
+          }
+
+          cmpBtn.onclick = function () {
+            compareMode = !compareMode;
+            cmpBtn.textContent = compareMode ? '✨ 看去重成品' : '👁️ 对比原图';
+            for (var m = 0; m < items.length; m++) items[m].updateView();
+          };
+
+          dlAllBtn.onclick = function () {
+            var ready = items.filter(function (x) { return x.dedupUrl; });
+            if (!ready.length) { showToast('配图正在生成中，请稍候'); return; }
+            showToast('开始下载全部 ' + ready.length + ' 张原创配图...');
+            for (var d = 0; d < ready.length; d++) {
+              (function (it, dIdx) {
+                setTimeout(function () {
+                  triggerDownload(it.dedupUrl, '原创配图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+                }, dIdx * 320);
+              })(ready[d], d);
+            }
+          };
+
+          c3.appendChild(grid);
+
+          if (Array.isArray(art.imageTips) && art.imageTips.length) {
+            var tips = document.createElement('div');
+            tips.className = 'tips-box';
+            var html = '<div style="font-weight:800;margin-bottom:4px;color:#92400e;">💡 配图摆放建议</div>';
+            for (var tp = 0; tp < art.imageTips.length; tp++) {
+              html += '<div>' + (tp + 1) + '. ' + escapeHtml(art.imageTips[tp]) + '</div>';
+            }
+            tips.innerHTML = html;
+            c3.appendChild(tips);
+          }
+
+          root.appendChild(c3);
+        }
+
+        // Prev / Next Pager
+        var pager = $('pagerBox');
+        pager.innerHTML = '';
+        if (allRecent.length > 1) {
+          pager.classList.remove('hidden');
+          if (idx > 0) {
+            var prevA = document.createElement('a');
+            prevA.className = 'btn btn-outline';
+            prevA.style.flex = '1';
+            prevA.href = './detail.html?id=' + encodeURIComponent(allRecent[idx - 1].id);
+            prevA.textContent = '← 上一篇：' + ((allRecent[idx - 1].titles && allRecent[idx - 1].titles[0]) || '').slice(0, 12) + '...';
+            pager.appendChild(prevA);
+          }
+          if (idx < allRecent.length - 1) {
+            var nextA = document.createElement('a');
+            nextA.className = 'btn btn-outline';
+            nextA.style.flex = '1';
+            nextA.href = './detail.html?id=' + encodeURIComponent(allRecent[idx + 1].id);
+            nextA.textContent = '下一篇：' + ((allRecent[idx + 1].titles && allRecent[idx + 1].titles[0]) || '').slice(0, 12) + '... →';
+            pager.appendChild(nextA);
+          }
+        }
+      }
+
+      function init() {
+        var qId = getQueryId();
+        fetch('./articles.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (data) {
+            var list = filterSevenDays((data && data.articles) || []);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: data.updatedAt || '', articles: list })); } catch (e) {}
+            renderDetail(list, qId);
+          })
+          .catch(function () {
+            var cached = [];
+            try {
+              var obj = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+              cached = filterSevenDays(obj.articles || []);
+            } catch (e) {}
+            renderDetail(cached, qId);
+          });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

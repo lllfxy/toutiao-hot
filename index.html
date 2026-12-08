@@ -159,110 +159,116 @@
     .btn-soft { background: #f1f4f9; color: #1f2937; font-size: 12px; padding: 7px 10px; border-radius: 9px; }
     .btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; font-size: 12px; padding: 8px 11px; border-radius: 10px; }
 
-    /* Article Finished Card */
-    .art-card {
+    /* Compact News List Card (jumps to detail.html) */
+    .news-item-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
       background: #ffffff;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
-      margin-bottom: 14px;
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 10px;
       border: 1px solid #eef0f5;
-      scroll-margin-top: 64px;
-      transition: box-shadow 0.25s, border-color 0.25s;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
     }
-    .art-card.flash-focus {
-      border-color: #e63b2e;
-      box-shadow: 0 0 0 3px rgba(230, 59, 46, 0.18), 0 6px 20px rgba(230, 59, 46, 0.12);
+    .news-item-card:hover, .news-item-card:active {
+      border-color: #ffb8b0;
+      box-shadow: 0 4px 16px rgba(230, 59, 46, 0.09);
+    }
+
+    .news-item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .news-cover-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .news-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-img-count {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .news-content-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .news-title-line {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.42;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .news-snippet {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #eef0f5;
+      font-size: 12px;
+    }
+
+    .news-jump-hint {
+      font-weight: 800;
+      color: #e63b2e;
+      font-size: 12px;
+    }
+
+    .news-quick-btns {
+      display: flex;
+      gap: 6px;
     }
 
     .tag-num {
       background: #1a2744;
       color: #ffffff;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10px;
     }
     .tag-num.latest {
       background: linear-gradient(135deg, #ff5b45 0%, #e63b2e 100%);
-    }
-
-    /* History Directory List */
-    .hist-dir-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 290px;
-      overflow-y: auto;
-      margin-top: 10px;
-      padding-right: 2px;
-    }
-
-    .hist-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e5e7eb;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-      text-align: left;
-    }
-    .hist-row:hover, .hist-row:active {
-      background: #fff8f6;
-      border-color: #ffc9c2;
-    }
-
-    .hist-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #e2e8f0;
-      flex-shrink: 0;
-    }
-
-    .hist-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hist-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #111827;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 3px;
-    }
-
-    .hist-sub {
-      font-size: 11px;
-      color: #6b7280;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .tips-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #78350f;
-      line-height: 1.6;
-      margin-top: 10px;
-    }
-    .tips-box-title {
-      font-weight: 800;
-      color: #92400e;
-      margin-bottom: 4px;
-      font-size: 12px;
     }
 
     .art-meta {
@@ -658,25 +664,21 @@
         </div>
       </div>
 
-      <!-- History Archive Browser & Quick Filter Card -->
+      <!-- 7-Day Filter & Search Card -->
       <div class="card">
         <div class="card-head">
-          <span class="card-title">② 历史生成记录库（点击直达图文）</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button id="toggleDirBtn" type="button" class="btn btn-soft">收起目录</button>
-            <button id="toggleCollapseAllBtn" type="button" class="btn btn-soft">全部收起</button>
-          </div>
+          <span class="card-title">② 近 7 天生成记录筛选</span>
+          <span class="card-hint">超 7 天自动清理 · 点击新闻跳新页面</span>
         </div>
         <div class="field" style="margin-bottom:9px;">
-          <input id="artSearchInput" type="text" class="input" placeholder="🔍 搜索历史文章标题、正文关键词（如：孙颖莎 / 华人厨师 / 詹姆斯 / 湖人 / 曼联）..." />
+          <input id="artSearchInput" type="text" class="input" placeholder="🔍 搜索近 7 天新闻标题或关键词（如：孙颖莎 / 华人厨师 / 詹姆斯 / 湖人）..." />
         </div>
         <div id="artCatPills" class="pill-grid"></div>
-        <div id="historyCatalogList" class="hist-dir-list"></div>
       </div>
 
-      <!-- Finished Articles List -->
+      <!-- Compact Clickable News List -->
       <div class="card-head" style="padding:0 2px;">
-        <span class="card-title">③ 全部已生成原创成品详情（含去重配图）</span>
+        <span class="card-title">③ 已生成原创成品列表（点击跳转详情页）</span>
         <span id="artTotalBadge" class="card-hint">0 篇</span>
       </div>
       <div id="articlesList"></div>
@@ -912,14 +914,27 @@
 
   <script>
     (function () {
-      var CACHE_KEY = 'studio_articles_cache_v3';
+      var CACHE_KEY = 'studio_articles_cache_v4';
+      var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
       var articles = [];
       var updatedAt = '';
       var activeCategoryFilter = 'ALL';
       var searchKeyword = '';
-      var collapsedMap = {};
-      var allCardsCollapsed = false;
-      var catalogHidden = false;
+
+      function parseCreatedTime(str) {
+        if (!str) return Date.now();
+        var norm = str.trim().replace(' ', 'T');
+        if (norm.length === 16) norm += ':00';
+        var ts = Date.parse(norm);
+        return isNaN(ts) ? Date.now() : ts;
+      }
+
+      function filterSevenDays(list) {
+        var now = Date.now();
+        return (list || []).filter(function (a) {
+          return (now - parseCreatedTime(a.createdAt)) <= SEVEN_DAYS_MS;
+        });
+      }
 
       /* ========== Deep Image Dedup & Dewatermark State ========== */
       var wmOpts = {
@@ -1481,7 +1496,7 @@
           if (raw) {
             var obj = JSON.parse(raw);
             if (obj && Array.isArray(obj.articles)) {
-              articles = obj.articles;
+              articles = filterSevenDays(obj.articles);
               updatedAt = obj.updatedAt || '';
             }
           }
@@ -1525,19 +1540,24 @@
             return r.json();
           })
           .then(function (data) {
-            var list = (data && Array.isArray(data.articles)) ? data.articles : [];
-            articles = list;
+            var rawList = (data && Array.isArray(data.articles)) ? data.articles : [];
+            articles = filterSevenDays(rawList);
             updatedAt = (data && data.updatedAt) ? data.updatedAt : '刚刚同步';
             saveCache();
             $('syncBar').classList.remove('offline');
-            $('syncTxt').textContent = '✓ 已同步最新原创成品（共 ' + articles.length + ' 篇）';
+            $('syncTxt').textContent = '✓ 已同步近 7 天原创成品（共 ' + articles.length + ' 篇）';
             $('syncTime').textContent = updatedAt;
             populateArticleSelect();
             renderArticles();
-            if (articles.length > 0 && (!activeArticleIdInStudio || isManual)) {
+            var qArt = getQueryParam('art');
+            var qTab = getQueryParam('tab');
+            if (qTab === 'images' && articles.length > 0) {
+              switchTab('images');
+              loadArticleIntoImageStudio(qArt || articles[0].id, false);
+            } else if (articles.length > 0 && (!activeArticleIdInStudio || isManual)) {
               loadArticleIntoImageStudio(articles[0].id, false);
             }
-            if (isManual) showToast('已刷新至最新成品库');
+            if (isManual) showToast('已刷新至最新近 7 天成品库');
           })
           .catch(function () {
             $('syncBar').classList.add('offline');
@@ -1599,405 +1619,116 @@
         }
       }
 
-      function jumpToArticleCard(artId) {
-        if (collapsedMap[artId]) {
-          collapsedMap[artId] = false;
-          renderArticles();
-        }
-        setTimeout(function () {
-          var el = document.getElementById('card_' + artId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            el.classList.add('flash-focus');
-            setTimeout(function () { el.classList.remove('flash-focus'); }, 1800);
-          }
-        }, 40);
-      }
-
-      function renderHistoryCatalog(filtered) {
-        var dirBox = $('historyCatalogList');
-        if (!dirBox) return;
-        dirBox.classList.toggle('hidden', catalogHidden);
-        dirBox.innerHTML = '';
-        if (!filtered.length) {
-          dirBox.innerHTML = '<div style="text-align:center;color:#9ca3af;font-size:12px;padding:12px;">没有匹配到符合条件的历史文章</div>';
-          return;
-        }
-        for (var i = 0; i < filtered.length; i++) {
-          (function (entry) {
-            var art = entry.art;
-            var gIdx = entry.globalIdx;
-            var row = document.createElement('div');
-            row.className = 'hist-row';
-
-            var imgCount = Array.isArray(art.images) ? art.images.length : 0;
-            if (imgCount > 0) {
-              var th = document.createElement('img');
-              th.className = 'hist-thumb';
-              th.src = art.images[0];
-              th.alt = '缩略图';
-              th.referrerPolicy = 'no-referrer';
-              row.appendChild(th);
-            }
-
-            var info = document.createElement('div');
-            info.className = 'hist-info';
-            var mainTitle = (Array.isArray(art.titles) && art.titles[0]) ? art.titles[0] : (art.originTitle || '未命名文章');
-            var wCount = art.wordCount || (art.body ? art.body.replace(/\s+/g, '').length : 0);
-
-            info.innerHTML =
-              '<div class="hist-title">#' + (gIdx + 1) + ' ' + escapeHtml(mainTitle) + '</div>' +
-              '<div class="hist-sub">' +
-                '<span class="tag-cat" style="padding:1px 6px;font-size:10px;">' + escapeHtml(art.category || '原创') + '</span>' +
-                '<span>🖼️ ' + imgCount + '张配图</span>' +
-                '<span>' + wCount + '字</span>' +
-                '<span>🕒 ' + escapeHtml(art.createdAt || '') + '</span>' +
-              '</div>';
-            row.appendChild(info);
-
-            var goSpan = document.createElement('span');
-            goSpan.style.cssText = 'font-size:11px;font-weight:800;color:#e63b2e;flex-shrink:0;';
-            goSpan.textContent = '查看 →';
-            row.appendChild(goSpan);
-
-            row.onclick = function () { jumpToArticleCard(art.id); };
-            dirBox.appendChild(row);
-          })(filtered[i]);
-        }
+      function getQueryParam(name) {
+        var reg = new RegExp('[?&]' + name + '=([^&]+)');
+        var m = location.search.match(reg);
+        return m ? decodeURIComponent(m[1]) : '';
       }
 
       function renderArticles() {
         var box = $('articlesList');
         renderCategoryPills();
         var filtered = getFilteredArticles();
-        renderHistoryCatalog(filtered);
 
         $('artTotalBadge').textContent = (filtered.length === articles.length)
-          ? ('共 ' + articles.length + ' 篇历史成品')
-          : ('筛选出 ' + filtered.length + ' / ' + articles.length + ' 篇');
+          ? ('近 7 天共 ' + articles.length + ' 篇')
+          : ('筛选 ' + filtered.length + ' / ' + articles.length + ' 篇');
         box.innerHTML = '';
 
         if (articles.length === 0) {
-          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:32px;">还没有成品文章，把今日头条链接发给 AI 改造吧！</div>';
+          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:32px;">近 7 天暂无成品文章，把今日头条链接发给 AI 改造吧！</div>';
           return;
         }
         if (filtered.length === 0) {
-          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:26px;">未找到匹配的历史记录，请清空搜索词或切换分类</div>';
+          box.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af;padding:26px;">未找到匹配的记录，请清空搜索词或切换分类</div>';
           return;
         }
 
         for (var i = 0; i < filtered.length; i++) {
           (function (art, gIdx) {
-            var isCollapsed = !!collapsedMap[art.id];
-            var card = document.createElement('div');
-            card.className = 'art-card';
-            card.id = 'card_' + art.id;
+            var titles = Array.isArray(art.titles) && art.titles.length > 0 ? art.titles : [art.title || '未命名文章'];
+            var mainTitle = titles[0];
+            var wCount = art.wordCount || (art.body ? art.body.replace(/\s+/g, '').length : 0);
+            var imgCount = Array.isArray(art.images) ? art.images.length : 0;
+            var snippet = (art.body || '').replace(/\s+/g, ' ').slice(0, 78);
+
+            var cardLink = document.createElement('a');
+            cardLink.className = 'news-item-card';
+            cardLink.href = './detail.html?id=' + encodeURIComponent(art.id);
 
             var meta = document.createElement('div');
             meta.className = 'art-meta';
-            var wCount = art.wordCount || (art.body ? art.body.replace(/\s+/g, '').length : 0);
-            var imgCount = Array.isArray(art.images) ? art.images.length : 0;
-            var numBadge = gIdx < 4
-              ? '<span class="tag-num latest">NO.' + (gIdx + 1) + ' 新生成</span>'
-              : '<span class="tag-num">NO.' + (gIdx + 1) + ' 历史库</span>';
-
+            meta.style.marginBottom = '7px';
+            var numBadge = gIdx === 0
+              ? '<span class="tag-num latest">#' + (gIdx + 1) + ' 最新</span>'
+              : '<span class="tag-num">#' + (gIdx + 1) + '</span>';
             meta.innerHTML = numBadge +
-              '<span class="tag-ok">✓ 原创图文</span>' +
               '<span class="tag-cat">' + escapeHtml(art.category || '原创文章') + '</span>' +
-              '<span>' + wCount + ' 字 · ' + imgCount + ' 图</span>' +
+              '<span>' + wCount + '字</span>' +
               '<span>🕒 ' + escapeHtml(art.createdAt || '') + '</span>';
-            if (art.originUrl) {
-              var oLink = document.createElement('a');
-              oLink.href = art.originUrl;
-              oLink.target = '_blank';
-              oLink.style.cssText = 'color:#4b5563;text-decoration:underline;font-weight:600;';
-              oLink.textContent = '原链接';
-              meta.appendChild(oLink);
-            }
+            cardLink.appendChild(meta);
 
-            var foldBtn = document.createElement('button');
-            foldBtn.type = 'button';
-            foldBtn.className = 'btn btn-soft';
-            foldBtn.style.cssText = 'margin-left:auto;padding:3px 9px;font-size:11px;';
-            foldBtn.textContent = isCollapsed ? '展开图文 ▼' : '收起 ▲';
-            foldBtn.onclick = function () {
-              collapsedMap[art.id] = !collapsedMap[art.id];
-              renderArticles();
+            var mainRow = document.createElement('div');
+            mainRow.className = 'news-item-main';
+
+            var contentCol = document.createElement('div');
+            contentCol.className = 'news-content-col';
+            contentCol.innerHTML =
+              '<div class="news-title-line">' + escapeHtml(mainTitle) + '</div>' +
+              '<div class="news-snippet">' + escapeHtml(snippet) + '...</div>';
+            mainRow.appendChild(contentCol);
+
+            if (imgCount > 0) {
+              var coverWrap = document.createElement('div');
+              coverWrap.className = 'news-cover-wrap';
+              coverWrap.innerHTML =
+                '<img src="' + escapeHtml(art.images[0]) + '" alt="封面" referrerpolicy="no-referrer" />' +
+                '<span class="news-img-count">🖼️ ' + imgCount + '图</span>';
+              mainRow.appendChild(coverWrap);
+            }
+            cardLink.appendChild(mainRow);
+
+            var footBar = document.createElement('div');
+            footBar.className = 'news-foot-bar';
+            footBar.innerHTML = '<span class="news-jump-hint">点击进入新页面查看全文 &amp; 下载去重配图 →</span>';
+
+            var quickBtns = document.createElement('div');
+            quickBtns.className = 'news-quick-btns';
+
+            var qTitleBtn = document.createElement('button');
+            qTitleBtn.type = 'button';
+            qTitleBtn.className = 'btn btn-soft';
+            qTitleBtn.style.cssText = 'padding:4px 8px;font-size:11px;';
+            qTitleBtn.textContent = '复制标题';
+            qTitleBtn.onclick = function (ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              copyText(mainTitle, '已复制主标题（' + mainTitle.length + '字）');
             };
-            meta.appendChild(foldBtn);
-            card.appendChild(meta);
 
-            var titles = Array.isArray(art.titles) && art.titles.length > 0 ? art.titles : [art.title || '未命名文章'];
+            var qBodyBtn = document.createElement('button');
+            qBodyBtn.type = 'button';
+            qBodyBtn.className = 'btn btn-soft';
+            qBodyBtn.style.cssText = 'padding:4px 8px;font-size:11px;';
+            qBodyBtn.textContent = '复制正文';
+            qBodyBtn.onclick = function (ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              copyText(art.body || '', '正文已复制');
+            };
 
-            if (isCollapsed) {
-              var compactRow = document.createElement('div');
-              compactRow.style.cssText = 'display:flex;align-items:center;gap:10px;cursor:pointer;padding-top:2px;';
-              if (imgCount > 0) {
-                var cThumb = document.createElement('img');
-                cThumb.src = art.images[0];
-                cThumb.className = 'hist-thumb';
-                cThumb.referrerPolicy = 'no-referrer';
-                compactRow.appendChild(cThumb);
-              }
-              var cTitle = document.createElement('div');
-              cTitle.style.cssText = 'font-size:14px;font-weight:800;color:#111827;line-height:1.45;flex:1;';
-              cTitle.textContent = titles[0];
-              compactRow.appendChild(cTitle);
-              compactRow.onclick = function () {
-                collapsedMap[art.id] = false;
-                renderArticles();
-              };
-              card.appendChild(compactRow);
-              box.appendChild(card);
-              return;
-            }
+            quickBtns.appendChild(qTitleBtn);
+            quickBtns.appendChild(qBodyBtn);
+            footBar.appendChild(quickBtns);
+            cardLink.appendChild(footBar);
 
-            // 3 Selectable Titles
-            var titlesWrap = document.createElement('div');
-            titlesWrap.className = 'titles-list';
-            for (var t = 0; t < titles.length; t++) {
-              (function (tStr, tIdx) {
-                var row = document.createElement('div');
-                row.className = 'title-option';
-                var span = document.createElement('div');
-                span.className = 'title-option-text';
-                span.textContent = tStr;
-                var cBtn = document.createElement('button');
-                cBtn.type = 'button';
-                cBtn.className = 'mini-copy-btn';
-                cBtn.textContent = '复制标题';
-                cBtn.onclick = function () { copyText(tStr, '已复制标题 ' + (tIdx + 1)); };
-                row.appendChild(span);
-                row.appendChild(cBtn);
-                titlesWrap.appendChild(row);
-              })(titles[t], t);
-            }
-            card.appendChild(titlesWrap);
-
-            // Article Body
-            var bodyEl = document.createElement('div');
-            bodyEl.className = 'art-body-box';
-            bodyEl.textContent = art.body || '';
-            card.appendChild(bodyEl);
-
-            // Action Buttons for Copy Text
-            var row = document.createElement('div');
-            row.className = 'btn-row';
-            row.style.marginBottom = '12px';
-
-            var copyBodyBtn = document.createElement('button');
-            copyBodyBtn.type = 'button';
-            copyBodyBtn.className = 'btn btn-navy';
-            copyBodyBtn.textContent = '📋 一键复制正文';
-            copyBodyBtn.onclick = function () { copyText(art.body || '', '正文已复制，可直接粘贴到头条'); };
-            row.appendChild(copyBodyBtn);
-
-            var copyAllBtn = document.createElement('button');
-            copyAllBtn.type = 'button';
-            copyAllBtn.className = 'btn btn-primary';
-            copyAllBtn.textContent = '✨ 复制标题+正文';
-            copyAllBtn.onclick = function () { copyText(titles[0] + '\n\n' + (art.body || ''), '已复制首个标题+完整正文'); };
-            row.appendChild(copyAllBtn);
-            card.appendChild(row);
-
-            // Auto-Extracted & Auto-Deduplicated Images Directly Inside Article Card!
-            if (Array.isArray(art.images) && art.images.length > 0) {
-              var imgPanel = document.createElement('div');
-              imgPanel.className = 'art-img-panel';
-
-              var bar = document.createElement('div');
-              bar.className = 'art-img-bar';
-              bar.innerHTML = '<div class="art-img-title">🖼️ 原创去重配图 <span class="badge-dedup">已自动去水印+深度去重 · ' + art.images.length + '张</span></div>';
-
-              var barBtns = document.createElement('div');
-              barBtns.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
-
-              var compareLocal = false;
-              var cmpBtn = document.createElement('button');
-              cmpBtn.type = 'button';
-              cmpBtn.className = 'btn btn-soft';
-              cmpBtn.textContent = '👁️ 看原图';
-
-              var tuneBtn = document.createElement('button');
-              tuneBtn.type = 'button';
-              tuneBtn.className = 'btn btn-outline';
-              tuneBtn.textContent = '🎛️ 精调/去台标';
-              tuneBtn.onclick = function () {
-                loadArticleIntoImageStudio(art.id, true);
-                switchTab('images');
-              };
-
-              var dlAllBtn = document.createElement('button');
-              dlAllBtn.type = 'button';
-              dlAllBtn.className = 'btn btn-emerald';
-              dlAllBtn.style.cssText = 'padding:7px 11px;font-size:12px;border-radius:9px;flex:none;';
-              dlAllBtn.textContent = '📥 一键下载全部去重图';
-
-              barBtns.appendChild(cmpBtn);
-              barBtns.appendChild(tuneBtn);
-              barBtns.appendChild(dlAllBtn);
-              bar.appendChild(barBtns);
-              imgPanel.appendChild(bar);
-
-              var imgGrid = document.createElement('div');
-              imgGrid.className = 'art-imgs-grid';
-              var inlineProcessed = [];
-
-              for (var k = 0; k < art.images.length; k++) {
-                (function (imgUrl, idx) {
-                  var ic = document.createElement('div');
-                  ic.className = 'img-card';
-
-                  var wrap = document.createElement('div');
-                  wrap.className = 'img-thumb-wrap';
-
-                  var pill = document.createElement('span');
-                  pill.className = 'img-status-pill';
-                  pill.textContent = '去水印去重中...';
-
-                  var thumb = document.createElement('img');
-                  thumb.alt = '原创配图 ' + (idx + 1);
-                  thumb.referrerPolicy = 'no-referrer';
-
-                  wrap.appendChild(thumb);
-                  wrap.appendChild(pill);
-                  ic.appendChild(wrap);
-
-                  var metaTxt = document.createElement('div');
-                  metaTxt.className = 'img-meta';
-                  metaTxt.textContent = '配图 ' + (idx + 1) + ' · 正在自动提取处理...';
-                  ic.appendChild(metaTxt);
-
-                  var actRow = document.createElement('div');
-                  actRow.style.cssText = 'display:flex;gap:5px;margin-top:auto;';
-
-                  var dlBtn = document.createElement('button');
-                  dlBtn.type = 'button';
-                  dlBtn.className = 'btn btn-primary';
-                  dlBtn.style.cssText = 'padding:7px 8px;font-size:12px;border-radius:9px;';
-                  dlBtn.textContent = '📥 下载原创图 ' + (idx + 1);
-                  dlBtn.disabled = true;
-
-                  var eraseQuickBtn = document.createElement('button');
-                  eraseQuickBtn.type = 'button';
-                  eraseQuickBtn.className = 'btn btn-soft';
-                  eraseQuickBtn.style.cssText = 'padding:7px 8px;font-size:11px;';
-                  eraseQuickBtn.textContent = '✏️ 擦台标';
-                  eraseQuickBtn.title = '手动框选擦除其他位置水印/台标';
-
-                  actRow.appendChild(dlBtn);
-                  actRow.appendChild(eraseQuickBtn);
-                  ic.appendChild(actRow);
-                  imgGrid.appendChild(ic);
-
-                  var hint = (art.imageHints && art.imageHints[String(idx)]) || {};
-                  var itemState = {
-                    idx: idx,
-                    origUrl: imgUrl,
-                    dedupUrl: '',
-                    extraTR: !!hint.extraTR,
-                    forceTableSafe: hint.forceTableSafe,
-                    manualBoxes: Array.isArray(hint.manualBoxes) ? hint.manualBoxes.slice() : [],
-                    rotSign: (idx % 2 === 0 ? 1 : -1)
-                  };
-                  inlineProcessed[idx] = itemState;
-
-                  loadCorsImage(imgUrl, function (loadedImg) {
-                    if (!loadedImg) {
-                      thumb.src = imgUrl;
-                      pill.textContent = '原图预览';
-                      metaTxt.textContent = '配图 ' + (idx + 1) + ' · 点精调处理';
-                      return;
-                    }
-                    processOriginalImage(loadedImg, itemState, function (res) {
-                      if (!res) return;
-                      itemState.dedupUrl = res.url;
-                      thumb.src = compareLocal ? imgUrl : res.url;
-                      pill.textContent = compareLocal ? '原图(含水印)' : (res.isTable ? '✓ 已去水印·表格保全' : '✓ 已去水印·深度原创');
-                      pill.classList.toggle('orig', compareLocal);
-                      metaTxt.textContent = res.w + '×' + res.h + ' · 去EXIF/改pHash/MD5';
-                      dlBtn.disabled = false;
-                      dlBtn.onclick = function () {
-                        triggerBlobDownload(itemState.dedupUrl, '原创配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
-                        showToast('已开始下载原创配图 ' + (idx + 1) + '（手机端也可长按图片保存）');
-                      };
-                      eraseQuickBtn.onclick = function () {
-                        loadArticleIntoImageStudio(art.id, false, function () {
-                          switchTab('images');
-                          if (studioItems[idx]) openEraseModal(studioItems[idx]);
-                        });
-                      };
-                    });
-                  });
-
-                  itemState.updateView = function () {
-                    if (!itemState.dedupUrl) return;
-                    thumb.src = compareLocal ? itemState.origUrl : itemState.dedupUrl;
-                    pill.textContent = compareLocal ? '原图(含水印)' : '✓ 已去水印·深度原创';
-                    pill.classList.toggle('orig', compareLocal);
-                  };
-                })(art.images[k], k);
-              }
-
-              cmpBtn.onclick = function () {
-                compareLocal = !compareLocal;
-                cmpBtn.textContent = compareLocal ? '✨ 看去重成品' : '👁️ 看原图';
-                for (var m = 0; m < inlineProcessed.length; m++) {
-                  if (inlineProcessed[m] && inlineProcessed[m].updateView) inlineProcessed[m].updateView();
-                }
-              };
-
-              dlAllBtn.onclick = function () {
-                var ready = inlineProcessed.filter(function (x) { return x && x.dedupUrl; });
-                if (!ready.length) { showToast('配图正在生成中，请稍候 1 秒'); return; }
-                showToast('正在依次下载全部 ' + ready.length + ' 张去重原创配图...');
-                for (var d = 0; d < ready.length; d++) {
-                  (function (it, delayIdx) {
-                    setTimeout(function () {
-                      triggerBlobDownload(it.dedupUrl, '原创配图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
-                    }, delayIdx * 320);
-                  })(ready[d], d);
-                }
-              };
-
-              imgPanel.appendChild(imgGrid);
-
-              if (Array.isArray(art.imageTips) && art.imageTips.length > 0) {
-                var tipsDiv = document.createElement('div');
-                tipsDiv.className = 'tips-box';
-                var tipsHtml = '<div class="tips-box-title">💡 配图摆放与排版建议</div>';
-                for (var tp = 0; tp < art.imageTips.length; tp++) {
-                  tipsHtml += '<div>' + (tp + 1) + '. ' + escapeHtml(art.imageTips[tp]) + '</div>';
-                }
-                tipsDiv.innerHTML = tipsHtml;
-                imgPanel.appendChild(tipsDiv);
-              }
-
-              card.appendChild(imgPanel);
-            }
-
-            box.appendChild(card);
+            box.appendChild(cardLink);
           })(filtered[i].art, filtered[i].globalIdx);
         }
       }
 
       $('artSearchInput').oninput = function () {
         searchKeyword = $('artSearchInput').value.trim();
-        renderArticles();
-      };
-
-      $('toggleDirBtn').onclick = function () {
-        catalogHidden = !catalogHidden;
-        $('toggleDirBtn').textContent = catalogHidden ? '展开目录' : '收起目录';
-        $('historyCatalogList').classList.toggle('hidden', catalogHidden);
-      };
-
-      $('toggleCollapseAllBtn').onclick = function () {
-        allCardsCollapsed = !allCardsCollapsed;
-        $('toggleCollapseAllBtn').textContent = allCardsCollapsed ? '全部展开' : '全部收起';
-        for (var i = 0; i < articles.length; i++) {
-          collapsedMap[articles[i].id] = allCardsCollapsed;
-        }
         renderArticles();
       };
 
@@ -2008,13 +1739,14 @@
         if (!raw) { showToast('请先粘贴文章链接或原文'); return; }
         var style = $('rewriteStyle').value;
         var prompt = [
-          '请帮我提取并深度原创改写下面这篇文章，同时把原文配图提取保存到仓库并同步发布到我的网站成品库（articles.json）：',
+          '请帮我提取并深度原创改写下面这篇文章，提取同源配图入库并直接同步到网站（正文和图片不要输出在对话页）：',
           '',
           '【改写风格】' + style,
           '【严格要求】',
-          '1. 彻底换视角重构结构，零抄袭、零同质化、零AI套话；',
-          '2. 输出 3 个不同切入点的高点击爆款标题 + 完整可直接发布的正文；',
-          '3. 提取原文配图保存至本地同源目录并同步上线，方便我在网页直接一键去水印去重下载。',
+          '1. 3个备选爆款标题字数均严格在30字以内；',
+          '2. 彻底换视角重构结构，零抄袭、零同质化、零AI套话；',
+          '3. 正文结尾直接用陈述句收尾，不要写疑问句，不要引导用户评论；',
+          '4. 仅保留7天内历史记录，完成后只告诉我已经同步上线即可。',
           '',
           '【原文链接 / 内容】',
           raw
