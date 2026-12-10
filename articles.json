@@ -226,20 +226,16 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         },
         "1": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         },
         "2": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         },
         "3": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         }
       },
       "imageTips": [
@@ -318,12 +314,10 @@
           "forceTableSafe": false
         },
         "2": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         },
         "3": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         }
       },
       "imageTips": [
@@ -365,12 +359,10 @@
           "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         },
         "4": {
-          "forceTableSafe": true,
-          "noAutoBR": true
+          "forceTableSafe": true
         }
       },
       "imageTips": [
@@ -514,27 +506,11 @@
       "imageHints": {
         "0": {
           "forceTableSafe": true,
-          "noAutoBR": true,
-          "manualBoxes": [
-            {
-              "x": 0.39,
-              "y": 0.94,
-              "w": 0.22,
-              "h": 0.058
-            }
-          ]
+          "noAutoBR": true
         },
         "1": {
           "forceTableSafe": true,
-          "noAutoBR": true,
-          "manualBoxes": [
-            {
-              "x": 0.4,
-              "y": 0.935,
-              "w": 0.2,
-              "h": 0.06
-            }
-          ]
+          "noAutoBR": true
         },
         "2": {
           "forceTableSafe": true,
@@ -542,15 +518,7 @@
         },
         "3": {
           "forceTableSafe": true,
-          "noAutoBR": true,
-          "manualBoxes": [
-            {
-              "x": 0.4,
-              "y": 0.935,
-              "w": 0.2,
-              "h": 0.06
-            }
-          ]
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -759,16 +727,7 @@
         "./images/art_7716340886623339017/img_1.jpg"
       ],
       "imageHints": {
-        "0": {
-          "manualBoxes": [
-            {
-              "x": 0.003,
-              "y": 0.915,
-              "w": 0.14,
-              "h": 0.08
-            }
-          ]
-        }
+        "0": {}
       },
       "imageTips": [
         "首屏钩子位（必放已提取的配图1）：放在第3段“稳稳坐牢西部第三！”正下方，东契奇赛场单打对抗画面张力十足。",
