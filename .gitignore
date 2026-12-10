@@ -5,3 +5,4 @@ fetch_personal_toutiao.py
 run-fetch-and-push.bat
 toutiao_cookie.txt
 feed.json
+account-strategy.json
