@@ -1100,7 +1100,7 @@
         }
       }
 
-      /* ========== V4.9 Stroke-Level CFAR Detection + Telea & PatchMatch Engine ========== */
+      /* ========== V6 Official-Stamp-Shielded CFAR + Progressive Criminisi PatchMatch Engine ========== */
       // V4.1 Production Watermark Detection & Barrier-Aware Telea + PatchMatch Engine
       // Verified across 11 real-world Toutiao / WeChat / Weibo / CMA Map / Sports / Broadcast datasets
 
@@ -1401,23 +1401,50 @@
             }
           }
 
-          // 2. Official CMA 审图号 Footer Discriminator (accounts for 9pt JPEG anti-aliased strokes lum < 165)
+          // 2. Official Meteorological Agency Stamp Shield (protects 中央气象台 / 安徽省气象台 / 湖北省气象台 / 广西壮族自治区气象台 / 浙江省气象数据中心 / 审图号!)
           var isOfficialMapFooter = false;
-          if (!isManual && z.tag === 'BR' && isMapImg) {
-            var darkInkDate = 0, darkInkAudit = 0;
+          if (!isManual && z.tag === 'BR') {
+            var whitePx = 0;
+            var solidBlack3x3 = 0;
+            var darkRowCounts = new Int32Array(zh);
             for (var ty = 0; ty < zh; ty++) {
-              var fromBot = H - (y0 + ty);
               for (var tx = 0; tx < zw; tx++) {
                 var ti = ty * zw + tx;
-                if (lumBuf[ti] < 165 && satBuf[ti] < 28) {
-                  if (fromBot >= 25 && fromBot <= 44) darkInkDate++;
-                  if (fromBot >= 4 && fromBot <= 14) darkInkAudit++;
+                if (lumBuf[ti] > 235 && satBuf[ti] < 18) whitePx++;
+                if (lumBuf[ti] < 145 && satBuf[ti] < 26) darkRowCounts[ty]++;
+                if (ty > 0 && ty < zh - 1 && tx > 0 && tx < zw - 1 && lumBuf[ti] < 95 && satBuf[ti] < 28) {
+                  var allBlk = 1;
+                  for (var ky0 = -1; ky0 <= 1 && allBlk; ky0++) {
+                    for (var kx0 = -1; kx0 <= 1; kx0++) {
+                      var ki0 = (ty + ky0) * zw + (tx + kx0);
+                      if (lumBuf[ki0] >= 95 || satBuf[ki0] >= 30) { allBlk = 0; break; }
+                    }
+                  }
+                  if (allBlk) solidBlack3x3++;
                 }
               }
             }
-            // Official CMA footer (12月xx日发布 + 比例尺 + 审图号): never auto-corrupt official publishing metadata!
-            if (darkInkDate > 45 && darkInkAudit > 45) {
+            var whiteRatioBR = whitePx / Math.max(1, zw * zh);
+            // 2A. Bold solid-black official stamp on white paper (e.g. 安徽省气象台: solidBlack3x3=672 vs 头条@xxx: 0!)
+            if (whiteRatioBR > 0.35 && solidBlack3x3 >= 14) {
               return 0;
+            }
+            // 2B. Two vertically separated dark-ink official footer lines on white-paper map (e.g. 湖北省气象台+发布时间, 审图号+广西气象台, 中央气象台)
+            if (isMapImg && whiteRatioBR > 0.42) {
+              var bandCnt = 0, inBand = 0, bandRows = 0;
+              for (var ry0 = 0; ry0 < zh; ry0++) {
+                if (darkRowCounts[ry0] >= 8) {
+                  if (!inBand) { inBand = 1; bandRows = 1; }
+                  else bandRows++;
+                } else if (darkRowCounts[ry0] <= 2) {
+                  if (inBand && bandRows >= 4) bandCnt++;
+                  inBand = 0; bandRows = 0;
+                }
+              }
+              if (inBand && bandRows >= 4) bandCnt++;
+              if (bandCnt >= 2) {
+                return 0;
+              }
             }
           }
 
@@ -1707,9 +1734,23 @@
               var minWReq = (z.tag === 'BL') ? Math.round(W * 0.044) : Math.round(W * 0.072);
               var minTransReq = (z.tag === 'BL') ? 3.8 : (isWeiboBC ? 5.2 : 6.2);
 
+              // Guard against tiny single-line dark official copyright text on white maps (e.g. 浙江省气象数据中心 12月10日15:36制, ch ~ 9-12px)
+              var tinyOfficialLine = false;
+              if (!isManual && isMapImg && z.tag === 'BR' && ch < Math.max(13, Math.round(W * 0.021))) {
+                var wBgC = 0, totC = 0;
+                for (var gyc = minY; gyc <= maxY; gyc++) {
+                  for (var gxc = minX; gxc <= maxX; gxc++) {
+                    totC++;
+                    if (lumBuf[gyc * zw + gxc] > 235 && satBuf[gyc * zw + gxc] < 18) wBgC++;
+                  }
+                }
+                if (wBgC / Math.max(1, totC) > 0.55) tinyOfficialLine = true;
+              }
+
               var okCluster = isManual
                 ? (members.length >= 6)
-                : (cornerOk &&
+                : (!tinyOfficialLine &&
+                   cornerOk &&
                    activeRowsOk &&
                    members.length >= (z.tag === 'BL' ? 20 : 30) &&
                    cw >= minWReq &&
@@ -1839,7 +1880,8 @@
           }
           if (maskedCount === 0) return 0;
 
-          var pad = 24;
+          var estSpan = Math.min(maxX - minX + 1, maxY - minY + 1);
+          var pad = Math.min(54, Math.max(24, Math.round(estSpan * 0.95)));
           var x0 = Math.max(0, minX - pad), y0 = Math.max(0, minY - pad);
           var x1 = Math.min(W, maxX + pad + 1), y1 = Math.min(H, maxY + pad + 1);
           var rw = x1 - x0, rh = y1 - y0;
@@ -1997,68 +2039,88 @@
           var outG = new Float32Array(G);
           var outB = new Float32Array(B);
 
+          var maxDist = 1;
+          for (var md = 0; md < order.length; md++) {
+            if (dist[order[md]] > maxDist) maxDist = dist[order[md]];
+          }
+          var isWidePatch = (maxDist >= 5.5);
+          var searchYMax = isWidePatch ? Math.min(44, Math.max(24, Math.round(maxDist * 2.1))) : 18;
+          var searchXMax = isWidePatch ? Math.min(40, Math.max(24, Math.round(maxDist * 1.9))) : 20;
+          var searchStep = isWidePatch ? 2 : 2;
+
           var searchOffsets = [];
           var seenOff = {};
-          for (var sdy1 = -12; sdy1 <= 12; sdy1++) {
-            for (var sdx1 = -5; sdx1 <= 5; sdx1++) {
-              if (sdx1 === 0 && sdy1 === 0) continue;
-              var k1 = sdx1 + ',' + sdy1;
-              seenOff[k1] = 1;
-              searchOffsets.push([sdx1, sdy1, (sdx1 * sdx1 + sdy1 * sdy1) * 0.14]);
+          if (!isWidePatch) {
+            for (var sdy1 = -12; sdy1 <= 12; sdy1++) {
+              for (var sdx1 = -5; sdx1 <= 5; sdx1++) {
+                if (sdx1 === 0 && sdy1 === 0) continue;
+                var k1 = sdx1 + ',' + sdy1;
+                seenOff[k1] = 1;
+                searchOffsets.push([sdx1, sdy1, (sdx1 * sdx1 + sdy1 * sdy1) * 0.14]);
+              }
             }
           }
-          for (var sdy2 = -18; sdy2 <= 18; sdy2 += 2) {
-            for (var sdx2 = -20; sdx2 <= 20; sdx2 += 2) {
+          for (var sdy2 = -searchYMax; sdy2 <= searchYMax; sdy2 += searchStep) {
+            for (var sdx2 = -searchXMax; sdx2 <= searchXMax; sdx2 += searchStep) {
               if (sdx2 === 0 && sdy2 === 0) continue;
               var k2 = sdx2 + ',' + sdy2;
               if (seenOff[k2]) continue;
-              searchOffsets.push([sdx2, sdy2, (sdx2 * sdx2 + sdy2 * sdy2) * 0.14]);
+              searchOffsets.push([sdx2, sdy2, (sdx2 * sdx2 + sdy2 * sdy2) * (isWidePatch ? 0.06 : 0.14)]);
             }
           }
 
-          for (var pi = 0; pi < order.length; pi++) {
-            var mIdx = order[pi];
-            var mx = mIdx % rw, my = (mIdx / rw) | 0;
-            if (mx < 2 || mx >= rw - 2 || my < 2 || my >= rh - 2) continue;
+          // Progressive Onion-Layer Criminisi-Style Exemplar Synthesis (sharp across 30px+ solid stickers!)
+          var passes = isWidePatch ? 2 : 1;
+          for (var pass = 0; pass < passes; pass++) {
+            for (var pi = 0; pi < order.length; pi++) {
+              var mIdx = order[pi];
+              var mx = mIdx % rw, my = (mIdx / rw) | 0;
+              if (mx < 2 || mx >= rw - 2 || my < 2 || my >= rh - 2) continue;
 
-            var fmmR = R[mIdx], fmmG = G[mIdx], fmmB = B[mIdx];
-            var bestScore = 1e12, bestSrc = -1;
-            var maxColorDiff = (dist[mIdx] > 5) ? 115 : 46;
+              var fmmR = R[mIdx], fmmG = G[mIdx], fmmB = B[mIdx];
+              var bestScore = 1e12, bestSrc = -1;
+              var maxColorDiff = isWidePatch ? 220 : ((dist[mIdx] > 5) ? 115 : 46);
 
-            for (var so = 0; so < searchOffsets.length; so++) {
-              var cx = mx + searchOffsets[so][0];
-              var cy = my + searchOffsets[so][1];
-              if (cx < 2 || cx >= rw - 2 || cy < 2 || cy >= rh - 2) continue;
-              var sIdx = cy * rw + cx;
-              if (!validSrc[sIdx]) continue;
-              if (hasAnyBarrier && crossesBarrier(barrier, rw, mx, my, cx, cy)) continue;
+              for (var so = 0; so < searchOffsets.length; so++) {
+                var cx = mx + searchOffsets[so][0];
+                var cy = my + searchOffsets[so][1];
+                if (cx < 2 || cx >= rw - 2 || cy < 2 || cy >= rh - 2) continue;
+                var sIdx = cy * rw + cx;
+                if (!validSrc[sIdx]) continue;
+                if (hasAnyBarrier && crossesBarrier(barrier, rw, mx, my, cx, cy)) continue;
 
-              var cDiff = Math.abs(R[sIdx] - fmmR) + Math.abs(G[sIdx] - fmmG) + Math.abs(B[sIdx] - fmmB);
-              if (cDiff > maxColorDiff) continue;
+                var cDiff = Math.abs(R[sIdx] - fmmR) + Math.abs(G[sIdx] - fmmG) + Math.abs(B[sIdx] - fmmB);
+                if (cDiff > maxColorDiff) continue;
 
-              var ssd = searchOffsets[so][2];
-              for (var ky = -2; ky <= 2; ky++) {
-                var tRow = (my + ky) * rw + mx;
-                var sRow = (cy + ky) * rw + cx;
-                for (var kx = -2; kx <= 2; kx++) {
-                  var ti = tRow + kx, si = sRow + kx;
-                  var wgt = (state[ti] === 0) ? 3.0 : 1.0;
-                  var dr = R[ti] - R[si], dg = G[ti] - G[si], db = B[ti] - B[si];
-                  ssd += (dr * dr + dg * dg + db * db) * wgt;
+                var ssd = searchOffsets[so][2];
+                for (var ky = -2; ky <= 2; ky++) {
+                  var tRow = (my + ky) * rw + mx;
+                  var sRow = (cy + ky) * rw + cx;
+                  for (var kx = -2; kx <= 2; kx++) {
+                    var ti = tRow + kx, si = sRow + kx;
+                    var wgt = (state[ti] === 0) ? 3.5 : ((dist[ti] < dist[mIdx]) ? 1.8 : 0.6);
+                    var dr = R[ti] - R[si], dg = G[ti] - G[si], db = B[ti] - B[si];
+                    ssd += (dr * dr + dg * dg + db * db) * wgt;
+                  }
+                  if (ssd >= bestScore) break;
                 }
-                if (ssd >= bestScore) break;
+                if (ssd < bestScore) {
+                  bestScore = ssd;
+                  bestSrc = sIdx;
+                }
               }
-              if (ssd < bestScore) {
-                bestScore = ssd;
-                bestSrc = sIdx;
-              }
-            }
 
-            if (bestSrc >= 0) {
-              var alphaEx = (dist[mIdx] <= 1.1) ? 0.62 : 0.90;
-              outR[mIdx] = R[bestSrc] * alphaEx + fmmR * (1 - alphaEx);
-              outG[mIdx] = G[bestSrc] * alphaEx + fmmG * (1 - alphaEx);
-              outB[mIdx] = B[bestSrc] * alphaEx + fmmB * (1 - alphaEx);
+              if (bestSrc >= 0) {
+                var alphaEx = isWidePatch ? (dist[mIdx] <= 1.1 ? 0.85 : 0.98) : ((dist[mIdx] <= 1.1) ? 0.62 : 0.90);
+                var nr = R[bestSrc] * alphaEx + fmmR * (1 - alphaEx);
+                var ng = G[bestSrc] * alphaEx + fmmG * (1 - alphaEx);
+                var nb = B[bestSrc] * alphaEx + fmmB * (1 - alphaEx);
+                outR[mIdx] = nr; outG[mIdx] = ng; outB[mIdx] = nb;
+                if (isWidePatch) {
+                  // Feed synthesized outer exemplar immediately into R,G,B for deeper onion layers!
+                  R[mIdx] = nr; G[mIdx] = ng; B[mIdx] = nb;
+                }
+              }
             }
           }
 

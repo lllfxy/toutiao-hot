@@ -21,16 +21,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -94,16 +98,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": false
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": false,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -141,7 +149,8 @@
           "forceTableSafe": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -168,10 +177,12 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -200,16 +211,29 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": false
+          "forceTableSafe": false,
+          "noAutoBR": true,
+          "manualBoxes": [
+            {
+              "x": 0.6594,
+              "y": 0.7562,
+              "w": 0.2266,
+              "h": 0.1562,
+              "fullFill": true
+            }
+          ]
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -238,16 +262,42 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "manualBoxes": [
+            {
+              "x": 0.785,
+              "y": 0.945,
+              "w": 0.205,
+              "h": 0.045
+            }
+          ]
         },
         "1": {
           "forceTableSafe": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "manualBoxes": [
+            {
+              "x": 0.5688,
+              "y": 0.25,
+              "w": 0.2578,
+              "h": 0.0721,
+              "fullFill": true
+            }
+          ]
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "manualBoxes": [
+            {
+              "x": 0.6141,
+              "y": 0.5166,
+              "w": 0.2109,
+              "h": 0.0924,
+              "fullFill": true
+            }
+          ]
         }
       },
       "imageTips": [
@@ -276,16 +326,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -313,13 +367,16 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -348,16 +405,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -386,16 +447,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -462,10 +527,11 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": false
+          "forceTableSafe": true
         }
       },
       "imageTips": [
@@ -494,16 +560,20 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "3": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -530,7 +600,8 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -557,13 +628,16 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -592,13 +666,16 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": false
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -626,10 +703,12 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
@@ -657,13 +736,16 @@
       ],
       "imageHints": {
         "0": {
-          "forceTableSafe": false
+          "forceTableSafe": false,
+          "noAutoBR": true
         },
         "1": {
-          "forceTableSafe": false
+          "forceTableSafe": false,
+          "noAutoBR": true
         },
         "2": {
-          "forceTableSafe": true
+          "forceTableSafe": true,
+          "noAutoBR": true
         }
       },
       "imageTips": [
