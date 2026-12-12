@@ -1781,6 +1781,45 @@
         setTimeout(function () { document.body.removeChild(a); }, 200);
       }
 
+      function inferOrigExt(url, mime) {
+        if (mime) {
+          if (mime.indexOf('png') !== -1) return 'png';
+          if (mime.indexOf('webp') !== -1) return 'webp';
+          if (mime.indexOf('gif') !== -1) return 'gif';
+          if (mime.indexOf('jpeg') !== -1 || mime.indexOf('jpg') !== -1) return 'jpg';
+        }
+        var m = (url || '').split('?')[0].match(/\.(png|jpe?g|webp|gif)$/i);
+        if (m) return m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+        return 'jpg';
+      }
+
+      function triggerOriginalDownload(url, baseName, doneCb) {
+        if (!url) return;
+        if (url.indexOf('blob:') === 0 || url.indexOf('data:') === 0) {
+          triggerDownload(url, baseName + '.' + inferOrigExt(url, ''));
+          if (doneCb) doneCb();
+          return;
+        }
+        var isSameOrigin = (url.indexOf('./') === 0 || url.indexOf('/') === 0 || url.indexOf(location.origin) === 0);
+        var fetchUrl = isSameOrigin ? url : url;
+        fetch(fetchUrl, { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var ext = inferOrigExt(url, blob.type);
+            var objUrl = URL.createObjectURL(blob);
+            triggerDownload(objUrl, baseName + '.' + ext);
+            setTimeout(function () { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 5000);
+            if (doneCb) doneCb();
+          })
+          .catch(function () {
+            triggerDownload(url, baseName + '.' + inferOrigExt(url, ''));
+            if (doneCb) doneCb();
+          });
+      }
+
       /* ========== Tri-Mode Magic Brush & Smart Stroke Watermark Eraser Modal ========== */
       var editingTarget = null;
       var editOps = []; // [{ kind: 'brush', stroke: { r, pts } } | { kind: 'box', box: { x, y, w, h, fullFill } }]
@@ -2208,8 +2247,14 @@
           var dlAllBtn = document.createElement('button');
           dlAllBtn.type = 'button';
           dlAllBtn.className = 'btn btn-emerald';
-          dlAllBtn.textContent = '📥 一键下载本文全部去重配图';
+          dlAllBtn.textContent = '📥 下载全部去重图';
+          var dlAllOrigBtn = document.createElement('button');
+          dlAllOrigBtn.type = 'button';
+          dlAllOrigBtn.className = 'btn btn-outline';
+          dlAllOrigBtn.style.cssText = 'flex:1;padding:11px 12px;font-size:13px;font-weight:700;';
+          dlAllOrigBtn.textContent = '🖼️ 下载全部原图';
           dlAllRow.appendChild(dlAllBtn);
+          dlAllRow.appendChild(dlAllOrigBtn);
           c3.appendChild(dlAllRow);
 
           var grid = document.createElement('div');
@@ -2290,13 +2335,30 @@
               metaTxt.textContent = '正在处理...';
               ic.appendChild(metaTxt);
 
+              var dlPair = document.createElement('div');
+              dlPair.style.cssText = 'display:flex;gap:6px;width:100%;';
+
               var dlBtn = document.createElement('button');
               dlBtn.type = 'button';
               dlBtn.className = 'btn btn-primary';
-              dlBtn.style.cssText = 'width:100%;padding:9px;font-size:13px;';
-              dlBtn.textContent = '📥 下载原创配图 ' + (kIdx + 1);
+              dlBtn.style.cssText = 'flex:1.35;padding:8px 6px;font-size:12px;border-radius:9px;';
+              dlBtn.textContent = '📥 去重图 ' + (kIdx + 1);
               dlBtn.disabled = true;
-              ic.appendChild(dlBtn);
+
+              var dlOrigBtn = document.createElement('button');
+              dlOrigBtn.type = 'button';
+              dlOrigBtn.className = 'btn btn-outline';
+              dlOrigBtn.style.cssText = 'flex:1;padding:8px 6px;font-size:12px;font-weight:700;border-radius:9px;';
+              dlOrigBtn.textContent = '🖼️ 原图';
+              dlOrigBtn.onclick = function () {
+                triggerOriginalDownload(state.origUrl, '原图_' + (kIdx + 1) + '_' + Date.now().toString().slice(-5), function () {
+                  showToast('已下载未处理原图 ' + (kIdx + 1));
+                });
+              };
+
+              dlPair.appendChild(dlBtn);
+              dlPair.appendChild(dlOrigBtn);
+              ic.appendChild(dlPair);
               grid.appendChild(ic);
 
               state.updateView = function () {
@@ -2304,6 +2366,8 @@
                 thumb.src = compareMode ? state.origUrl : state.dedupUrl;
                 pill.textContent = compareMode ? '原图(未处理)' : '✓ 已去水印·深度原创';
                 pill.classList.toggle('orig', compareMode);
+                dlOrigBtn.className = compareMode ? 'btn btn-navy' : 'btn btn-outline';
+                dlOrigBtn.style.cssText = 'flex:1;padding:8px 6px;font-size:12px;font-weight:700;border-radius:9px;';
                 var editCnt = state.manualBoxes.length + state.brushStrokes.length;
                 bErase.className = 'mini-act-btn' + (editCnt ? ' on' : '');
                 bErase.textContent = '🪄 魔术笔精修' + (editCnt ? '(' + editCnt + ')' : '');
@@ -2355,13 +2419,25 @@
           dlAllBtn.onclick = function () {
             var ready = items.filter(function (x) { return x.dedupUrl; });
             if (!ready.length) { showToast('配图正在生成中，请稍候'); return; }
-            showToast('开始下载全部 ' + ready.length + ' 张原创配图...');
+            showToast('开始下载全部 ' + ready.length + ' 张原创去重配图...');
             for (var d = 0; d < ready.length; d++) {
               (function (it, dIdx) {
                 setTimeout(function () {
-                  triggerDownload(it.dedupUrl, '原创配图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+                  triggerDownload(it.dedupUrl, '原创去重配图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
                 }, dIdx * 320);
               })(ready[d], d);
+            }
+          };
+
+          dlAllOrigBtn.onclick = function () {
+            if (!items.length) { showToast('当前没有可下载的原图'); return; }
+            showToast('开始下载全部 ' + items.length + ' 张未处理原图...');
+            for (var d = 0; d < items.length; d++) {
+              (function (it, dIdx) {
+                setTimeout(function () {
+                  triggerOriginalDownload(it.origUrl, '原图_' + (it.idx + 1) + '_' + Date.now().toString().slice(-5));
+                }, dIdx * 320);
+              })(items[d], d);
             }
           };
 

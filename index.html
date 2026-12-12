@@ -809,7 +809,8 @@
           </div>
         </div>
         <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
-          <button id="downloadAllStudioImgsBtn" type="button" class="btn btn-emerald">📥 一键下载全部原创去重配图</button>
+          <button id="downloadAllStudioImgsBtn" type="button" class="btn btn-emerald">📥 下载全部去重图</button>
+          <button id="downloadAllOrigImgsBtn" type="button" class="btn btn-outline" style="flex:1;padding:11px 12px;font-size:13px;font-weight:700;">🖼️ 下载全部原图</button>
         </div>
         <div id="imgResults" class="art-imgs-grid"></div>
       </div>
@@ -2492,6 +2493,43 @@
         setTimeout(function () { document.body.removeChild(a); }, 200);
       }
 
+      function inferOrigExt(url, mime) {
+        if (mime) {
+          if (mime.indexOf('png') !== -1) return 'png';
+          if (mime.indexOf('webp') !== -1) return 'webp';
+          if (mime.indexOf('gif') !== -1) return 'gif';
+          if (mime.indexOf('jpeg') !== -1 || mime.indexOf('jpg') !== -1) return 'jpg';
+        }
+        var m = (url || '').split('?')[0].match(/\.(png|jpe?g|webp|gif)$/i);
+        if (m) return m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+        return 'jpg';
+      }
+
+      function triggerOriginalDownload(url, baseName, doneCb) {
+        if (!url) return;
+        if (url.indexOf('blob:') === 0 || url.indexOf('data:') === 0) {
+          triggerBlobDownload(url, baseName + '.' + inferOrigExt(url, ''));
+          if (doneCb) doneCb();
+          return;
+        }
+        fetch(url, { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var ext = inferOrigExt(url, blob.type);
+            var objUrl = URL.createObjectURL(blob);
+            triggerBlobDownload(objUrl, baseName + '.' + ext);
+            setTimeout(function () { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 5000);
+            if (doneCb) doneCb();
+          })
+          .catch(function () {
+            triggerBlobDownload(url, baseName + '.' + inferOrigExt(url, ''));
+            if (doneCb) doneCb();
+          });
+      }
+
       /* ========== Navigation ========== */
       function switchTab(tab) {
         $('tabArticles').classList.toggle('hidden', tab !== 'articles');
@@ -3097,16 +3135,33 @@
             meta.textContent = (item.outW ? (item.outW + '×' + item.outH) : '待处理') + ' · 已清EXIF/改pHash';
             card.appendChild(meta);
 
+            var dlPair = document.createElement('div');
+            dlPair.style.cssText = 'display:flex;gap:6px;width:100%;';
+
             var dl = document.createElement('button');
             dl.type = 'button';
             dl.className = 'btn btn-primary';
-            dl.style.cssText = 'width:100%;padding:8px;font-size:12px;border-radius:9px;';
-            dl.textContent = '📥 下载原创图 ' + (idx + 1);
+            dl.style.cssText = 'flex:1.35;padding:8px 6px;font-size:12px;border-radius:9px;';
+            dl.textContent = '📥 去重图 ' + (idx + 1);
             dl.onclick = function () {
               triggerBlobDownload(item.blobUrl, '原创去重配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
-              showToast('已下载原创配图 ' + (idx + 1));
+              showToast('已下载原创去重配图 ' + (idx + 1));
             };
-            card.appendChild(dl);
+
+            var dlOrig = document.createElement('button');
+            dlOrig.type = 'button';
+            dlOrig.className = showOriginalCompare ? 'btn btn-navy' : 'btn btn-outline';
+            dlOrig.style.cssText = 'flex:1;padding:8px 6px;font-size:12px;font-weight:700;border-radius:9px;';
+            dlOrig.textContent = '🖼️ 原图';
+            dlOrig.onclick = function () {
+              triggerOriginalDownload(item.origUrl, '原图_' + (idx + 1) + '_' + Date.now().toString().slice(-5), function () {
+                showToast('已下载未处理原图 ' + (idx + 1));
+              });
+            };
+
+            dlPair.appendChild(dl);
+            dlPair.appendChild(dlOrig);
+            card.appendChild(dlPair);
 
             container.appendChild(card);
           })(studioItems[i], i);
@@ -3121,6 +3176,19 @@
           (function (it, idx) {
             setTimeout(function () {
               triggerBlobDownload(it.blobUrl, '原创去重配图_' + (idx + 1) + '_' + Date.now().toString().slice(-5) + '.jpg');
+            }, idx * 320);
+          })(ready[i], i);
+        }
+      };
+
+      $('downloadAllOrigImgsBtn').onclick = function () {
+        var ready = studioItems.filter(function (x) { return x && x.origUrl; });
+        if (!ready.length) { showToast('当前没有可下载的原图'); return; }
+        showToast('正在依次下载全部 ' + ready.length + ' 张未处理原图...');
+        for (var i = 0; i < ready.length; i++) {
+          (function (it, idx) {
+            setTimeout(function () {
+              triggerOriginalDownload(it.origUrl, '原图_' + (idx + 1) + '_' + Date.now().toString().slice(-5));
             }, idx * 320);
           })(ready[i], i);
         }
